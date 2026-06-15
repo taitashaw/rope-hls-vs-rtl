@@ -61,3 +61,47 @@ merged with estimates.
 - Expected tradeoff: the v1.1 LUT path would trade DSP and LUT for block or distributed ROM
 - Residual risk: estimate versus implemented divergence; label HLS-EST until Phase 3
 - Verification required: Phase 3 post-route utilization for both kernels
+
+---
+
+## F4: HLS-exported float datapath produces X in standalone XSim integration
+
+- Finding ID: F4
+- Title: The HLS RoPE export simulates its AXIS control path but emits X on the float datapath under standalone XSim
+- Severity: High for Phase 2B HLS cycle-accurate measurement (blocks it as-is)
+- Affected implementation: HLS export (build/hls/hls/syn/verilog) behind rope_hls_axis_wrapper
+- Evidence (measured, Phase 2A): reports/wrapper_smoke_hls.log vs reports/wrapper_smoke_rtl.log
+  - Stage 1 (X, root-caused and fixed): the HLS sin/cos and pow ROM modules
+    $readmemh six ".dat" init files from the run directory; those files were not
+    staged, so the ROMs initialized to X and the float datapath emitted X
+    (x_count 1928, only the all-zero head non-X). Staging the .dat files
+    (scripts/run_hls_rtl_sim.sh) eliminated it: x_count 1928 -> 0. This is the
+    same staging class as the RTL LUT-bank fix in Phase R.
+  - Stage 2 (remaining): with real data computed, the HLS output is framed one
+    head ahead of the collector: at output beat 16k+15, m_tuser = position[k+1]
+    and TLAST is not on that beat; data is shifted (beats_out 256, x_count 0,
+    bit_exact 322, mism 1726, frame_fail 31).
+  - RTL path on the identical wrapper, top, harness and collector: 256 beats,
+    bit_exact 2048, x_count 0, frame_fail 0. The harness mapping is therefore
+    sound; the offset is specific to the HLS stream.
+- Source artifact: reports/wrapper_smoke_hls.log, reports/wrapper_smoke_rtl.log
+- Technical root cause: Stage 1 fully root-caused and fixed (ROM .dat staging).
+  Stage 2 under investigation: a fixed ~1-beat framing offset between the HLS
+  AXIS output and the collector's "beat 0 = head 0 beat 0, 16 beats per head"
+  assumption, consistent with one startup beat the pipeline emits before the
+  first real head, or a sideband-versus-data skew across the AXIS regslices in
+  the HLS export. It is not a wrapper port-mapping error (RTL is bit-exact
+  through the same wrapper) and not an X/initialization error any longer.
+- Impact: blocks HLS cycle-accurate measurement (Phase 2B) until the framing is
+  resolved. C-level functional correctness stands (Phase 1 csim PASS, F1).
+- Recommended action: one more debug iteration on the HLS stream framing: make
+  the collector align to the first TLAST (rather than assume beat 0 alignment)
+  and inspect whether the HLS export emits a startup beat; confirm against the
+  Phase 1 golden. If unresolved in bounded effort, fall back for Phase 2B HLS
+  latency to the csynth iteration latency (F2, 90 cycles, II=1), labeled HLS-EST.
+- Expected tradeoff: resolving it yields cycle-accurate HLS latency for a fair
+  Phase 2B; the fallback keeps the bake-off moving with a clearly labeled estimate.
+- Residual risk: none to the RTL side. HLS latency must be labeled by its actual
+  source until the framing is resolved.
+- Verification required: HLS output for a non-zero head matching the golden with
+  TUSER and TLAST aligned at the expected beats.

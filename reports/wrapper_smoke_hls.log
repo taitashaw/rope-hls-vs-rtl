@@ -1,0 +1,366 @@
+xvlog --incr --relax -L uvm -prj rope_axis_smoke_tb_vlog.prj
+INFO: [VRFC 10-2263] Analyzing Verilog file "/home/jotshawlinux/Downloads/rope-hls-vs-rtl/rtl/rope_engine_axis.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module rope_engine_axis
+INFO: [VRFC 10-2263] Analyzing Verilog file "/home/jotshawlinux/Downloads/rope-hls-vs-rtl/build/hls/hls/syn/verilog/rope_hls.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module rope_hls
+INFO: [VRFC 10-2263] Analyzing Verilog file "/home/jotshawlinux/Downloads/rope-hls-vs-rtl/build/hls/hls/syn/verilog/rope_hls_bitselect_1ns_54ns_6ns_1_1_1.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module rope_hls_bitselect_1ns_54ns_6ns_1_1_1
+INFO: [VRFC 10-2263] Analyzing Verilog file "/home/jotshawlinux/Downloads/rope-hls-vs-rtl/build/hls/hls/syn/verilog/rope_hls_ctlz_30_30_1_0.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module rope_hls_ctlz_30_30_1_0
+INFO: [VRFC 10-2263] Analyzing Verilog file "/home/jotshawlinux/Downloads/rope-hls-vs-rtl/build/hls/hls/syn/verilog/rope_hls_ctlz_32_32_1_0.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module rope_hls_ctlz_32_32_1_0
+INFO: [VRFC 10-2263] Analyzing Verilog file "/home/jotshawlinux/Downloads/rope-hls-vs-rtl/build/hls/hls/syn/verilog/rope_hls_flow_control_loop_pipe_no_ap_cont.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module rope_hls_flow_control_loop_pipe_no_ap_cont
+INFO: [VRFC 10-2263] Analyzing Verilog file "/home/jotshawlinux/Downloads/rope-hls-vs-rtl/build/hls/hls/syn/verilog/rope_hls_fmul_32ns_32ns_32_8_max_dsp_1.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module rope_hls_fmul_32ns_32ns_32_8_max_dsp_1
+INFO: [VRFC 10-2263] Analyzing Verilog file "/home/jotshawlinux/Downloads/rope-hls-vs-rtl/build/hls/hls/syn/verilog/rope_hls_fpext_32ns_64_4_no_dsp_1.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module rope_hls_fpext_32ns_64_4_no_dsp_1
+INFO: [VRFC 10-2263] Analyzing Verilog file "/home/jotshawlinux/Downloads/rope-hls-vs-rtl/build/hls/hls/syn/verilog/rope_hls_mac_muladd_13s_12ns_16s_25_4_0.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module rope_hls_mac_muladd_13s_12ns_16s_25_4_0_DSP48_0
+INFO: [VRFC 10-311] analyzing module rope_hls_mac_muladd_13s_12ns_16s_25_4_0
+INFO: [VRFC 10-2263] Analyzing Verilog file "/home/jotshawlinux/Downloads/rope-hls-vs-rtl/build/hls/hls/syn/verilog/rope_hls_mac_mulsub_16s_16s_32s_32_4_1.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module rope_hls_mac_mulsub_16s_16s_32s_32_4_1_DSP48_0
+INFO: [VRFC 10-311] analyzing module rope_hls_mac_mulsub_16s_16s_32s_32_4_1
+INFO: [VRFC 10-2263] Analyzing Verilog file "/home/jotshawlinux/Downloads/rope-hls-vs-rtl/build/hls/hls/syn/verilog/rope_hls_mul_10s_36s_36_5_0.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module rope_hls_mul_10s_36s_36_5_0
+INFO: [VRFC 10-2263] Analyzing Verilog file "/home/jotshawlinux/Downloads/rope-hls-vs-rtl/build/hls/hls/syn/verilog/rope_hls_mul_15ns_15ns_30_2_0.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module rope_hls_mul_15ns_15ns_30_2_0
+INFO: [VRFC 10-2263] Analyzing Verilog file "/home/jotshawlinux/Downloads/rope-hls-vs-rtl/build/hls/hls/syn/verilog/rope_hls_mul_15ns_15s_30_2_0.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module rope_hls_mul_15ns_15s_30_2_0
+INFO: [VRFC 10-2263] Analyzing Verilog file "/home/jotshawlinux/Downloads/rope-hls-vs-rtl/build/hls/hls/syn/verilog/rope_hls_mul_16s_16s_32_2_1.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module rope_hls_mul_16s_16s_32_2_1
+INFO: [VRFC 10-2263] Analyzing Verilog file "/home/jotshawlinux/Downloads/rope-hls-vs-rtl/build/hls/hls/syn/verilog/rope_hls_mul_18ns_18ns_36_2_0.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module rope_hls_mul_18ns_18ns_36_2_0
+INFO: [VRFC 10-2263] Analyzing Verilog file "/home/jotshawlinux/Downloads/rope-hls-vs-rtl/build/hls/hls/syn/verilog/rope_hls_mul_23s_22ns_45_5_0.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module rope_hls_mul_23s_22ns_45_5_0
+INFO: [VRFC 10-2263] Analyzing Verilog file "/home/jotshawlinux/Downloads/rope-hls-vs-rtl/build/hls/hls/syn/verilog/rope_hls_mul_25s_39ns_63_5_0.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module rope_hls_mul_25s_39ns_63_5_0
+INFO: [VRFC 10-2263] Analyzing Verilog file "/home/jotshawlinux/Downloads/rope-hls-vs-rtl/build/hls/hls/syn/verilog/rope_hls_mul_30s_29ns_58_5_0.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module rope_hls_mul_30s_29ns_58_5_0
+INFO: [VRFC 10-2263] Analyzing Verilog file "/home/jotshawlinux/Downloads/rope-hls-vs-rtl/build/hls/hls/syn/verilog/rope_hls_mul_80s_24ns_80_5_0.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module rope_hls_mul_80s_24ns_80_5_0
+INFO: [VRFC 10-2263] Analyzing Verilog file "/home/jotshawlinux/Downloads/rope-hls-vs-rtl/build/hls/hls/syn/verilog/rope_hls_pow_generic_float_s.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module rope_hls_pow_generic_float_s
+INFO: [VRFC 10-2263] Analyzing Verilog file "/home/jotshawlinux/Downloads/rope-hls-vs-rtl/build/hls/hls/syn/verilog/rope_hls_pow_generic_float_s_pow_reduce_anonymous_namespace_table_exp_Z1_ap_ufixed_arrbkb.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module rope_hls_pow_generic_float_s_pow_reduce_anonymous_namespace_table_exp_Z1_ap_ufixed_arrbkb
+INFO: [VRFC 10-2263] Analyzing Verilog file "/home/jotshawlinux/Downloads/rope-hls-vs-rtl/build/hls/hls/syn/verilog/rope_hls_pow_generic_float_s_pow_reduce_anonymous_namespace_table_f_Z2_ap_ufixed_arraycud.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module rope_hls_pow_generic_float_s_pow_reduce_anonymous_namespace_table_f_Z2_ap_ufixed_arraycud
+INFO: [VRFC 10-2263] Analyzing Verilog file "/home/jotshawlinux/Downloads/rope-hls-vs-rtl/build/hls/hls/syn/verilog/rope_hls_regslice_both.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module rope_hls_regslice_both
+INFO: [VRFC 10-2263] Analyzing Verilog file "/home/jotshawlinux/Downloads/rope-hls-vs-rtl/build/hls/hls/syn/verilog/rope_hls_sin_or_cos_float_s.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module rope_hls_sin_or_cos_float_s
+INFO: [VRFC 10-2263] Analyzing Verilog file "/home/jotshawlinux/Downloads/rope-hls-vs-rtl/build/hls/hls/syn/verilog/rope_hls_sin_or_cos_float_s_ref_4oPi_table_100_ROM_1P_LUTRAM_1R.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module rope_hls_sin_or_cos_float_s_ref_4oPi_table_100_ROM_1P_LUTRAM_1R
+INFO: [VRFC 10-2263] Analyzing Verilog file "/home/jotshawlinux/Downloads/rope-hls-vs-rtl/build/hls/hls/syn/verilog/rope_hls_sin_or_cos_float_s_second_order_float_sin_cos_K0_ROM_1P_LUTRAM_1R.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module rope_hls_sin_or_cos_float_s_second_order_float_sin_cos_K0_ROM_1P_LUTRAM_1R
+INFO: [VRFC 10-2263] Analyzing Verilog file "/home/jotshawlinux/Downloads/rope-hls-vs-rtl/build/hls/hls/syn/verilog/rope_hls_sin_or_cos_float_s_second_order_float_sin_cos_K1_ROM_1P_LUTRAM_1R.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module rope_hls_sin_or_cos_float_s_second_order_float_sin_cos_K1_ROM_1P_LUTRAM_1R
+INFO: [VRFC 10-2263] Analyzing Verilog file "/home/jotshawlinux/Downloads/rope-hls-vs-rtl/build/hls/hls/syn/verilog/rope_hls_sin_or_cos_float_s_second_order_float_sin_cos_K2_ROM_1P_LUTRAM_1R.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module rope_hls_sin_or_cos_float_s_second_order_float_sin_cos_K2_ROM_1P_LUTRAM_1R
+INFO: [VRFC 10-2263] Analyzing Verilog file "/home/jotshawlinux/Downloads/rope-hls-vs-rtl/build/hls/hls/syn/verilog/rope_hls_sitofp_32ns_32_7_no_dsp_1.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module rope_hls_sitofp_32ns_32_7_no_dsp_1
+INFO: [VRFC 10-2263] Analyzing Verilog file "/home/jotshawlinux/Downloads/rope-hls-vs-rtl/build/hls/hls/syn/verilog/rope_hls_sitofp_32s_32_7_no_dsp_1.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module rope_hls_sitofp_32s_32_7_no_dsp_1
+INFO: [VRFC 10-2263] Analyzing Verilog file "/home/jotshawlinux/Downloads/rope-hls-vs-rtl/build/hls/hls/syn/verilog/rope_hls_sparsemux_11_4_32_1_0.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module rope_hls_sparsemux_11_4_32_1_0
+INFO: [VRFC 10-2263] Analyzing Verilog file "/home/jotshawlinux/Downloads/rope-hls-vs-rtl/build/hls/hls/syn/verilog/rope_hls_sparsemux_17_3_1_1_0.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module rope_hls_sparsemux_17_3_1_1_0
+INFO: [VRFC 10-2263] Analyzing Verilog file "/home/jotshawlinux/Downloads/rope-hls-vs-rtl/build/hls/hls/syn/verilog/rope_hls_sparsemux_33_4_1_1_0.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module rope_hls_sparsemux_33_4_1_1_0
+INFO: [VRFC 10-2263] Analyzing Verilog file "/home/jotshawlinux/Downloads/rope-hls-vs-rtl/build/hls/hls/syn/verilog/rope_hls_sparsemux_7_2_16_1_1.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module rope_hls_sparsemux_7_2_16_1_1
+INFO: [VRFC 10-2263] Analyzing Verilog file "/home/jotshawlinux/Downloads/rope-hls-vs-rtl/build/hls/hls/syn/verilog/rope_hls_sparsemux_7_2_1_1_1.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module rope_hls_sparsemux_7_2_1_1_1
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/jotshawlinux/Downloads/rope-hls-vs-rtl/harness/axis_assertions.sv" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module axis_assertions
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/jotshawlinux/Downloads/rope-hls-vs-rtl/rtl/rope_engine.sv" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module rope_engine
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/jotshawlinux/Downloads/rope-hls-vs-rtl/wrappers/rope_hls_axis_wrapper.sv" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module rope_hls_axis_wrapper
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/jotshawlinux/Downloads/rope-hls-vs-rtl/rtl/rope_rotate_pe.sv" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module rope_rotate_pe
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/jotshawlinux/Downloads/rope-hls-vs-rtl/wrappers/rope_rtl_axis_wrapper.sv" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module rope_rtl_axis_wrapper
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/jotshawlinux/Downloads/rope-hls-vs-rtl/wrappers/rope_selectable_top.sv" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module rope_selectable_top
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/jotshawlinux/Downloads/rope-hls-vs-rtl/rtl/rope_sincos_lut_bank.sv" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module rope_sincos_lut_bank
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/jotshawlinux/Downloads/rope-hls-vs-rtl/rtl/rope_skid_fifo.sv" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module rope_skid_fifo
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/jotshawlinux/Downloads/rope-hls-vs-rtl/harness/rope_axis_smoke_tb.sv" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module rope_axis_smoke_tb
+INFO: [VRFC 10-2263] Analyzing Verilog file "/home/jotshawlinux/Downloads/rope-hls-vs-rtl/build/hls_xsim/hls_xsim.sim/sim_1/behav/xsim/glbl.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module glbl
+xvhdl --incr --relax -prj rope_axis_smoke_tb_vhdl.prj
+INFO: [VRFC 10-163] Analyzing VHDL file "/home/jotshawlinux/Downloads/rope-hls-vs-rtl/build/hls/hls/impl/subcore_prj.gen/sources_1/ip/rope_hls_fpext_32ns_64_4_no_dsp_1_ip/sim/rope_hls_fpext_32ns_64_4_no_dsp_1_ip.vhd" into library xil_defaultlib
+INFO: [VRFC 10-3107] analyzing entity 'rope_hls_fpext_32ns_64_4_no_dsp_1_ip'
+INFO: [VRFC 10-163] Analyzing VHDL file "/home/jotshawlinux/Downloads/rope-hls-vs-rtl/build/hls/hls/impl/subcore_prj.gen/sources_1/ip/rope_hls_sitofp_32ns_32_7_no_dsp_1_ip/sim/rope_hls_sitofp_32ns_32_7_no_dsp_1_ip.vhd" into library xil_defaultlib
+INFO: [VRFC 10-3107] analyzing entity 'rope_hls_sitofp_32ns_32_7_no_dsp_1_ip'
+INFO: [VRFC 10-163] Analyzing VHDL file "/home/jotshawlinux/Downloads/rope-hls-vs-rtl/build/hls/hls/impl/subcore_prj.gen/sources_1/ip/rope_hls_sitofp_32s_32_7_no_dsp_1_ip/sim/rope_hls_sitofp_32s_32_7_no_dsp_1_ip.vhd" into library xil_defaultlib
+INFO: [VRFC 10-3107] analyzing entity 'rope_hls_sitofp_32s_32_7_no_dsp_1_ip'
+INFO: [VRFC 10-163] Analyzing VHDL file "/home/jotshawlinux/Downloads/rope-hls-vs-rtl/build/hls/hls/impl/subcore_prj.gen/sources_1/ip/rope_hls_fmul_32ns_32ns_32_8_max_dsp_1_ip/sim/rope_hls_fmul_32ns_32ns_32_8_max_dsp_1_ip.vhd" into library xil_defaultlib
+INFO: [VRFC 10-3107] analyzing entity 'rope_hls_fmul_32ns_32ns_32_8_max_dsp_1_ip'
+Waiting for jobs to finish...
+No pending jobs, compilation finished.
+xelab --incr --debug typical --relax --mt 8 -L xil_defaultlib -L xbip_utils_v3_0_15 -L axi_utils_v2_0_11 -L xbip_pipe_v3_0_11 -L xbip_dsp48_wrapper_v3_0_7 -L mult_gen_v12_0_24 -L floating_point_v7_1_21 -L uvm -L unisims_ver -L unimacro_ver -L secureip -L xpm --snapshot rope_axis_smoke_tb_behav xil_defaultlib.rope_axis_smoke_tb xil_defaultlib.glbl -log elaborate.log -generic_top IMPLEMENTATION=HLS
+Vivado Simulator v2025.2
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+Running: /tools/Xilinx/2025.2/Vivado/bin/unwrapped/lnx64.o/xelab --incr --debug typical --relax --mt 8 -L xil_defaultlib -L xbip_utils_v3_0_15 -L axi_utils_v2_0_11 -L xbip_pipe_v3_0_11 -L xbip_dsp48_wrapper_v3_0_7 -L mult_gen_v12_0_24 -L floating_point_v7_1_21 -L uvm -L unisims_ver -L unimacro_ver -L secureip -L xpm --snapshot rope_axis_smoke_tb_behav xil_defaultlib.rope_axis_smoke_tb xil_defaultlib.glbl -log elaborate.log -generic_top IMPLEMENTATION=HLS 
+Using 8 slave threads.
+WARNING: [XSIM 43-3431] One or more environment variables have been detected which affect the operation of the C compiler. These are typically not set in standard installations and are not tested by AMD, however they may be appropriate for your system, so the flow will attempt to continue.  If errors occur, try running xelab with the "-mt off -v 1" switches to see more information from the C compiler. The following environment variables have been detected:
+    LIBRARY_PATH
+Starting static elaboration
+Pass Through NonSizing Optimizer
+WARNING: [VRFC 10-3532] module 'glbl' does not have a parameter named 'IMPLEMENTATION' to override [/home/jotshawlinux/Downloads/rope-hls-vs-rtl/build/hls_xsim/hls_xsim.sim/sim_1/behav/xsim/glbl.v:6]
+Completed static elaboration
+Starting simulation data flow analysis
+Completed simulation data flow analysis
+Time Resolution for simulation is 1ps
+Compiling package std.standard
+Compiling package std.textio
+Compiling package ieee.std_logic_1164
+Compiling package ieee.numeric_std
+Compiling package floating_point_v7_1_21.floating_point_v7_1_21_viv_comp
+Compiling package xbip_utils_v3_0_15.xbip_utils_v3_0_15_pkg
+Compiling package axi_utils_v2_0_11.axi_utils_v2_0_11_pkg
+Compiling package floating_point_v7_1_21.floating_point_v7_1_21_consts
+Compiling package ieee.math_real
+Compiling package floating_point_v7_1_21.floating_point_v7_1_21_exp_table...
+Compiling package mult_gen_v12_0_24.mult_gen_v12_0_24_pkg
+Compiling package ieee.std_logic_arith
+Compiling package ieee.std_logic_signed
+Compiling package floating_point_v7_1_21.floating_point_v7_1_21_pkg
+Compiling package floating_point_v7_1_21.flt_utils
+Compiling package unisim.vcomponents
+Compiling package xbip_pipe_v3_0_11.xbip_pipe_v3_0_11_viv_comp
+Compiling package ieee.vital_timing
+Compiling package ieee.vital_primitives
+Compiling package unisim.vpkg
+Compiling package floating_point_v7_1_21.vt2mutils
+Compiling package floating_point_v7_1_21.vt2mcomps
+Compiling module xil_defaultlib.rope_hls_pow_generic_float_s_pow...
+Compiling module xil_defaultlib.rope_hls_pow_generic_float_s_pow...
+Compiling module xil_defaultlib.rope_hls_mul_10s_36s_36_5_0(NUM_...
+Compiling module xil_defaultlib.rope_hls_mul_25s_39ns_63_5_0(NUM...
+Compiling module xil_defaultlib.rope_hls_mul_18ns_18ns_36_2_0(NU...
+Compiling module xil_defaultlib.rope_hls_sparsemux_11_4_32_1_0(d...
+Compiling module xil_defaultlib.rope_hls_mac_muladd_13s_12ns_16s...
+Compiling module xil_defaultlib.rope_hls_mac_muladd_13s_12ns_16s...
+Compiling module xil_defaultlib.rope_hls_pow_generic_float_s
+Compiling module xil_defaultlib.rope_hls_sin_or_cos_float_s_ref_...
+Compiling module xil_defaultlib.rope_hls_sin_or_cos_float_s_seco...
+Compiling module xil_defaultlib.rope_hls_sin_or_cos_float_s_seco...
+Compiling module xil_defaultlib.rope_hls_sin_or_cos_float_s_seco...
+Compiling module xil_defaultlib.rope_hls_mul_23s_22ns_45_5_0(NUM...
+Compiling module xil_defaultlib.rope_hls_mul_30s_29ns_58_5_0(NUM...
+Compiling module xil_defaultlib.rope_hls_mul_80s_24ns_80_5_0(NUM...
+Compiling module xil_defaultlib.rope_hls_sparsemux_17_3_1_1_0(se...
+Compiling module xil_defaultlib.rope_hls_ctlz_30_30_1_0(din_WIDT...
+Compiling module xil_defaultlib.rope_hls_sparsemux_33_4_1_1_0(se...
+Compiling module xil_defaultlib.rope_hls_mul_15ns_15ns_30_2_0(NU...
+Compiling module xil_defaultlib.rope_hls_mul_15ns_15s_30_2_0(NUM...
+Compiling module xil_defaultlib.rope_hls_ctlz_32_32_1_0(din_WIDT...
+Compiling module xil_defaultlib.rope_hls_sin_or_cos_float_s
+Compiling architecture dsp48e1_v of entity unisim.DSP48E1 [\DSP48E1(adreg=0,alumodereg=0,ca...]
+Compiling architecture synth of entity xbip_pipe_v3_0_11.xbip_pipe_v3_0_11_viv [\xbip_pipe_v3_0_11_viv(c_has_ce=...]
+Compiling architecture rtl of entity floating_point_v7_1_21.delay [\delay(width=7,length=0)\]
+Compiling architecture synth of entity xbip_pipe_v3_0_11.xbip_pipe_v3_0_11_viv [\xbip_pipe_v3_0_11_viv(c_has_ce=...]
+Compiling architecture rtl of entity floating_point_v7_1_21.delay [\delay(width=4,length=0)\]
+Compiling architecture synth of entity xbip_pipe_v3_0_11.xbip_pipe_v3_0_11_viv [\xbip_pipe_v3_0_11_viv(c_has_ce=...]
+Compiling architecture rtl of entity floating_point_v7_1_21.delay [\delay(length=0)\]
+Compiling architecture synth of entity xbip_pipe_v3_0_11.xbip_pipe_v3_0_11_viv [\xbip_pipe_v3_0_11_viv(c_has_ce=...]
+Compiling architecture rtl of entity floating_point_v7_1_21.delay [\delay(width=16,length=0)\]
+Compiling architecture synth of entity xbip_pipe_v3_0_11.xbip_pipe_v3_0_11_viv [\xbip_pipe_v3_0_11_viv(c_has_ce=...]
+Compiling architecture rtl of entity floating_point_v7_1_21.delay [\delay(width=24,length=0)\]
+Compiling architecture synth of entity xbip_pipe_v3_0_11.xbip_pipe_v3_0_11_viv [\xbip_pipe_v3_0_11_viv(c_has_ce=...]
+Compiling architecture rtl of entity floating_point_v7_1_21.delay [\delay(width=17,length=0)\]
+Compiling architecture synth of entity xbip_pipe_v3_0_11.xbip_pipe_v3_0_11_viv [\xbip_pipe_v3_0_11_viv(c_has_ce=...]
+Compiling architecture rtl of entity floating_point_v7_1_21.delay [\delay(width=25,length=0)\]
+Compiling architecture rtl of entity floating_point_v7_1_21.dsp48e1_wrapper [\dsp48e1_wrapper(a_width=24,b_wi...]
+Compiling architecture synth of entity xbip_pipe_v3_0_11.xbip_pipe_v3_0_11_viv [\xbip_pipe_v3_0_11_viv(c_latency...]
+Compiling architecture rtl of entity floating_point_v7_1_21.delay [delay_default]
+Compiling architecture dsp48e1_v of entity unisim.DSP48E1 [\DSP48E1(adreg=0,alumodereg=0,a_...]
+Compiling architecture synth of entity xbip_pipe_v3_0_11.xbip_pipe_v3_0_11_viv [\xbip_pipe_v3_0_11_viv(c_has_ce=...]
+Compiling architecture rtl of entity floating_point_v7_1_21.delay [\delay(width=48,length=0)\]
+Compiling architecture rtl of entity floating_point_v7_1_21.dsp48e1_wrapper [\dsp48e1_wrapper(a_width=24,b_wi...]
+Compiling architecture struct of entity floating_point_v7_1_21.fix_mult_dsp48e1_sgl [\fix_mult_dsp48e1_sgl(registers=...]
+Compiling architecture rtl of entity floating_point_v7_1_21.fix_mult [\fix_mult(c_xdevicefamily="zynqu...]
+Compiling architecture muxcy_v of entity unisim.MUXCY [muxcy_default]
+Compiling architecture xorcy_v of entity unisim.XORCY [xorcy_default]
+Compiling architecture fdre_v of entity unisim.FDRE [fdre_default]
+Compiling architecture fde_v of entity unisim.FDE [fde_default]
+Compiling architecture synth of entity xbip_pipe_v3_0_11.xbip_pipe_v3_0_11_viv [\xbip_pipe_v3_0_11_viv(c_latency...]
+Compiling architecture rtl of entity floating_point_v7_1_21.delay [\delay(width=7)\]
+Compiling architecture synth of entity xbip_pipe_v3_0_11.xbip_pipe_v3_0_11_viv [\xbip_pipe_v3_0_11_viv(c_latency...]
+Compiling architecture rtl of entity floating_point_v7_1_21.delay [\delay(width=8,fast_input=true)\]
+Compiling architecture struct of entity floating_point_v7_1_21.carry_chain [\carry_chain(c_xdevicefamily="zy...]
+Compiling architecture synth of entity xbip_pipe_v3_0_11.xbip_pipe_v3_0_11_viv [\xbip_pipe_v3_0_11_viv(c_has_ce=...]
+Compiling architecture rtl of entity floating_point_v7_1_21.delay [\delay(width=32,length=0)\]
+Compiling architecture struct of entity floating_point_v7_1_21.carry_chain [\carry_chain(c_xdevicefamily="zy...]
+Compiling architecture synth of entity floating_point_v7_1_21.compare_eq_im [\compare_eq_im(c_xdevicefamily="...]
+Compiling architecture synth of entity xbip_pipe_v3_0_11.xbip_pipe_v3_0_11_viv [\xbip_pipe_v3_0_11_viv(c_latency...]
+Compiling architecture rtl of entity floating_point_v7_1_21.delay [\delay(fast_input=true)\]
+Compiling architecture rtl of entity floating_point_v7_1_21.special_detect [\special_detect(c_xdevicefamily=...]
+Compiling architecture synth of entity xbip_pipe_v3_0_11.xbip_pipe_v3_0_11_viv [\xbip_pipe_v3_0_11_viv(c_latency...]
+Compiling architecture rtl of entity floating_point_v7_1_21.delay [\delay(length=3)\]
+Compiling architecture synth of entity xbip_pipe_v3_0_11.xbip_pipe_v3_0_11_viv [\xbip_pipe_v3_0_11_viv(c_latency...]
+Compiling architecture rtl of entity floating_point_v7_1_21.delay [\delay(width=2,length=3,fast_inp...]
+Compiling architecture synth of entity xbip_pipe_v3_0_11.xbip_pipe_v3_0_11_viv [\xbip_pipe_v3_0_11_viv(c_latency...]
+Compiling architecture rtl of entity floating_point_v7_1_21.delay [\delay(length=3,fast_input=true)...]
+Compiling architecture synth of entity xbip_pipe_v3_0_11.xbip_pipe_v3_0_11_viv [\xbip_pipe_v3_0_11_viv(c_latency...]
+Compiling architecture rtl of entity floating_point_v7_1_21.delay [\delay(length=4,fast_input=true)...]
+Compiling architecture synth of entity xbip_pipe_v3_0_11.xbip_pipe_v3_0_11_viv [\xbip_pipe_v3_0_11_viv(c_latency...]
+Compiling architecture rtl of entity floating_point_v7_1_21.delay [\delay(width=4,length=3,fast_inp...]
+Compiling architecture synth of entity xbip_pipe_v3_0_11.xbip_pipe_v3_0_11_viv [\xbip_pipe_v3_0_11_viv(c_latency...]
+Compiling architecture rtl of entity floating_point_v7_1_21.delay [\delay(width=8,length=2)\]
+Compiling architecture synth of entity xbip_pipe_v3_0_11.xbip_pipe_v3_0_11_viv [\xbip_pipe_v3_0_11_viv(c_has_ce=...]
+Compiling architecture rtl of entity floating_point_v7_1_21.delay [\delay(width=3,length=0,fast_inp...]
+Compiling architecture synth of entity xbip_pipe_v3_0_11.xbip_pipe_v3_0_11_viv [\xbip_pipe_v3_0_11_viv(c_latency...]
+Compiling architecture rtl of entity floating_point_v7_1_21.delay [\delay(width=4,fast_input=true)\]
+Compiling architecture synth of entity xbip_pipe_v3_0_11.xbip_pipe_v3_0_11_viv [\xbip_pipe_v3_0_11_viv(c_has_ce=...]
+Compiling architecture rtl of entity floating_point_v7_1_21.delay [\delay(length=0,fast_input=true)...]
+Compiling architecture synth of entity xbip_pipe_v3_0_11.xbip_pipe_v3_0_11_viv [\xbip_pipe_v3_0_11_viv(c_latency...]
+Compiling architecture rtl of entity floating_point_v7_1_21.delay [\delay(width=14)\]
+Compiling architecture rtl of entity floating_point_v7_1_21.flt_mult_exp [\flt_mult_exp(c_xdevicefamily="z...]
+Compiling architecture dsp48e1_v of entity unisim.DSP48E1 [\DSP48E1(acascreg=0,adreg=0,alum...]
+Compiling architecture synth of entity xbip_pipe_v3_0_11.xbip_pipe_v3_0_11_viv [\xbip_pipe_v3_0_11_viv(c_has_ce=...]
+Compiling architecture rtl of entity floating_point_v7_1_21.delay [\delay(width=30,length=0)\]
+Compiling architecture synth of entity xbip_pipe_v3_0_11.xbip_pipe_v3_0_11_viv [\xbip_pipe_v3_0_11_viv(c_has_ce=...]
+Compiling architecture rtl of entity floating_point_v7_1_21.delay [\delay(width=18,length=0)\]
+Compiling architecture rtl of entity floating_point_v7_1_21.dsp48e1_wrapper [\dsp48e1_wrapper(a_width=30,b_wi...]
+Compiling architecture synth of entity xbip_pipe_v3_0_11.xbip_pipe_v3_0_11_viv [\xbip_pipe_v3_0_11_viv(c_latency...]
+Compiling architecture rtl of entity floating_point_v7_1_21.delay [\delay(length=2)\]
+Compiling architecture synth of entity xbip_pipe_v3_0_11.xbip_pipe_v3_0_11_viv [\xbip_pipe_v3_0_11_viv(c_latency...]
+Compiling architecture rtl of entity floating_point_v7_1_21.delay [\delay(width=25)\]
+Compiling architecture struct of entity floating_point_v7_1_21.flt_round_dsp_opt_full [\flt_round_dsp_opt_full(c_xdevic...]
+Compiling architecture rtl of entity floating_point_v7_1_21.flt_mult_round [\flt_mult_round(c_xdevicefamily=...]
+Compiling architecture synth of entity floating_point_v7_1_21.flt_dec_op_lat [\flt_dec_op_lat(c_xdevicefamily=...]
+Compiling architecture rtl of entity floating_point_v7_1_21.flt_mult [\flt_mult(c_xdevicefamily="zynqu...]
+Compiling architecture synth of entity xbip_pipe_v3_0_11.xbip_pipe_v3_0_11_viv [\xbip_pipe_v3_0_11_viv(c_latency...]
+Compiling architecture xilinx of entity floating_point_v7_1_21.floating_point_v7_1_21_viv [\floating_point_v7_1_21_viv(c_xd...]
+Compiling architecture xilinx of entity floating_point_v7_1_21.floating_point_v7_1_21 [\floating_point_v7_1_21(c_xdevic...]
+Compiling architecture rope_hls_fmul_32ns_32ns_32_8_max_dsp_1_ip_arch of entity xil_defaultlib.rope_hls_fmul_32ns_32ns_32_8_max_dsp_1_ip [rope_hls_fmul_32ns_32ns_32_8_max...]
+Compiling module xil_defaultlib.rope_hls_fmul_32ns_32ns_32_8_max...
+Compiling architecture synth of entity xbip_pipe_v3_0_11.xbip_pipe_v3_0_11_viv [\xbip_pipe_v3_0_11_viv(c_has_ce=...]
+Compiling architecture rtl of entity floating_point_v7_1_21.delay [\delay(width=31,length=0)\]
+Compiling architecture synth of entity xbip_pipe_v3_0_11.xbip_pipe_v3_0_11_viv [\xbip_pipe_v3_0_11_viv(c_latency...]
+Compiling architecture rtl of entity floating_point_v7_1_21.delay [\delay(width=32)\]
+Compiling architecture struct of entity floating_point_v7_1_21.carry_chain [\carry_chain(c_xdevicefamily="zy...]
+Compiling architecture synth of entity xbip_pipe_v3_0_11.xbip_pipe_v3_0_11_viv [\xbip_pipe_v3_0_11_viv(c_latency...]
+Compiling architecture rtl of entity floating_point_v7_1_21.delay [\delay(width=4)\]
+Compiling architecture rtl of entity floating_point_v7_1_21.norm_zero_det [\norm_zero_det(data_width=7,norm...]
+Compiling architecture synth of entity xbip_pipe_v3_0_11.xbip_pipe_v3_0_11_viv [\xbip_pipe_v3_0_11_viv(c_has_ce=...]
+Compiling architecture rtl of entity floating_point_v7_1_21.delay [\delay(width=4,length=0,fast_inp...]
+Compiling architecture rtl of entity floating_point_v7_1_21.mux4 [\mux4(c_xdevicefamily="zynquplus...]
+Compiling architecture synth of entity xbip_pipe_v3_0_11.xbip_pipe_v3_0_11_viv [\xbip_pipe_v3_0_11_viv(c_latency...]
+Compiling architecture rtl of entity floating_point_v7_1_21.delay [\delay(width=2)\]
+Compiling architecture rtl of entity floating_point_v7_1_21.mux4 [\mux4(c_xdevicefamily="zynquplus...]
+Compiling architecture synth of entity xbip_pipe_v3_0_11.xbip_pipe_v3_0_11_viv [\xbip_pipe_v3_0_11_viv(c_has_ce=...]
+Compiling architecture rtl of entity floating_point_v7_1_21.delay [\delay(width=8,length=0,fast_inp...]
+Compiling architecture struct of entity floating_point_v7_1_21.carry_chain [\carry_chain(c_xdevicefamily="zy...]
+Compiling architecture rtl of entity floating_point_v7_1_21.lead_zero_encode [\lead_zero_encode(c_xdevicefamil...]
+Compiling architecture rtl of entity floating_point_v7_1_21.shift_msb_first [\shift_msb_first(a_width=32,resu...]
+Compiling architecture synth of entity xbip_pipe_v3_0_11.xbip_pipe_v3_0_11_viv [\xbip_pipe_v3_0_11_viv(c_latency...]
+Compiling architecture rtl of entity floating_point_v7_1_21.delay [\delay(width=8)\]
+Compiling architecture synth of entity xbip_pipe_v3_0_11.xbip_pipe_v3_0_11_viv [\xbip_pipe_v3_0_11_viv(c_has_ce=...]
+Compiling architecture rtl of entity floating_point_v7_1_21.delay [\delay(width=8,length=0)\]
+Compiling architecture synth of entity xbip_pipe_v3_0_11.xbip_pipe_v3_0_11_viv [\xbip_pipe_v3_0_11_viv(c_has_ce=...]
+Compiling architecture rtl of entity floating_point_v7_1_21.delay [\delay(width=11,length=0)\]
+Compiling architecture synth of entity xbip_pipe_v3_0_11.xbip_pipe_v3_0_11_viv [\xbip_pipe_v3_0_11_viv(c_latency...]
+Compiling architecture rtl of entity floating_point_v7_1_21.delay [\delay(width=12)\]
+Compiling architecture struct of entity floating_point_v7_1_21.carry_chain [\carry_chain(c_xdevicefamily="zy...]
+Compiling architecture synth of entity xbip_pipe_v3_0_11.xbip_pipe_v3_0_11_viv [\xbip_pipe_v3_0_11_viv(c_latency...]
+Compiling architecture rtl of entity floating_point_v7_1_21.delay [\delay(width=11)\]
+Compiling architecture struct of entity floating_point_v7_1_21.carry_chain [\carry_chain(c_xdevicefamily="zy...]
+Compiling architecture synth of entity xbip_pipe_v3_0_11.xbip_pipe_v3_0_11_viv [\xbip_pipe_v3_0_11_viv(c_has_ce=...]
+Compiling architecture rtl of entity floating_point_v7_1_21.delay [\delay(width=14,length=0)\]
+Compiling architecture synth of entity xbip_pipe_v3_0_11.xbip_pipe_v3_0_11_viv [\xbip_pipe_v3_0_11_viv(c_has_ce=...]
+Compiling architecture rtl of entity floating_point_v7_1_21.delay [\delay(width=3,length=0)\]
+Compiling architecture synth of entity xbip_pipe_v3_0_11.xbip_pipe_v3_0_11_viv [\xbip_pipe_v3_0_11_viv(c_has_ce=...]
+Compiling architecture rtl of entity floating_point_v7_1_21.delay [\delay(width=2,length=0)\]
+Compiling architecture synth of entity xbip_pipe_v3_0_11.xbip_pipe_v3_0_11_viv [\xbip_pipe_v3_0_11_viv(c_has_ce=...]
+Compiling architecture rtl of entity floating_point_v7_1_21.delay [\delay(width=2,length=0,fast_inp...]
+Compiling architecture struct of entity floating_point_v7_1_21.carry_chain [\carry_chain(c_xdevicefamily="zy...]
+Compiling architecture rtl of entity floating_point_v7_1_21.flt_round_bit [\flt_round_bit(c_xdevicefamily="...]
+Compiling architecture rtl of entity floating_point_v7_1_21.renorm_and_round_logic [\renorm_and_round_logic(c_xdevic...]
+Compiling architecture synth of entity xbip_pipe_v3_0_11.xbip_pipe_v3_0_11_viv [\xbip_pipe_v3_0_11_viv(c_latency...]
+Compiling architecture rtl of entity floating_point_v7_1_21.delay [\delay(length=4)\]
+Compiling architecture synth of entity floating_point_v7_1_21.fix_to_flt_conv_exp [\fix_to_flt_conv_exp(c_xdevicefa...]
+Compiling architecture synth of entity floating_point_v7_1_21.flt_dec_op [\flt_dec_op(c_xdevicefamily="zyn...]
+Compiling architecture struct of entity floating_point_v7_1_21.fix_to_flt_conv [\fix_to_flt_conv(c_xdevicefamily...]
+Compiling architecture synth of entity xbip_pipe_v3_0_11.xbip_pipe_v3_0_11_viv [\xbip_pipe_v3_0_11_viv(c_latency...]
+Compiling architecture xilinx of entity floating_point_v7_1_21.floating_point_v7_1_21_viv [\floating_point_v7_1_21_viv(c_xd...]
+Compiling architecture xilinx of entity floating_point_v7_1_21.floating_point_v7_1_21 [\floating_point_v7_1_21(c_xdevic...]
+Compiling architecture rope_hls_sitofp_32s_32_7_no_dsp_1_ip_arch of entity xil_defaultlib.rope_hls_sitofp_32s_32_7_no_dsp_1_ip [rope_hls_sitofp_32s_32_7_no_dsp_...]
+Compiling module xil_defaultlib.rope_hls_sitofp_32s_32_7_no_dsp_...
+Compiling architecture rope_hls_sitofp_32ns_32_7_no_dsp_1_ip_arch of entity xil_defaultlib.rope_hls_sitofp_32ns_32_7_no_dsp_1_ip [rope_hls_sitofp_32ns_32_7_no_dsp...]
+Compiling module xil_defaultlib.rope_hls_sitofp_32ns_32_7_no_dsp...
+Compiling architecture synth of entity xbip_pipe_v3_0_11.xbip_pipe_v3_0_11_viv [\xbip_pipe_v3_0_11_viv(c_latency...]
+Compiling architecture rtl of entity floating_point_v7_1_21.delay [\delay(width=23)\]
+Compiling architecture struct of entity floating_point_v7_1_21.carry_chain [\carry_chain(c_xdevicefamily="ki...]
+Compiling architecture synth of entity floating_point_v7_1_21.compare_eq_im [\compare_eq_im(c_xdevicefamily="...]
+Compiling architecture rtl of entity floating_point_v7_1_21.special_detect [\special_detect(a_fw=24)(1,7)\]
+Compiling architecture rtl of entity floating_point_v7_1_21.flt_to_flt_conv_exp [\flt_to_flt_conv_exp(r_w=64,r_ew...]
+Compiling architecture synth of entity floating_point_v7_1_21.flt_dec_op [\flt_dec_op(c_xdevicefamily="zyn...]
+Compiling architecture rtl of entity floating_point_v7_1_21.flt_to_flt_conv [\flt_to_flt_conv(c_xdevicefamily...]
+Compiling architecture synth of entity xbip_pipe_v3_0_11.xbip_pipe_v3_0_11_viv [\xbip_pipe_v3_0_11_viv(c_latency...]
+Compiling architecture synth of entity xbip_pipe_v3_0_11.xbip_pipe_v3_0_11_viv [\xbip_pipe_v3_0_11_viv(c_has_ce=...]
+Compiling architecture rtl of entity floating_point_v7_1_21.delay [\delay(width=64,length=0)\]
+Compiling architecture xilinx of entity floating_point_v7_1_21.floating_point_v7_1_21_viv [\floating_point_v7_1_21_viv(c_xd...]
+Compiling architecture xilinx of entity floating_point_v7_1_21.floating_point_v7_1_21 [\floating_point_v7_1_21(c_xdevic...]
+Compiling architecture rope_hls_fpext_32ns_64_4_no_dsp_1_ip_arch of entity xil_defaultlib.rope_hls_fpext_32ns_64_4_no_dsp_1_ip [rope_hls_fpext_32ns_64_4_no_dsp_...]
+Compiling module xil_defaultlib.rope_hls_fpext_32ns_64_4_no_dsp_...
+Compiling module xil_defaultlib.rope_hls_bitselect_1ns_54ns_6ns_...
+Compiling module xil_defaultlib.rope_hls_sparsemux_7_2_16_1_1(di...
+Compiling module xil_defaultlib.rope_hls_sparsemux_7_2_1_1_1(sel...
+Compiling module xil_defaultlib.rope_hls_mul_16s_16s_32_2_1(NUM_...
+Compiling module xil_defaultlib.rope_hls_mac_mulsub_16s_16s_32s_...
+Compiling module xil_defaultlib.rope_hls_mac_mulsub_16s_16s_32s_...
+Compiling module xil_defaultlib.rope_hls_flow_control_loop_pipe_...
+Compiling module xil_defaultlib.rope_hls_regslice_both(DataWidth...
+Compiling module xil_defaultlib.rope_hls_regslice_both(DataWidth...
+Compiling module xil_defaultlib.rope_hls_regslice_both(DataWidth...
+Compiling module xil_defaultlib.rope_hls
+Compiling module xil_defaultlib.rope_hls_axis_wrapper_default
+Compiling module xil_defaultlib.rope_selectable_top(IMPLEMENTATI...
+Compiling module xil_defaultlib.axis_assertions(LABEL="s_axis")
+Compiling module xil_defaultlib.axis_assertions(LABEL="m_axis")
+Compiling module xil_defaultlib.rope_axis_smoke_tb(IMPLEMENTATIO...
+Compiling module xil_defaultlib.glbl
+Built simulation snapshot rope_axis_smoke_tb_behav
+xsim rope_axis_smoke_tb_behav -key {Behavioral:sim_1:Functional:rope_axis_smoke_tb} -tclbatch rope_axis_smoke_tb.tcl -log simulate.log
+
+****** xsim v2025.2 (64-bit)
+  **** SW Build 6299465 on Fri Nov 14 12:34:56 MST 2025
+  **** IP Build 6300035 on Fri Nov 14 10:48:45 MST 2025
+  **** SharedData Build 6298862 on Thu Nov 13 04:50:51 MST 2025
+  **** Start of session at: Mon Jun 15 14:13:37 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source xsim.dir/rope_axis_smoke_tb_behav/xsim_script.tcl
+# xsim {rope_axis_smoke_tb_behav} -autoloadwcfg -tclbatch {rope_axis_smoke_tb.tcl} -key {Behavioral:sim_1:Functional:rope_axis_smoke_tb}
+Time resolution is 1 ps
+source rope_axis_smoke_tb.tcl
+## set curr_wave [current_wave_config]
+## if { [string length $curr_wave] == 0 } {
+##   if { [llength [get_objects]] > 0} {
+##     add_wave /
+##     set_property needs_save false [current_wave_config]
+##   } else {
+##      send_msg_id Add_Wave-1 WARNING "No top level signals found. Simulator will start without a wave window. If you want to open a wave window go to 'File->New Waveform Configuration' or type 'create_wave_config' in the TCL console."
+##   }
+## }
+## run 600us
+[smoke] IMPLEMENTATION=HLS NBEATS=256
+[FAIL] beat 15: m_tuser=1 expected position=0
+[FAIL] beat 15: TLAST not set on head end
+[FAIL] beat 31: m_tuser=2 expected position=1
+[FAIL] beat 31: TLAST not set on head end
+[smoke] IMPLEMENTATION=HLS beats_out=256 bit_exact=322 mism=1726 max_lsb=65535 x_count=0 frame_fail=31
+RESULT: FAIL (beats_out=256 x_count=0 frame_fail=31 mism=1726 max_lsb=65535)
+$finish called at time : 3565 ns : File "/home/jotshawlinux/Downloads/rope-hls-vs-rtl/harness/rope_axis_smoke_tb.sv" Line 159
+## quit
+INFO: xsimkernel Simulation Memory Usage: 315648 KB (Peak: 363596 KB), Simulation CPU Usage: 1270 ms
+INFO: [Common 17-206] Exiting xsim at Mon Jun 15 14:13:39 2026...
