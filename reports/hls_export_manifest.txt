@@ -1,0 +1,44 @@
+HLS export manifest - 2026-06-15T17:21:52Z
+Top module: rope_hls
+Exported Verilog dir: build/hls/hls/syn/verilog
+Exported top file:    build/hls/hls/syn/verilog/rope_hls.v
+
+Exported Verilog files:
+  build/hls/hls/syn/verilog/rope_hls_bitselect_1ns_54ns_6ns_1_1_1.v
+  build/hls/hls/syn/verilog/rope_hls_ctlz_30_30_1_0.v
+  build/hls/hls/syn/verilog/rope_hls_ctlz_32_32_1_0.v
+  build/hls/hls/syn/verilog/rope_hls_flow_control_loop_pipe_no_ap_cont.v
+  build/hls/hls/syn/verilog/rope_hls_fmul_32ns_32ns_32_8_max_dsp_1.v
+  build/hls/hls/syn/verilog/rope_hls_fpext_32ns_64_4_no_dsp_1.v
+  build/hls/hls/syn/verilog/rope_hls_mac_muladd_13s_12ns_16s_25_4_0.v
+  build/hls/hls/syn/verilog/rope_hls_mac_mulsub_16s_16s_32s_32_4_1.v
+  build/hls/hls/syn/verilog/rope_hls_mul_10s_36s_36_5_0.v
+  build/hls/hls/syn/verilog/rope_hls_mul_15ns_15ns_30_2_0.v
+  build/hls/hls/syn/verilog/rope_hls_mul_15ns_15s_30_2_0.v
+  build/hls/hls/syn/verilog/rope_hls_mul_16s_16s_32_2_1.v
+  build/hls/hls/syn/verilog/rope_hls_mul_18ns_18ns_36_2_0.v
+  build/hls/hls/syn/verilog/rope_hls_mul_23s_22ns_45_5_0.v
+  build/hls/hls/syn/verilog/rope_hls_mul_25s_39ns_63_5_0.v
+  build/hls/hls/syn/verilog/rope_hls_mul_30s_29ns_58_5_0.v
+  build/hls/hls/syn/verilog/rope_hls_mul_80s_24ns_80_5_0.v
+  build/hls/hls/syn/verilog/rope_hls_pow_generic_float_s_pow_reduce_anonymous_namespace_table_exp_Z1_ap_ufixed_arrbkb.v
+  build/hls/hls/syn/verilog/rope_hls_pow_generic_float_s_pow_reduce_anonymous_namespace_table_f_Z2_ap_ufixed_arraycud.v
+  build/hls/hls/syn/verilog/rope_hls_pow_generic_float_s.v
+  build/hls/hls/syn/verilog/rope_hls_regslice_both.v
+  build/hls/hls/syn/verilog/rope_hls_sin_or_cos_float_s_ref_4oPi_table_100_ROM_1P_LUTRAM_1R.v
+  build/hls/hls/syn/verilog/rope_hls_sin_or_cos_float_s_second_order_float_sin_cos_K0_ROM_1P_LUTRAM_1R.v
+  build/hls/hls/syn/verilog/rope_hls_sin_or_cos_float_s_second_order_float_sin_cos_K1_ROM_1P_LUTRAM_1R.v
+  build/hls/hls/syn/verilog/rope_hls_sin_or_cos_float_s_second_order_float_sin_cos_K2_ROM_1P_LUTRAM_1R.v
+  build/hls/hls/syn/verilog/rope_hls_sin_or_cos_float_s.v
+  build/hls/hls/syn/verilog/rope_hls_sitofp_32ns_32_7_no_dsp_1.v
+  build/hls/hls/syn/verilog/rope_hls_sitofp_32s_32_7_no_dsp_1.v
+  build/hls/hls/syn/verilog/rope_hls_sparsemux_11_4_32_1_0.v
+  build/hls/hls/syn/verilog/rope_hls_sparsemux_17_3_1_1_0.v
+  build/hls/hls/syn/verilog/rope_hls_sparsemux_33_4_1_1_0.v
+  build/hls/hls/syn/verilog/rope_hls_sparsemux_7_2_1_1_1.v
+  build/hls/hls/syn/verilog/rope_hls_sparsemux_7_2_16_1_1.v
+  build/hls/hls/syn/verilog/rope_hls.v
+
+Packaged IP archive(s):
+  build/hls/hls/impl/ip/xilinx_com_hls_rope_hls_1_0.zip (241046 bytes)
+  build/hls/rope_hls.zip (241046 bytes)

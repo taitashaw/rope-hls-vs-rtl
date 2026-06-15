@@ -1,0 +1,45 @@
+### HLS interface summary (from rope_hls_csynth.rpt)
+== Interface
+================================================================
+* Summary: 
++--------------+-----+-----+--------------+----------------+--------------+
+|   RTL Ports  | Dir | Bits|   Protocol   |  Source Object |    C Type    |
++--------------+-----+-----+--------------+----------------+--------------+
+|ap_clk        |   in|    1|  ap_ctrl_none|        rope_hls|  return value|
+|ap_rst_n      |   in|    1|  ap_ctrl_none|        rope_hls|  return value|
+|in_r_TVALID   |   in|    1|          axis|   in_r_V_last_V|       pointer|
+|in_r_TREADY   |  out|    1|          axis|   in_r_V_last_V|       pointer|
+|in_r_TLAST    |   in|    1|          axis|   in_r_V_last_V|       pointer|
+|out_r_TREADY  |   in|    1|          axis|  out_r_V_last_V|       pointer|
+|out_r_TVALID  |  out|    1|          axis|  out_r_V_last_V|       pointer|
+|out_r_TLAST   |  out|    1|          axis|  out_r_V_last_V|       pointer|
+|in_r_TDATA    |   in|  128|          axis|   in_r_V_data_V|       pointer|
+|in_r_TKEEP    |   in|   16|          axis|   in_r_V_keep_V|       pointer|
+|in_r_TSTRB    |   in|   16|          axis|   in_r_V_strb_V|       pointer|
+|in_r_TUSER    |   in|   16|          axis|   in_r_V_user_V|       pointer|
+|out_r_TDATA   |  out|  128|          axis|  out_r_V_data_V|       pointer|
+|out_r_TKEEP   |  out|   16|          axis|  out_r_V_keep_V|       pointer|
+|out_r_TSTRB   |  out|   16|          axis|  out_r_V_strb_V|       pointer|
+|out_r_TUSER   |  out|   16|          axis|  out_r_V_user_V|       pointer|
++--------------+-----+-----+--------------+----------------+--------------+
+
+
+### Exported top-level module ports (rope_hls.v)
+module rope_hls (
+        ap_clk,
+        ap_rst_n,
+        in_r_TVALID,
+        out_r_TREADY,
+        in_r_TDATA,
+        in_r_TREADY,
+        in_r_TKEEP,
+        in_r_TSTRB,
+        in_r_TUSER,
+        in_r_TLAST,
+        out_r_TDATA,
+        out_r_TVALID,
+        out_r_TKEEP,
+        out_r_TSTRB,
+        out_r_TUSER,
+        out_r_TLAST
+);

@@ -1,0 +1,12 @@
+# Vitis 2025.2 unified-flow HLS config template for the naive RoPE kernel.
+# run_hls.sh substitutes @ROOT@ with the absolute repository root at runtime,
+# because vitis-run resolves syn.file / tb.file against work_dir, not the repo.
+part=xczu7ev-ffvc1156-2-e
+
+[hls]
+clock=2.5
+flow_target=vivado
+syn.file=@ROOT@/hls/rope_hls.cpp
+syn.top=rope_hls
+tb.file=@ROOT@/harness/rope_hls_tb.cpp
+package.output.format=ip
