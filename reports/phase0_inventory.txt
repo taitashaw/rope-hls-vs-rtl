@@ -1,0 +1,113 @@
+================================================================
+Phase 0 inventory and risk register
+ShawSilicon HLS versus hand-RTL RoPE latency bake-off
+Author: John Bagshaw
+================================================================
+
+REPOSITORY STATE
+----------------
+Path:            ~/Downloads/rope-hls-vs-rtl
+Branch:          master
+Commits:         NONE. git log exits 128. All Phase 0 and Phase 1 work is
+                 present on disk but UNCOMMITTED. The prior session stopped at
+                 the Phase 1 gate awaiting a bit-exactness decision and never
+                 committed. This phase makes the first local commit.
+Git identity:    John Bagshaw <32228434+taitashaw@users.noreply.github.com>
+.gitignore:      created this phase (build/ and HLS scratch excluded)
+
+TOOLCHAIN (verified present)
+----------------------------
+v++         v2025.2   /tools/Xilinx/2025.2/Vitis/bin
+vitis-run   v2025.2   /tools/Xilinx/2025.2/Vitis/bin
+vivado      v2025.2   /tools/Xilinx/2025.2/Vivado/bin
+xsim        v2025.2   Vivado Simulator
+python3     3.12.3
+Confirmed: no standalone vitis_hls binary in 2025.2 (HLS via v++ / vitis-run).
+Confirmed: no settings64.sh in the install tree (PATH is sufficient).
+Confirmed: get_parts xczu7ev-ffvc1156-2-e returns 1 match (target available).
+HLS help captured verbatim in reports/hls_help.txt.
+
+ON-DISK FILES (uncommitted working tree)
+----------------------------------------
+rtl/      rope_engine.sv (345 L), rope_engine_axis.v (68 L), rope_rotate_pe.sv,
+          rope_sincos_lut_bank.sv, rope_skid_fifo.sv, rope_engine.xdc
+golden/   rope_golden.py (Q1.15 golden, --gen-vectors)
+golden/vectors/  GENERATED: stim.hex, expected.hex, positions.hex, cos/sin LUTs,
+          config.vh. Regenerable via golden/rope_golden.py --gen-vectors.
+harness/  rope_engine_tb.sv, rope_engine_bp_tb.sv (LFSR backpressure P=0.6),
+          rope_hls_tb.cpp (115 L, reads the shared vectors)
+hls/      rope_hls.cpp (113 L, naive float trig, Q1.15 datapath), rope_hls.cfg (9 L)
+docs/     CONTRACT.md
+reports/  hls_csynth.rpt (REAL prior synth artifact), hls_help.txt, tool_versions.txt,
+          this file, REPRODUCIBILITY.md (docs/)
+scripts/  run_hls.sh (30 L)
+LICENSE   Apache 2.0
+build/    127 MB of Vitis HLS scratch + exported RTL/IP. GITIGNORED.
+
+EXISTING PHASE 1 STATUS (prior session, on disk, regenerate before publishing)
+------------------------------------------------------------------------------
+Candidate measurements from the prior run (NOT authoritative until regenerated
+by the repaired turnkey flow this phase set will produce):
+  C-synthesis (reports/hls_csynth.rpt): ap_clk target 2.50 ns, estimated 3.711 ns,
+    II achieved 1, beats-loop iteration latency 90 cycles, DSP 184, LUT 51839,
+    FF 43478, BRAM_18K 4 (all HLS ESTIMATES, not post-route).
+  Numerical accuracy vs Q1.15 golden: max_abs_err 6.104e-05, 1955/2048 bit-exact,
+    93 mismatches (csim print, not yet captured to a CSV).
+  Cosim: unavailable for this kernel (ap_ctrl_none + non-blocking stream;
+    HLS 200-1621 / COSIM 212-382). Cycle-accurate latency deferred to Phase 2B.
+
+STALE / INCONSISTENT / REPAIR ITEMS
+-----------------------------------
+1. hls/rope_hls.cfg uses repo-relative source paths (syn.file=hls/rope_hls.cpp,
+   tb.file=harness/rope_hls_tb.cpp). vitis-run resolves these against work_dir,
+   not repo root, so the committed flow fails to find sources. Prior runs used a
+   /tmp absolute-path cfg as a workaround. Phase 1 repair: convert to
+   hls/rope_hls.cfg.template and have run_hls.sh emit a resolved absolute-path
+   cfg at runtime.
+2. syn.output.format=ip is deprecated in 2025.2 (warning 200-2059, suggests
+   package.output.format). Functional but should be updated in Phase 1.
+3. harness/rope_hls_tb.cpp location differs from the Section 6 target layout
+   (hls/rope_hls_tb.cpp). Left in place per the do-not-relocate-working-files
+   rule; relocation only if a phase needs it.
+4. .gitkeep files remain in dirs that now hold real content; harmless, can be
+   pruned later.
+No fabricated-looking result files were found. reports/hls_csynth.rpt is a
+genuine tool artifact.
+
+RISK REGISTER
+-------------
+R1  Unsupported 2025.2 command assumptions. Mitigation: reports/hls_help.txt
+    captured; scripts use only confirmed flags (v++ -c --mode hls, vitis-run
+    --mode hls --csim/--cosim, --config, --work_dir).
+R2  HLS exported-RTL interface mismatch. The HLS top exposes ap_clk/ap_rst_n and
+    generated AXIS port names, not the shared contract names. Mitigation: Phase
+    2A wrapper normalizes ports; do not let the testbench know two interfaces.
+R3  Reset polarity mismatch. HLS ap_rst_n vs RTL rst_n vs AXIS aresetn.
+    Mitigation: wrapper reconciles; assertion checks X-after-reset-deassert.
+R4  Sideband alignment risk. TUSER (position) and TLAST must stay aligned with
+    payload through both kernels. Mitigation: per-beat checker compares position
+    and TLAST; SVA for stability under stall.
+R5  AXI backpressure correctness. Output must hold stable while valid and not
+    ready. Mitigation: bp testbench (P=0.6 LFSR) plus axis_assertions.sv in 2A.
+R6  Fixed versus variable latency conflation. Acceptance vs retirement vs
+    internal-compute latency must not be mixed. Mitigation: Phase 2B defines all
+    three explicitly and labels jitter source.
+R7  HLS C-sim versus RTL behavior differences. Cosim unavailable for this control
+    style. Mitigation: measure cycle-accurate latency on exported RTL via the
+    XSim harness in Phase 2B (the tool itself recommends a custom RTL testbench).
+R8  Synthesis-estimate versus Vivado-implementation divergence. HLS estimates
+    (DSP/LUT/FF/timing) are not physical. Mitigation: Phase 3 runs both kernels
+    through Vivado OOC; report post-synth and post-route separately, never merge
+    stages without labels.
+R9  OOC versus integrated timing. Kernel OOC timing differs from integrated.
+    Mitigation: Phase 4 reports integrated timing separately from OOC kernel
+    timing and explains wrapper/interconnect overhead.
+R10 Generated-IP packaging risks. HLS IP zip / RTL IP packaging must be
+    reproducible from Tcl. Mitigation: integration scripts regenerate; no GUI
+    dependency; record steps.
+R11 Licensing / generated-file concerns. Apache 2.0 LICENSE present. build/
+    scratch gitignored. No secrets. Generated vectors regenerable from the
+    golden; safe to commit or regenerate.
+R12 400 MHz floor is post-route only. Risk of accepting a synthesis or
+    constraint-only Fmax. Mitigation: Phase R success = post-route WNS >= 0 at
+    2.500 ns, nothing weaker.

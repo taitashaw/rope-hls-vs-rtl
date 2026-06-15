@@ -1,0 +1,15 @@
+ShawSilicon rope-hls-vs-rtl - tool versions
+Recorded: 2026-06-15T17:06:21Z
+Host PATH roots: /tools/Xilinx/2025.2/{Vivado,Vitis}/bin
+
+
+****** v++ v2025.2 (64-bit)
+
+****** vitis-run v2025.2 (64-bit)
+vivado v2025.2 (64-bit)
+Tool Version Limit: 2025.11
+Vivado Simulator v2025.2
+Python 3.12.3
+
+Target part: xczu7ev-ffvc1156-2-e (get_parts -> 1 match)
+Clock target: 2.500 ns (400 MHz)

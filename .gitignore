@@ -1,0 +1,22 @@
+# Vitis / Vivado build scratch (large, regenerable). Commit summarized reports
+# under reports/ and CSVs under results/, not the raw work trees.
+build/
+*.jou
+*.log
+*.pb
+*.str
+.Xil/
+vivado*.jou
+vivado*.log
+xsim.dir/
+xsimcrash.log
+.ipcache/
+*_x.zip
+
+# Python scratch
+__pycache__/
+*.pyc
+
+# Editor scratch
+*.swp
+*~
