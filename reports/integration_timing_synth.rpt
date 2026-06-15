@@ -1,0 +1,356 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+--------------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version      : Vivado v.2025.2 (lin64) Build 6299465 Fri Nov 14 12:34:56 MST 2025
+| Date              : Mon Jun 15 18:39:31 2026
+| Host              : jotshawlinux-Legion running 64-bit Ubuntu 24.04.4 LTS
+| Command           : report_timing_summary -file /home/jotshawlinux/Downloads/rope-hls-vs-rtl/reports/integration_timing_synth.rpt
+| Design            : rope_integration_wrapper
+| Device            : xczu7ev-ffvc1156
+| Speed File        : -2  PRODUCTION 1.30 05-15-2022
+| Design State      : Synthesized
+| Temperature Grade : E
+--------------------------------------------------------------------------------------------------------------------------------------------------
+
+Timing Summary Report
+
+------------------------------------------------------------------------------------------------
+| Timer Settings
+| --------------
+------------------------------------------------------------------------------------------------
+
+  Enable Multi Corner Analysis               :  Yes
+  Enable Pessimism Removal                   :  Yes
+  Pessimism Removal Resolution               :  Nearest Common Node
+  Enable Input Delay Default Clock           :  No
+  Enable Preset / Clear Arcs                 :  No
+  Disable Flight Delays                      :  No
+  Ignore I/O Paths                           :  No
+  Timing Early Launch at Borrowing Latches   :  No
+  Borrow Time for Max Delay Exceptions       :  Yes
+  Merge Timing Exceptions                    :  Yes
+  Inter-SLR Compensation                     :  Conservative
+
+  Corner  Analyze    Analyze    
+  Name    Max Paths  Min Paths  
+  ------  ---------  ---------  
+  Slow    Yes        Yes        
+  Fast    Yes        Yes        
+
+
+------------------------------------------------------------------------------------------------
+| Report Methodology
+| ------------------
+------------------------------------------------------------------------------------------------
+
+No report available as report_methodology has not been run prior. Run report_methodology on the current design for the summary of methodology violations.
+
+
+
+check_timing report
+
+Table of Contents
+-----------------
+1. checking no_clock (0)
+2. checking constant_clock (0)
+3. checking pulse_width_clock (0)
+4. checking unconstrained_internal_endpoints (0)
+5. checking no_input_delay (1)
+6. checking no_output_delay (128)
+7. checking multiple_clock (0)
+8. checking generated_clocks (0)
+9. checking loops (0)
+10. checking partial_input_delay (0)
+11. checking partial_output_delay (0)
+12. checking latch_loops (0)
+
+1. checking no_clock (0)
+------------------------
+ There are 0 register/latch pins with no clock.
+
+
+2. checking constant_clock (0)
+------------------------------
+ There are 0 register/latch pins with constant_clock.
+
+
+3. checking pulse_width_clock (0)
+---------------------------------
+ There are 0 register/latch pins which need pulse_width check
+
+
+4. checking unconstrained_internal_endpoints (0)
+------------------------------------------------
+ There are 0 pins that are not constrained for maximum delay.
+
+ There are 0 pins that are not constrained for maximum delay due to constant clock.
+
+
+5. checking no_input_delay (1)
+------------------------------
+ There are 0 input ports with no input delay specified.
+
+ There is 1 input port with no input delay but user has a false path constraint. (MEDIUM)
+
+
+6. checking no_output_delay (128)
+---------------------------------
+ There are 128 ports with no output delay specified. (HIGH)
+
+ There are 0 ports with no output delay but user has a false path constraint
+
+ There are 0 ports with no output delay but with a timing clock defined on it or propagating through it
+
+
+7. checking multiple_clock (0)
+------------------------------
+ There are 0 register/latch pins with multiple clocks.
+
+
+8. checking generated_clocks (0)
+--------------------------------
+ There are 0 generated clocks that are not connected to a clock source.
+
+
+9. checking loops (0)
+---------------------
+ There are 0 combinational loops in the design.
+
+
+10. checking partial_input_delay (0)
+------------------------------------
+ There are 0 input ports with partial input delay specified.
+
+
+11. checking partial_output_delay (0)
+-------------------------------------
+ There are 0 ports with partial output delay specified.
+
+
+12. checking latch_loops (0)
+----------------------------
+ There are 0 combinational latch loops in the design through latch input
+
+
+
+------------------------------------------------------------------------------------------------
+| Design Timing Summary
+| ---------------------
+------------------------------------------------------------------------------------------------
+
+    WNS(ns)      TNS(ns)  TNS Failing Endpoints  TNS Total Endpoints      WHS(ns)      THS(ns)  THS Failing Endpoints  THS Total Endpoints     WPWS(ns)     TPWS(ns)  TPWS Failing Endpoints  TPWS Total Endpoints  
+    -------      -------  ---------------------  -------------------      -------      -------  ---------------------  -------------------     --------     --------  ----------------------  --------------------  
+      0.075        0.000                      0                77401       -0.251     -989.926                   6370                77401        0.708        0.000                       0                 23758  
+
+
+Timing constraints are not met.
+
+
+------------------------------------------------------------------------------------------------
+| Clock Summary
+| -------------
+------------------------------------------------------------------------------------------------
+
+Clock  Waveform(ns)         Period(ns)      Frequency(MHz)
+-----  ------------         ----------      --------------
+clk    {0.000 1.250}        2.500           400.000         
+
+
+------------------------------------------------------------------------------------------------
+| Intra Clock Table
+| -----------------
+------------------------------------------------------------------------------------------------
+
+Clock             WNS(ns)      TNS(ns)  TNS Failing Endpoints  TNS Total Endpoints      WHS(ns)      THS(ns)  THS Failing Endpoints  THS Total Endpoints     WPWS(ns)     TPWS(ns)  TPWS Failing Endpoints  TPWS Total Endpoints  
+-----             -------      -------  ---------------------  -------------------      -------      -------  ---------------------  -------------------     --------     --------  ----------------------  --------------------  
+clk                 0.075        0.000                      0                77401       -0.251     -989.926                   6370                77401        0.708        0.000                       0                 23758  
+
+
+------------------------------------------------------------------------------------------------
+| Inter Clock Table
+| -----------------
+------------------------------------------------------------------------------------------------
+
+From Clock    To Clock          WNS(ns)      TNS(ns)  TNS Failing Endpoints  TNS Total Endpoints      WHS(ns)      THS(ns)  THS Failing Endpoints  THS Total Endpoints  
+----------    --------          -------      -------  ---------------------  -------------------      -------      -------  ---------------------  -------------------  
+
+
+------------------------------------------------------------------------------------------------
+| Other Path Groups Table
+| -----------------------
+------------------------------------------------------------------------------------------------
+
+Path Group    From Clock    To Clock          WNS(ns)      TNS(ns)  TNS Failing Endpoints  TNS Total Endpoints      WHS(ns)      THS(ns)  THS Failing Endpoints  THS Total Endpoints  
+----------    ----------    --------          -------      -------  ---------------------  -------------------      -------      -------  ---------------------  -------------------  
+
+
+------------------------------------------------------------------------------------------------
+| Timing Details
+| --------------
+------------------------------------------------------------------------------------------------
+
+
+---------------------------------------------------------------------------------------------------
+From Clock:  clk
+  To Clock:  clk
+
+Setup :            0  Failing Endpoints,  Worst Slack        0.075ns,  Total Violation        0.000ns
+Hold  :         6370  Failing Endpoints,  Worst Slack       -0.251ns,  Total Violation     -989.926ns
+PW    :            0  Failing Endpoints,  Worst Slack        0.708ns,  Total Violation        0.000ns
+---------------------------------------------------------------------------------------------------
+
+
+Max Delay Paths
+--------------------------------------------------------------------------------------
+Slack (MET) :             0.075ns  (required time - arrival time)
+  Source:                 rope_integration_i/hls_kernel/inst/mul_16s_16s_32_2_1_U99/buff0_reg/DSP_OUTPUT_INST/CLK
+                            (rising edge-triggered cell DSP_OUTPUT clocked by clk  {rise@0.000ns fall@1.250ns period=2.500ns})
+  Destination:            rope_integration_i/hls_kernel/inst/regslice_both_out_r_V_data_V_U/data_p1_reg[16]/D
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@1.250ns period=2.500ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            2.500ns  (clk rise@2.500ns - clk rise@0.000ns)
+  Data Path Delay:        2.015ns  (logic 0.873ns (43.325%)  route 1.142ns (56.675%))
+  Logic Levels:           9  (CARRY8=5 LUT1=1 LUT2=1 LUT4=1 LUT6=1)
+  Clock Path Skew:        -0.400ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.835ns = ( 3.335 - 2.500 ) 
+    Source Clock Delay      (SCD):    2.940ns
+    Clock Pessimism Removal (CPR):    1.705ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=0)                   0.000     0.000    clk_IBUF_inst/I
+                         INBUF (Prop_INBUF_PAD_O)     0.582     0.582 r  clk_IBUF_inst/INBUF_INST/O
+                         net (fo=1, unplaced)         0.000     0.582    clk_IBUF_inst/OUT
+                         IBUFCTRL (Prop_IBUFCTRL_I_O)
+                                                      0.000     0.582 r  clk_IBUF_inst/IBUFCTRL_INST/O
+                         net (fo=24634, unplaced)     2.359     2.940    rope_integration_i/hls_kernel/inst/mul_16s_16s_32_2_1_U99/buff0_reg/CLK
+                         DSP_OUTPUT                                   r  rope_integration_i/hls_kernel/inst/mul_16s_16s_32_2_1_U99/buff0_reg/DSP_OUTPUT_INST/CLK
+  -------------------------------------------------------------------    -------------------
+                         DSP_OUTPUT (Prop_DSP_OUTPUT_CLK_P[0])
+                                                      0.213     3.153 r  rope_integration_i/hls_kernel/inst/mul_16s_16s_32_2_1_U99/buff0_reg/DSP_OUTPUT_INST/P[0]
+                         net (fo=4, unplaced)         0.219     3.372    rope_integration_i/hls_kernel/inst/mul_16s_16s_32_2_1_U99/trunc_ln100_reg_9523[0]
+                         LUT2 (Prop_LUT2_I0_O)        0.053     3.425 r  rope_integration_i/hls_kernel/inst/mul_16s_16s_32_2_1_U99/data_p1[31]_i_53/O
+                         net (fo=1, unplaced)         0.020     3.445    rope_integration_i/hls_kernel/inst/mul_16s_16s_32_2_1_U99/data_p1[31]_i_53_n_2
+                         CARRY8 (Prop_CARRY8_S[0]_CO[7])
+                                                      0.199     3.644 r  rope_integration_i/hls_kernel/inst/mul_16s_16s_32_2_1_U99/data_p1_reg[31]_i_37/CO[7]
+                         net (fo=1, unplaced)         0.005     3.649    rope_integration_i/hls_kernel/inst/mul_16s_16s_32_2_1_U99/data_p1_reg[31]_i_37_n_2
+                         CARRY8 (Prop_CARRY8_CI_CO[7])
+                                                      0.022     3.671 r  rope_integration_i/hls_kernel/inst/mul_16s_16s_32_2_1_U99/data_p1_reg[31]_i_28/CO[7]
+                         net (fo=1, unplaced)         0.005     3.676    rope_integration_i/hls_kernel/inst/mul_16s_16s_32_2_1_U99/data_p1_reg[31]_i_28_n_2
+                         CARRY8 (Prop_CARRY8_CI_CO[7])
+                                                      0.022     3.698 r  rope_integration_i/hls_kernel/inst/mul_16s_16s_32_2_1_U99/data_p1_reg[31]_i_14/CO[7]
+                         net (fo=1, unplaced)         0.005     3.703    rope_integration_i/hls_kernel/inst/mul_16s_16s_32_2_1_U99/data_p1_reg[31]_i_14_n_2
+                         CARRY8 (Prop_CARRY8_CI_O[6])
+                                                      0.103     3.806 f  rope_integration_i/hls_kernel/inst/mul_16s_16s_32_2_1_U99/data_p1_reg[31]_i_5/O[6]
+                         net (fo=4, unplaced)         0.150     3.956    rope_integration_i/hls_kernel/inst/mul_16s_16s_32_2_1_U99/trunc_ln9_fu_6969_p4[15]
+                         LUT1 (Prop_LUT1_I0_O)        0.070     4.026 r  rope_integration_i/hls_kernel/inst/mul_16s_16s_32_2_1_U99/data_p1[31]_i_25/O
+                         net (fo=1, unplaced)         0.260     4.286    rope_integration_i/hls_kernel/inst/mul_16s_16s_32_2_1_U99/data_p1[31]_i_25_n_2
+                         CARRY8 (Prop_CARRY8_DI[0]_CO[1])
+                                                      0.083     4.369 r  rope_integration_i/hls_kernel/inst/mul_16s_16s_32_2_1_U99/data_p1_reg[31]_i_6/CO[1]
+                         net (fo=1, unplaced)         0.184     4.553    rope_integration_i/hls_kernel/inst/mul_16s_16s_32_2_1_U99/icmp_ln52_1_fu_6995_p2[0]
+                         LUT4 (Prop_LUT4_I0_O)        0.070     4.623 r  rope_integration_i/hls_kernel/inst/mul_16s_16s_32_2_1_U99/data_p1[31]_i_3/O
+                         net (fo=32, unplaced)        0.246     4.869    rope_integration_i/hls_kernel/inst/regslice_both_out_r_V_data_V_U/data_p1_reg[16]_1
+                         LUT6 (Prop_LUT6_I4_O)        0.038     4.907 r  rope_integration_i/hls_kernel/inst/regslice_both_out_r_V_data_V_U/data_p1[16]_i_1__0/O
+                         net (fo=1, unplaced)         0.048     4.955    rope_integration_i/hls_kernel/inst/regslice_both_out_r_V_data_V_U/p_0_in[16]
+                         FDRE                                         r  rope_integration_i/hls_kernel/inst/regslice_both_out_r_V_data_V_U/data_p1_reg[16]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)        2.500     2.500 r  
+                                                      0.000     2.500 r  clk (IN)
+                         net (fo=0)                   0.000     2.500    clk_IBUF_inst/I
+                         INBUF (Prop_INBUF_PAD_O)     0.331     2.831 r  clk_IBUF_inst/INBUF_INST/O
+                         net (fo=1, unplaced)         0.000     2.831    clk_IBUF_inst/OUT
+                         IBUFCTRL (Prop_IBUFCTRL_I_O)
+                                                      0.000     2.831 r  clk_IBUF_inst/IBUFCTRL_INST/O
+                         net (fo=24634, unplaced)     0.504     3.335    rope_integration_i/hls_kernel/inst/regslice_both_out_r_V_data_V_U/ap_clk
+                         FDRE                                         r  rope_integration_i/hls_kernel/inst/regslice_both_out_r_V_data_V_U/data_p1_reg[16]/C
+                         clock pessimism              1.705     5.040    
+                         clock uncertainty           -0.035     5.005    
+                         FDRE (Setup_FDRE_C_D)        0.025     5.030    rope_integration_i/hls_kernel/inst/regslice_both_out_r_V_data_V_U/data_p1_reg[16]
+  -------------------------------------------------------------------
+                         required time                          5.030    
+                         arrival time                          -4.955    
+  -------------------------------------------------------------------
+                         slack                                  0.075    
+
+
+
+
+
+Min Delay Paths
+--------------------------------------------------------------------------------------
+Slack (VIOLATED) :        -0.251ns  (arrival time - required time)
+  Source:                 rope_integration_i/hls_kernel/inst/grp_pow_generic_float_s_fu_285/exp_Z1P_m_1_reg_1147_reg[12]/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@1.250ns period=2.500ns})
+  Destination:            rope_integration_i/hls_kernel/inst/grp_pow_generic_float_s_fu_285/mul_18ns_18ns_36_2_0_U3/buff0_reg/DSP_C_DATA_INST/C[11]
+                            (rising edge-triggered cell DSP_C_DATA clocked by clk  {rise@0.000ns fall@1.250ns period=2.500ns})
+  Path Group:             clk
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (clk rise@0.000ns - clk rise@0.000ns)
+  Data Path Delay:        0.091ns  (logic 0.037ns (40.659%)  route 0.054ns (59.341%))
+  Logic Levels:           0  
+  Clock Path Skew:        0.400ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    2.419ns
+    Source Clock Delay      (SCD):    0.533ns
+    Clock Pessimism Removal (CPR):    1.486ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=0)                   0.000     0.000    clk_IBUF_inst/I
+                         INBUF (Prop_INBUF_PAD_O)     0.216     0.216 r  clk_IBUF_inst/INBUF_INST/O
+                         net (fo=1, unplaced)         0.000     0.216    clk_IBUF_inst/OUT
+                         IBUFCTRL (Prop_IBUFCTRL_I_O)
+                                                      0.000     0.216 r  clk_IBUF_inst/IBUFCTRL_INST/O
+                         net (fo=24634, unplaced)     0.317     0.533    rope_integration_i/hls_kernel/inst/grp_pow_generic_float_s_fu_285/ap_clk
+                         FDRE                                         r  rope_integration_i/hls_kernel/inst/grp_pow_generic_float_s_fu_285/exp_Z1P_m_1_reg_1147_reg[12]/C
+  -------------------------------------------------------------------    -------------------
+                         FDRE (Prop_FDRE_C_Q)         0.037     0.570 r  rope_integration_i/hls_kernel/inst/grp_pow_generic_float_s_fu_285/exp_Z1P_m_1_reg_1147_reg[12]/Q
+                         net (fo=1, unplaced)         0.054     0.624    rope_integration_i/hls_kernel/inst/grp_pow_generic_float_s_fu_285/mul_18ns_18ns_36_2_0_U3/buff0_reg/C[11]
+                         DSP_C_DATA                                   r  rope_integration_i/hls_kernel/inst/grp_pow_generic_float_s_fu_285/mul_18ns_18ns_36_2_0_U3/buff0_reg/DSP_C_DATA_INST/C[11]
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=0)                   0.000     0.000    clk_IBUF_inst/I
+                         INBUF (Prop_INBUF_PAD_O)     0.402     0.402 r  clk_IBUF_inst/INBUF_INST/O
+                         net (fo=1, unplaced)         0.000     0.402    clk_IBUF_inst/OUT
+                         IBUFCTRL (Prop_IBUFCTRL_I_O)
+                                                      0.000     0.402 r  clk_IBUF_inst/IBUFCTRL_INST/O
+                         net (fo=24634, unplaced)     2.018     2.419    rope_integration_i/hls_kernel/inst/grp_pow_generic_float_s_fu_285/mul_18ns_18ns_36_2_0_U3/buff0_reg/CLK
+                         DSP_C_DATA                                   r  rope_integration_i/hls_kernel/inst/grp_pow_generic_float_s_fu_285/mul_18ns_18ns_36_2_0_U3/buff0_reg/DSP_C_DATA_INST/CLK
+                         clock pessimism             -1.486     0.933    
+                         DSP_C_DATA (Hold_DSP_C_DATA_CLK_C[11])
+                                                     -0.058     0.875    rope_integration_i/hls_kernel/inst/grp_pow_generic_float_s_fu_285/mul_18ns_18ns_36_2_0_U3/buff0_reg/DSP_C_DATA_INST
+  -------------------------------------------------------------------
+                         required time                         -0.875    
+                         arrival time                           0.624    
+  -------------------------------------------------------------------
+                         slack                                 -0.251    
+
+
+
+
+
+Pulse Width Checks
+--------------------------------------------------------------------------------------
+Clock Name:         clk
+Waveform(ns):       { 0.000 1.250 }
+Period(ns):         2.500
+Sources:            { clk }
+
+Check Type        Corner  Lib Pin             Reference Pin  Required(ns)  Actual(ns)  Slack(ns)  Location  Pin
+Min Period        n/a     RAMB18E2/CLKARDCLK  n/a            1.355         2.500       1.145                rope_integration_i/hls_kernel/inst/grp_pow_generic_float_s_fu_285/m_diff_hi_reg_1127_reg/CLKARDCLK
+Low Pulse Width   Slow    RAMB18E2/CLKARDCLK  n/a            0.542         1.250       0.708                rope_integration_i/hls_kernel/inst/grp_pow_generic_float_s_fu_285/m_diff_hi_reg_1127_reg/CLKARDCLK
+High Pulse Width  Slow    RAMB18E2/CLKARDCLK  n/a            0.542         1.250       0.708                rope_integration_i/hls_kernel/inst/grp_pow_generic_float_s_fu_285/m_diff_hi_reg_1127_reg/CLKARDCLK
+
+
+
