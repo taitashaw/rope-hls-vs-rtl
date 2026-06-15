@@ -1,0 +1,29 @@
+
+****** xsim v2025.2 (64-bit)
+  **** SW Build 6299465 on Fri Nov 14 12:34:56 MST 2025
+  **** IP Build 6300035 on Fri Nov 14 10:48:45 MST 2025
+  **** SharedData Build 6298862 on Thu Nov 13 04:50:51 MST 2025
+  **** Start of session at: Mon Jun 15 13:40:37 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source xsim.dir/tb_bp/xsim_script.tcl
+# xsim {tb_bp} -autoloadwcfg -runall
+Time resolution is 1 ps
+run -all
+-------------------------------------------------------
+rope_engine_bp_tb: HEAD_DIM=128 PAIRS/CYC=4 TESTS=16
+Backpressure: P(s_valid)=0.60  P(m_ready)=0.60  seed=42
+-------------------------------------------------------
+-------------------------------------------------------
+BEATS_DRIVEN     = 256 / 256
+TOKENS_COLLECTED = 16 / 16
+STALL_S_CYCLES   = 0  (upstream wait for s_ready)
+STALL_M_CYCLES   = 178  (downstream wait for m_ready)
+ERRORS           = 0
+RESULT: PASS (16/16 tests, 0 bit-errors, backpressure honored)
+-------------------------------------------------------
+$finish called at time : 2273750 ps : File "/home/jotshawlinux/Downloads/rope-hls-vs-rtl/harness/rope_engine_bp_tb.sv" Line 232
+exit
+INFO: xsimkernel Simulation Memory Usage: 289316 KB (Peak: 342488 KB), Simulation CPU Usage: 1020 ms
+INFO: [Common 17-206] Exiting xsim at Mon Jun 15 13:40:41 2026...

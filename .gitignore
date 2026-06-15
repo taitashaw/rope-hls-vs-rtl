@@ -3,9 +3,12 @@
 build/
 *.jou
 *.log
+# but DO keep committed evidence logs under reports/
+!reports/*.log
 *.pb
 *.str
 .Xil/
+clockInfo.txt
 vivado*.jou
 vivado*.log
 xsim.dir/

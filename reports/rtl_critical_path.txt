@@ -1,0 +1,4 @@
+Post-route worst setup path (period 2.5 ns, part xczu7ev-ffvc1156-2-e)
+WNS = 0.369 ns
+
+y slack.

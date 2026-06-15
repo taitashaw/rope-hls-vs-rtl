@@ -1,0 +1,54 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+---------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2025.2 (lin64) Build 6299465 Fri Nov 14 12:34:56 MST 2025
+| Date         : Mon Jun 15 13:37:34 2026
+| Host         : jotshawlinux-Legion running 64-bit Ubuntu 24.04.4 LTS
+| Command      : report_design_analysis -timing -file reports/rtl_design_analysis.rpt
+| Design       : rope_engine_axis
+| Device       : xczu7ev
+| Design State : Routed
+---------------------------------------------------------------------------------------------------------------------------------------------
+
+Report Design Analysis
+
+Table of Contents
+-----------------
+1. Setup Path Characteristics 1-1
+
+1. Setup Path Characteristics 1-1
+---------------------------------
+
++---------------------------+---------------------------------------------+
+|      Characteristics      |                   Path #1                   |
++---------------------------+---------------------------------------------+
+| Requirement               | 2.500                                       |
+| Path Delay                | 1.840                                       |
+| Logic Delay               | 0.201(11%)                                  |
+| Net Delay                 | 1.639(89%)                                  |
+| Clock Skew                | 0.013                                       |
+| Slack                     | 0.369                                       |
+| Clock Uncertainty         | 0.035                                       |
+| Clock Pair Classification | Timed                                       |
+| Clock Delay Group         | Same Clock                                  |
+| Logic Levels              | 1                                           |
+| Routes                    | NA                                          |
+| Logical Path              | FDRE/C-(138)-RAMD32-(30)-DSP_A_B_DATA/A[17] |
+| Start Point Clock         | clk                                         |
+| End Point Clock           | clk                                         |
+| DSP Block                 | Seq                                         |
+| RAM Registers             | None-None                                   |
+| IO Crossings              | 0                                           |
+| SLR Crossings             | 0                                           |
+| PBlocks                   | 0                                           |
+| High Fanout               | 138                                         |
+| ASYNC REG                 | 0                                           |
+| Dont Touch                | 0                                           |
+| Mark Debug                | 0                                           |
+| Start Point Pin Primitive | FDRE/C                                      |
+| End Point Pin Primitive   | DSP_A_B_DATA/A[17]                          |
+| Start Point Pin           | rd_ptr_reg[1]/C                             |
+| End Point Pin             | DSP_A_B_DATA_INST/A[17]                     |
++---------------------------+---------------------------------------------+
+* Bounding box calculated as % of dimensions for the target device (2770, 746)
+
+

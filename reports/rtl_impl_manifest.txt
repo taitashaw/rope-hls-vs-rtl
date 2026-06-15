@@ -1,0 +1,7 @@
+RTL OOC implementation manifest
+top: rope_engine_axis
+part: xczu7ev-ffvc1156-2-e
+clock period: 2.5 ns
+retiming: 0
+checkpoint: build/rtl_impl/post_route.dcp
+post-route WNS: 0.369 ns
