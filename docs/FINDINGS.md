@@ -64,56 +64,22 @@ merged with estimates.
 
 ---
 
-## F4: HLS-exported float datapath produces X in standalone XSim integration
+## F4: Naive HLS drops head 0's final output beat at the reset-to-running boundary
 
 - Finding ID: F4
-- Title: The HLS RoPE export simulates its AXIS control path but emits X on the float datapath under standalone XSim
-- Severity: High for Phase 2B HLS cycle-accurate measurement (blocks it as-is)
-- Affected implementation: HLS export (build/hls/hls/syn/verilog) behind rope_hls_axis_wrapper
-- Evidence (measured, Phase 2A): reports/wrapper_smoke_hls.log vs reports/wrapper_smoke_rtl.log
-  - Stage 1 (X, root-caused and fixed): the HLS sin/cos and pow ROM modules
-    $readmemh six ".dat" init files from the run directory; those files were not
-    staged, so the ROMs initialized to X and the float datapath emitted X
-    (x_count 1928, only the all-zero head non-X). Staging the .dat files
-    (scripts/run_hls_rtl_sim.sh) eliminated it: x_count 1928 -> 0. This is the
-    same staging class as the RTL LUT-bank fix in Phase R.
-  - Stage 2 (collector framing, fixed): aligning the collector to the kernel's
-    own TLAST (head boundary = TLAST, beat resets per head) instead of a rigid
-    16-beats-from-beat-0 map recovered alignment. With it, heads 1 through 15
-    match the golden to within exactly the F1 float-trig tolerance: mism 93,
-    max_lsb 2, x_count 0. The earlier "one head ahead" symptom was the rigid map
-    interacting with the Stage-3 anomaly below.
-  - Stage 3 (residual, genuine finding): the HLS export's FIRST output head
-    emits 15 beats, not 16. TLAST falls on head 0's 15th beat and head 1 begins
-    immediately after. Asserting m_tready from before reset did not recover it,
-    so the collector is not dropping the beat; the kernel emits one fewer beat on
-    the first head after reset. Measured: beats_out 255, head 0 emitted 15 beats,
-    frame_fail 1, and otherwise mism 93 / max_lsb 2 (the F1 deviation).
-  - RTL path on the identical wrapper, top, harness and collector: 256 beats,
-    bit_exact 2048, x_count 0, frame_fail 0. The harness is sound; the one-beat
-    loss is specific to the HLS export.
-- Source artifact: reports/wrapper_smoke_hls.log, reports/wrapper_smoke_rtl.log
-- Technical root cause: Stage 1 fixed (ROM .dat staging). Stage 2 fixed (TLAST
-  framing in the collector). Stage 3 is a genuine startup artifact: the naive
-  HLS streaming kernel (a while(!in.empty()) free-running II=1 loop with ap_axiu
-  TLAST) loses the first head's final output beat at the reset-to-running
-  boundary under hardware-accurate RTL simulation. It is not a wrapper
-  port-mapping error (RTL is bit-exact through the same wrapper), not an
-  X/initialization error (Stage 1), not a collector misframe (Stage 2), and not
-  wrapper-correctable, because a missing beat cannot be synthesized downstream.
-- Impact: this is the headline integration result, fairly stated: the naive HLS
-  passes C simulation (Phase 1, F1) yet drops one beat of the first head under
-  hardware-accurate integration. The data that does emerge is correct to within
-  the F1 tolerance, so this is a framing/startup defect, not a math defect.
-- Recommended action (NOT taken here per the one-iteration hard stop): a kernel
-  change would be required to guarantee the first head is whole (for example a
-  counted beat loop framed by the known head length rather than while(!empty),
-  or an explicit flush), which is a v1.1-class change, not a v1.0 wrapper patch.
-  For Phase 2B, carry HLS latency as the labeled csynth estimate (F2: 90-cycle
-  iteration latency, II=1, HLS-EST), with this finding documented open.
-- Expected tradeoff: a kernel rewrite recovers the first head and enables
-  cycle-accurate HLS latency; until then, HLS latency is a labeled estimate.
-- Residual risk: none to the RTL side. HLS latency must be labeled HLS-EST until
-  the first-head loss is fixed and re-verified.
-- Verification required: HLS first head emits 16 beats with TLAST on beat 15 and
-  beats_out 256, data matching the golden within the F1 tolerance.
+- Title: The naive HLS RoPE kernel passes C simulation but emits 15 beats for the first head (one short) under hardware-accurate RTL simulation
+- Severity: Medium. It is a real functional defect at the stream boundary, but bounded: exactly one beat, on head 0 only, at the first transaction after reset. It does not corrupt steady-state data.
+- Affected implementation: naive HLS export (build/hls/hls/syn/verilog) behind rope_hls_axis_wrapper
+- Magnitude and kind (stated precisely, not overclaimed):
+  - One missing output beat (8 Q1.15 lanes), on head 0 only, at the reset-to-running transition.
+  - Heads 1 through 15 are complete (16 beats each) and match the golden to within the F1 float-trig tolerance (93 mismatches, worst 2 LSB, no X).
+  - This is NOT general or ongoing data loss; steady-state streaming is intact.
+- Evidence (measured): reports/wrapper_smoke_hls.log
+  - HLS: beats_out 255, "head 0 emitted 15 beats (expected 16)", frame_fail 1, mism 93, max_lsb 2, x_count 0.
+  - RTL through the identical wrapper, top, harness and collector: beats_out 256, bit_exact 2048, frame_fail 0 (reports/wrapper_smoke_rtl.log).
+- Root cause: category (iii), kernel startup artifact. The naive streaming kernel is a while(!in.empty()) free-running II=1 loop emitting ap_axiu beats with TLAST. At the reset-to-running boundary the first head loses its final output beat. It is NOT a wrapper port-mapping error (RTL is bit-exact through the same wrapper), NOT an X or ROM-initialization error, and NOT a collector misframe (the collector is TLAST-framed and asserts ready from before reset). It is NOT wrapper-correctable: a missing beat cannot be synthesized downstream.
+- Why C simulation cannot see it: Phase 1 C simulation (F1) drives the kernel as a C function over pre-filled streams and checks values only; it has no notion of the reset-to-running hardware boundary or per-beat AXIS handshake timing, so the first-head beat loss is invisible at the C level and only appears in hardware-accurate RTL simulation. This is the central audit lesson of the project: functionally correct in C is not the same as correct under integration.
+- Recommended action (v1.1, NOT taken under the v1.0 one-iteration scope): change the kernel so the first head is whole, for example a counted beat loop framed by the known head length instead of while(!in.empty()), or an explicit startup flush, then re-verify. This is a kernel change, not a wrapper patch.
+- Expected tradeoff: the kernel change recovers head 0 and enables cycle-accurate HLS latency over all heads; it does not affect the steady-state datapath.
+- Residual risk: until fixed, head 0 of any HLS run is incomplete and must be excluded and documented in every HLS measurement; HLS latency over heads 1 through 15 is unaffected.
+- Verification required after fix: HLS first head emits 16 beats with TLAST on beat 15, beats_out 256, data matching the golden within the F1 tolerance.
