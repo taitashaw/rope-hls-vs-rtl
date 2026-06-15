@@ -1,0 +1,8 @@
+top: rope_rtl_axis_wrapper
+kind: rtl
+part: xczu7ev-ffvc1156-2-e
+clock period: 2.500 ns (400 MHz target)
+post-synth WNS: 1.016 ns
+post-route WNS: 0.405 ns
+constraint-limited Fmax = 1000 / (period - WNS) = 477.32696897374706 MHz (CONSTRAINT-LIMITED, not swept)
+checkpoint: build/impl_rtl_wrap/post_route.dcp

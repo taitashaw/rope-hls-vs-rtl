@@ -83,3 +83,35 @@ merged with estimates.
 - Expected tradeoff: the kernel change recovers head 0 and enables cycle-accurate HLS latency over all heads; it does not affect the steady-state datapath.
 - Residual risk: until fixed, head 0 of any HLS run is incomplete and must be excluded and documented in every HLS measurement; HLS latency over heads 1 through 15 is unaffected.
 - Verification required after fix: HLS first head emits 16 beats with TLAST on beat 15, beats_out 256, data matching the golden within the F1 tolerance.
+
+---
+
+## F5: HLS resource estimate overcounts implemented LUT and FF by about 2x; DSP is accurate
+
+- Finding ID: F5
+- Title: The Vitis HLS C-synthesis resource estimate diverges materially from the Vivado post-route result
+- Severity: Medium for any decision made on HLS estimates
+- Affected implementation: naive HLS kernel (rope_hls)
+- Evidence (measured, Phase 3):
+  - HLS C-synthesis estimate: 51839 LUT, 43478 FF, 184 DSP, 4 BRAM18K (reports/hls_csynth.rpt)
+  - Vivado post-route implemented: 26779 LUT, 20110 FF, 184 DSP, 2 BRAM18K (reports/hls_wrap_utilization.rpt)
+  - Ratios: LUT 1.94x over, FF 2.16x over, DSP exact, BRAM 2x over
+- Source artifact: reports/hls_csynth.rpt, reports/hls_wrap_utilization.rpt, reports/phase3_impl_summary.md
+- Technical root cause: HLS C-synthesis reports a pre-optimization estimate; opt_design, place, and route share and absorb logic (especially LUT and FF), while DSP allocation is fixed by the float operator mapping and does not move.
+- Impact: an architecture or device-fit decision made on the HLS LUT/FF estimate would be off by roughly 2x in the conservative direction. The DSP estimate is trustworthy.
+- Recommended action: never quote HLS estimates as physical results; always finalize against Vivado post-route, as this project does. Keep stages labeled and unmerged.
+- Expected tradeoff: none; this is a reporting-discipline finding.
+- Residual risk: none once estimate and implemented numbers are kept separate and labeled.
+- Verification required: none; the two committed reports stand.
+
+---
+
+## F2 update (Phase 3, post-route confirmed): naive HLS fails 400 MHz
+
+The Stage 1 estimate (3.711 ns, 269 MHz, HLS-EST) is now confirmed against real
+implementation: HLS post-synth WNS -0.721 ns and post-route WNS -0.521 ns at the
+2.500 ns target (446 failing endpoints), constraint-limited Fmax 331 MHz, timing
+NOT met. The hand-RTL wrapper meets 400 MHz at post-route WNS +0.405 ns
+(constraint-limited 477 MHz). Source: reports/phase3_impl_summary.md and the
+reports/*_postroute_timing* files. F2 severity is realized: the naive HLS does
+not meet the 400 MHz floor in physical implementation.

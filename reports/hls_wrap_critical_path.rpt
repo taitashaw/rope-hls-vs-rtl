@@ -1,0 +1,818 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+--------------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version      : Vivado v.2025.2 (lin64) Build 6299465 Fri Nov 14 12:34:56 MST 2025
+| Date              : Mon Jun 15 17:30:44 2026
+| Host              : jotshawlinux-Legion running 64-bit Ubuntu 24.04.4 LTS
+| Command           : report_timing -max_paths 10 -file ./report/rope_hls_timing_paths_routed.rpt
+| Design            : bd_0_wrapper
+| Device            : xczu7ev-ffvc1156
+| Speed File        : -2  PRODUCTION 1.30 05-15-2022
+| Design State      : Routed
+| Temperature Grade : E
+--------------------------------------------------------------------------------------------------------------------------------------------------
+
+Timing Report
+
+Slack (VIOLATED) :        -0.521ns  (required time - arrival time)
+  Source:                 bd_0_i/hls_inst/inst/lshr_ln87_4_reg_9303_reg[18]/C
+                            (rising edge-triggered cell FDRE clocked by ap_clk  {rise@0.000ns fall@1.250ns period=2.500ns})
+  Destination:            bd_0_i/hls_inst/inst/mul_16s_16s_32_2_1_U109/buff0_reg/DSP_OUTPUT_INST/ALU_OUT[10]
+                            (rising edge-triggered cell DSP_OUTPUT clocked by ap_clk  {rise@0.000ns fall@1.250ns period=2.500ns})
+  Path Group:             ap_clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            2.500ns  (ap_clk rise@2.500ns - ap_clk rise@0.000ns)
+  Data Path Delay:        3.014ns  (logic 2.065ns (68.516%)  route 0.949ns (31.484%))
+  Logic Levels:           11  (DSP_A_B_DATA=1 DSP_ALU=1 DSP_M_DATA=1 DSP_MULTIPLIER=1 DSP_PREADD_DATA=1 LUT4=1 LUT5=3 LUT6=2)
+  Clock Path Skew:        0.013ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.043ns = ( 2.543 - 2.500 ) 
+    Source Clock Delay      (SCD):    0.030ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock ap_clk rise edge)     0.000     0.000 r  
+                                                      0.000     0.000 r  ap_clk (IN)
+                         net (fo=23428, unset)        0.030     0.030    bd_0_i/hls_inst/inst/ap_clk
+    SLICE_X61Y111        FDRE                                         r  bd_0_i/hls_inst/inst/lshr_ln87_4_reg_9303_reg[18]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X61Y111        FDRE (Prop_EFF_SLICEM_C_Q)
+                                                      0.076     0.106 f  bd_0_i/hls_inst/inst/lshr_ln87_4_reg_9303_reg[18]/Q
+                         net (fo=1, routed)           0.125     0.231    bd_0_i/hls_inst/inst/mul_16s_16s_32_2_1_U111/buff0_reg_i_38__11_1[18]
+    SLICE_X61Y111        LUT4 (Prop_H6LUT_SLICEM_I3_O)
+                                                      0.152     0.383 f  bd_0_i/hls_inst/inst/mul_16s_16s_32_2_1_U111/buff0_reg_i_55__3/O
+                         net (fo=1, routed)           0.042     0.425    bd_0_i/hls_inst/inst/mul_16s_16s_32_2_1_U111/buff0_reg_i_55__3_n_2
+    SLICE_X61Y111        LUT5 (Prop_G6LUT_SLICEM_I4_O)
+                                                      0.037     0.462 f  bd_0_i/hls_inst/inst/mul_16s_16s_32_2_1_U111/buff0_reg_i_50__3/O
+                         net (fo=1, routed)           0.048     0.510    bd_0_i/hls_inst/inst/mul_16s_16s_32_2_1_U111/buff0_reg_i_50__3_n_2
+    SLICE_X61Y111        LUT6 (Prop_E6LUT_SLICEM_I5_O)
+                                                      0.100     0.610 f  bd_0_i/hls_inst/inst/mul_16s_16s_32_2_1_U111/buff0_reg_i_43__11/O
+                         net (fo=1, routed)           0.223     0.833    bd_0_i/hls_inst/inst/mul_16s_16s_32_2_1_U111/buff0_reg_i_43__11_n_2
+    SLICE_X62Y111        LUT5 (Prop_B6LUT_SLICEL_I2_O)
+                                                      0.051     0.884 f  bd_0_i/hls_inst/inst/mul_16s_16s_32_2_1_U111/buff0_reg_i_38__11/O
+                         net (fo=1, routed)           0.086     0.970    bd_0_i/hls_inst/inst/mul_16s_16s_32_2_1_U111/buff0_reg_i_38__11_n_2
+    SLICE_X62Y110        LUT6 (Prop_B6LUT_SLICEL_I1_O)
+                                                      0.098     1.068 f  bd_0_i/hls_inst/inst/mul_16s_16s_32_2_1_U111/buff0_reg_i_18__21/O
+                         net (fo=16, routed)          0.162     1.230    bd_0_i/hls_inst/inst/mul_16s_16s_32_2_1_U111/buff0_reg_i_18__21_n_2
+    SLICE_X63Y111        LUT5 (Prop_H6LUT_SLICEM_I1_O)
+                                                      0.101     1.331 f  bd_0_i/hls_inst/inst/mul_16s_16s_32_2_1_U111/buff0_reg_i_12__19/O
+                         net (fo=2, routed)           0.263     1.594    bd_0_i/hls_inst/inst/mul_16s_16s_32_2_1_U109/buff0_reg/B[4]
+    DSP48E2_X6Y43        DSP_A_B_DATA (Prop_DSP_A_B_DATA_DSP48E2_B[4]_B2_DATA[4])
+                                                      0.151     1.745 r  bd_0_i/hls_inst/inst/mul_16s_16s_32_2_1_U109/buff0_reg/DSP_A_B_DATA_INST/B2_DATA[4]
+                         net (fo=1, routed)           0.000     1.745    bd_0_i/hls_inst/inst/mul_16s_16s_32_2_1_U109/buff0_reg/DSP_A_B_DATA.B2_DATA<4>
+    DSP48E2_X6Y43        DSP_PREADD_DATA (Prop_DSP_PREADD_DATA_DSP48E2_B2_DATA[4]_B2B1[4])
+                                                      0.073     1.818 r  bd_0_i/hls_inst/inst/mul_16s_16s_32_2_1_U109/buff0_reg/DSP_PREADD_DATA_INST/B2B1[4]
+                         net (fo=1, routed)           0.000     1.818    bd_0_i/hls_inst/inst/mul_16s_16s_32_2_1_U109/buff0_reg/DSP_PREADD_DATA.B2B1<4>
+    DSP48E2_X6Y43        DSP_MULTIPLIER (Prop_DSP_MULTIPLIER_DSP48E2_B2B1[4]_V[10])
+                                                      0.609     2.427 f  bd_0_i/hls_inst/inst/mul_16s_16s_32_2_1_U109/buff0_reg/DSP_MULTIPLIER_INST/V[10]
+                         net (fo=1, routed)           0.000     2.427    bd_0_i/hls_inst/inst/mul_16s_16s_32_2_1_U109/buff0_reg/DSP_MULTIPLIER.V<10>
+    DSP48E2_X6Y43        DSP_M_DATA (Prop_DSP_M_DATA_DSP48E2_V[10]_V_DATA[10])
+                                                      0.046     2.473 r  bd_0_i/hls_inst/inst/mul_16s_16s_32_2_1_U109/buff0_reg/DSP_M_DATA_INST/V_DATA[10]
+                         net (fo=1, routed)           0.000     2.473    bd_0_i/hls_inst/inst/mul_16s_16s_32_2_1_U109/buff0_reg/DSP_M_DATA.V_DATA<10>
+    DSP48E2_X6Y43        DSP_ALU (Prop_DSP_ALU_DSP48E2_V_DATA[10]_ALU_OUT[10])
+                                                      0.571     3.044 r  bd_0_i/hls_inst/inst/mul_16s_16s_32_2_1_U109/buff0_reg/DSP_ALU_INST/ALU_OUT[10]
+                         net (fo=1, routed)           0.000     3.044    bd_0_i/hls_inst/inst/mul_16s_16s_32_2_1_U109/buff0_reg/DSP_ALU.ALU_OUT<10>
+    DSP48E2_X6Y43        DSP_OUTPUT                                   r  bd_0_i/hls_inst/inst/mul_16s_16s_32_2_1_U109/buff0_reg/DSP_OUTPUT_INST/ALU_OUT[10]
+  -------------------------------------------------------------------    -------------------
+
+                         (clock ap_clk rise edge)     2.500     2.500 r  
+                                                      0.000     2.500 r  ap_clk (IN)
+                         net (fo=23428, unset)        0.043     2.543    bd_0_i/hls_inst/inst/mul_16s_16s_32_2_1_U109/buff0_reg/CLK
+    DSP48E2_X6Y43        DSP_OUTPUT                                   r  bd_0_i/hls_inst/inst/mul_16s_16s_32_2_1_U109/buff0_reg/DSP_OUTPUT_INST/CLK
+                         clock pessimism              0.000     2.543    
+                         clock uncertainty           -0.035     2.508    
+    DSP48E2_X6Y43        DSP_OUTPUT (Setup_DSP_OUTPUT_DSP48E2_CLK_ALU_OUT[10])
+                                                      0.015     2.523    bd_0_i/hls_inst/inst/mul_16s_16s_32_2_1_U109/buff0_reg/DSP_OUTPUT_INST
+  -------------------------------------------------------------------
+                         required time                          2.523    
+                         arrival time                          -3.044    
+  -------------------------------------------------------------------
+                         slack                                 -0.521    
+
+Slack (VIOLATED) :        -0.521ns  (required time - arrival time)
+  Source:                 bd_0_i/hls_inst/inst/lshr_ln87_4_reg_9303_reg[18]/C
+                            (rising edge-triggered cell FDRE clocked by ap_clk  {rise@0.000ns fall@1.250ns period=2.500ns})
+  Destination:            bd_0_i/hls_inst/inst/mul_16s_16s_32_2_1_U109/buff0_reg/DSP_OUTPUT_INST/ALU_OUT[11]
+                            (rising edge-triggered cell DSP_OUTPUT clocked by ap_clk  {rise@0.000ns fall@1.250ns period=2.500ns})
+  Path Group:             ap_clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            2.500ns  (ap_clk rise@2.500ns - ap_clk rise@0.000ns)
+  Data Path Delay:        3.014ns  (logic 2.065ns (68.516%)  route 0.949ns (31.484%))
+  Logic Levels:           11  (DSP_A_B_DATA=1 DSP_ALU=1 DSP_M_DATA=1 DSP_MULTIPLIER=1 DSP_PREADD_DATA=1 LUT4=1 LUT5=3 LUT6=2)
+  Clock Path Skew:        0.013ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.043ns = ( 2.543 - 2.500 ) 
+    Source Clock Delay      (SCD):    0.030ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock ap_clk rise edge)     0.000     0.000 r  
+                                                      0.000     0.000 r  ap_clk (IN)
+                         net (fo=23428, unset)        0.030     0.030    bd_0_i/hls_inst/inst/ap_clk
+    SLICE_X61Y111        FDRE                                         r  bd_0_i/hls_inst/inst/lshr_ln87_4_reg_9303_reg[18]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X61Y111        FDRE (Prop_EFF_SLICEM_C_Q)
+                                                      0.076     0.106 f  bd_0_i/hls_inst/inst/lshr_ln87_4_reg_9303_reg[18]/Q
+                         net (fo=1, routed)           0.125     0.231    bd_0_i/hls_inst/inst/mul_16s_16s_32_2_1_U111/buff0_reg_i_38__11_1[18]
+    SLICE_X61Y111        LUT4 (Prop_H6LUT_SLICEM_I3_O)
+                                                      0.152     0.383 f  bd_0_i/hls_inst/inst/mul_16s_16s_32_2_1_U111/buff0_reg_i_55__3/O
+                         net (fo=1, routed)           0.042     0.425    bd_0_i/hls_inst/inst/mul_16s_16s_32_2_1_U111/buff0_reg_i_55__3_n_2
+    SLICE_X61Y111        LUT5 (Prop_G6LUT_SLICEM_I4_O)
+                                                      0.037     0.462 f  bd_0_i/hls_inst/inst/mul_16s_16s_32_2_1_U111/buff0_reg_i_50__3/O
+                         net (fo=1, routed)           0.048     0.510    bd_0_i/hls_inst/inst/mul_16s_16s_32_2_1_U111/buff0_reg_i_50__3_n_2
+    SLICE_X61Y111        LUT6 (Prop_E6LUT_SLICEM_I5_O)
+                                                      0.100     0.610 f  bd_0_i/hls_inst/inst/mul_16s_16s_32_2_1_U111/buff0_reg_i_43__11/O
+                         net (fo=1, routed)           0.223     0.833    bd_0_i/hls_inst/inst/mul_16s_16s_32_2_1_U111/buff0_reg_i_43__11_n_2
+    SLICE_X62Y111        LUT5 (Prop_B6LUT_SLICEL_I2_O)
+                                                      0.051     0.884 f  bd_0_i/hls_inst/inst/mul_16s_16s_32_2_1_U111/buff0_reg_i_38__11/O
+                         net (fo=1, routed)           0.086     0.970    bd_0_i/hls_inst/inst/mul_16s_16s_32_2_1_U111/buff0_reg_i_38__11_n_2
+    SLICE_X62Y110        LUT6 (Prop_B6LUT_SLICEL_I1_O)
+                                                      0.098     1.068 f  bd_0_i/hls_inst/inst/mul_16s_16s_32_2_1_U111/buff0_reg_i_18__21/O
+                         net (fo=16, routed)          0.162     1.230    bd_0_i/hls_inst/inst/mul_16s_16s_32_2_1_U111/buff0_reg_i_18__21_n_2
+    SLICE_X63Y111        LUT5 (Prop_H6LUT_SLICEM_I1_O)
+                                                      0.101     1.331 f  bd_0_i/hls_inst/inst/mul_16s_16s_32_2_1_U111/buff0_reg_i_12__19/O
+                         net (fo=2, routed)           0.263     1.594    bd_0_i/hls_inst/inst/mul_16s_16s_32_2_1_U109/buff0_reg/B[4]
+    DSP48E2_X6Y43        DSP_A_B_DATA (Prop_DSP_A_B_DATA_DSP48E2_B[4]_B2_DATA[4])
+                                                      0.151     1.745 r  bd_0_i/hls_inst/inst/mul_16s_16s_32_2_1_U109/buff0_reg/DSP_A_B_DATA_INST/B2_DATA[4]
+                         net (fo=1, routed)           0.000     1.745    bd_0_i/hls_inst/inst/mul_16s_16s_32_2_1_U109/buff0_reg/DSP_A_B_DATA.B2_DATA<4>
+    DSP48E2_X6Y43        DSP_PREADD_DATA (Prop_DSP_PREADD_DATA_DSP48E2_B2_DATA[4]_B2B1[4])
+                                                      0.073     1.818 r  bd_0_i/hls_inst/inst/mul_16s_16s_32_2_1_U109/buff0_reg/DSP_PREADD_DATA_INST/B2B1[4]
+                         net (fo=1, routed)           0.000     1.818    bd_0_i/hls_inst/inst/mul_16s_16s_32_2_1_U109/buff0_reg/DSP_PREADD_DATA.B2B1<4>
+    DSP48E2_X6Y43        DSP_MULTIPLIER (Prop_DSP_MULTIPLIER_DSP48E2_B2B1[4]_V[11])
+                                                      0.609     2.427 f  bd_0_i/hls_inst/inst/mul_16s_16s_32_2_1_U109/buff0_reg/DSP_MULTIPLIER_INST/V[11]
+                         net (fo=1, routed)           0.000     2.427    bd_0_i/hls_inst/inst/mul_16s_16s_32_2_1_U109/buff0_reg/DSP_MULTIPLIER.V<11>
+    DSP48E2_X6Y43        DSP_M_DATA (Prop_DSP_M_DATA_DSP48E2_V[11]_V_DATA[11])
+                                                      0.046     2.473 r  bd_0_i/hls_inst/inst/mul_16s_16s_32_2_1_U109/buff0_reg/DSP_M_DATA_INST/V_DATA[11]
+                         net (fo=1, routed)           0.000     2.473    bd_0_i/hls_inst/inst/mul_16s_16s_32_2_1_U109/buff0_reg/DSP_M_DATA.V_DATA<11>
+    DSP48E2_X6Y43        DSP_ALU (Prop_DSP_ALU_DSP48E2_V_DATA[11]_ALU_OUT[11])
+                                                      0.571     3.044 r  bd_0_i/hls_inst/inst/mul_16s_16s_32_2_1_U109/buff0_reg/DSP_ALU_INST/ALU_OUT[11]
+                         net (fo=1, routed)           0.000     3.044    bd_0_i/hls_inst/inst/mul_16s_16s_32_2_1_U109/buff0_reg/DSP_ALU.ALU_OUT<11>
+    DSP48E2_X6Y43        DSP_OUTPUT                                   r  bd_0_i/hls_inst/inst/mul_16s_16s_32_2_1_U109/buff0_reg/DSP_OUTPUT_INST/ALU_OUT[11]
+  -------------------------------------------------------------------    -------------------
+
+                         (clock ap_clk rise edge)     2.500     2.500 r  
+                                                      0.000     2.500 r  ap_clk (IN)
+                         net (fo=23428, unset)        0.043     2.543    bd_0_i/hls_inst/inst/mul_16s_16s_32_2_1_U109/buff0_reg/CLK
+    DSP48E2_X6Y43        DSP_OUTPUT                                   r  bd_0_i/hls_inst/inst/mul_16s_16s_32_2_1_U109/buff0_reg/DSP_OUTPUT_INST/CLK
+                         clock pessimism              0.000     2.543    
+                         clock uncertainty           -0.035     2.508    
+    DSP48E2_X6Y43        DSP_OUTPUT (Setup_DSP_OUTPUT_DSP48E2_CLK_ALU_OUT[11])
+                                                      0.015     2.523    bd_0_i/hls_inst/inst/mul_16s_16s_32_2_1_U109/buff0_reg/DSP_OUTPUT_INST
+  -------------------------------------------------------------------
+                         required time                          2.523    
+                         arrival time                          -3.044    
+  -------------------------------------------------------------------
+                         slack                                 -0.521    
+
+Slack (VIOLATED) :        -0.521ns  (required time - arrival time)
+  Source:                 bd_0_i/hls_inst/inst/lshr_ln87_4_reg_9303_reg[18]/C
+                            (rising edge-triggered cell FDRE clocked by ap_clk  {rise@0.000ns fall@1.250ns period=2.500ns})
+  Destination:            bd_0_i/hls_inst/inst/mul_16s_16s_32_2_1_U109/buff0_reg/DSP_OUTPUT_INST/ALU_OUT[12]
+                            (rising edge-triggered cell DSP_OUTPUT clocked by ap_clk  {rise@0.000ns fall@1.250ns period=2.500ns})
+  Path Group:             ap_clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            2.500ns  (ap_clk rise@2.500ns - ap_clk rise@0.000ns)
+  Data Path Delay:        3.014ns  (logic 2.065ns (68.516%)  route 0.949ns (31.484%))
+  Logic Levels:           11  (DSP_A_B_DATA=1 DSP_ALU=1 DSP_M_DATA=1 DSP_MULTIPLIER=1 DSP_PREADD_DATA=1 LUT4=1 LUT5=3 LUT6=2)
+  Clock Path Skew:        0.013ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.043ns = ( 2.543 - 2.500 ) 
+    Source Clock Delay      (SCD):    0.030ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock ap_clk rise edge)     0.000     0.000 r  
+                                                      0.000     0.000 r  ap_clk (IN)
+                         net (fo=23428, unset)        0.030     0.030    bd_0_i/hls_inst/inst/ap_clk
+    SLICE_X61Y111        FDRE                                         r  bd_0_i/hls_inst/inst/lshr_ln87_4_reg_9303_reg[18]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X61Y111        FDRE (Prop_EFF_SLICEM_C_Q)
+                                                      0.076     0.106 f  bd_0_i/hls_inst/inst/lshr_ln87_4_reg_9303_reg[18]/Q
+                         net (fo=1, routed)           0.125     0.231    bd_0_i/hls_inst/inst/mul_16s_16s_32_2_1_U111/buff0_reg_i_38__11_1[18]
+    SLICE_X61Y111        LUT4 (Prop_H6LUT_SLICEM_I3_O)
+                                                      0.152     0.383 f  bd_0_i/hls_inst/inst/mul_16s_16s_32_2_1_U111/buff0_reg_i_55__3/O
+                         net (fo=1, routed)           0.042     0.425    bd_0_i/hls_inst/inst/mul_16s_16s_32_2_1_U111/buff0_reg_i_55__3_n_2
+    SLICE_X61Y111        LUT5 (Prop_G6LUT_SLICEM_I4_O)
+                                                      0.037     0.462 f  bd_0_i/hls_inst/inst/mul_16s_16s_32_2_1_U111/buff0_reg_i_50__3/O
+                         net (fo=1, routed)           0.048     0.510    bd_0_i/hls_inst/inst/mul_16s_16s_32_2_1_U111/buff0_reg_i_50__3_n_2
+    SLICE_X61Y111        LUT6 (Prop_E6LUT_SLICEM_I5_O)
+                                                      0.100     0.610 f  bd_0_i/hls_inst/inst/mul_16s_16s_32_2_1_U111/buff0_reg_i_43__11/O
+                         net (fo=1, routed)           0.223     0.833    bd_0_i/hls_inst/inst/mul_16s_16s_32_2_1_U111/buff0_reg_i_43__11_n_2
+    SLICE_X62Y111        LUT5 (Prop_B6LUT_SLICEL_I2_O)
+                                                      0.051     0.884 f  bd_0_i/hls_inst/inst/mul_16s_16s_32_2_1_U111/buff0_reg_i_38__11/O
+                         net (fo=1, routed)           0.086     0.970    bd_0_i/hls_inst/inst/mul_16s_16s_32_2_1_U111/buff0_reg_i_38__11_n_2
+    SLICE_X62Y110        LUT6 (Prop_B6LUT_SLICEL_I1_O)
+                                                      0.098     1.068 f  bd_0_i/hls_inst/inst/mul_16s_16s_32_2_1_U111/buff0_reg_i_18__21/O
+                         net (fo=16, routed)          0.162     1.230    bd_0_i/hls_inst/inst/mul_16s_16s_32_2_1_U111/buff0_reg_i_18__21_n_2
+    SLICE_X63Y111        LUT5 (Prop_H6LUT_SLICEM_I1_O)
+                                                      0.101     1.331 f  bd_0_i/hls_inst/inst/mul_16s_16s_32_2_1_U111/buff0_reg_i_12__19/O
+                         net (fo=2, routed)           0.263     1.594    bd_0_i/hls_inst/inst/mul_16s_16s_32_2_1_U109/buff0_reg/B[4]
+    DSP48E2_X6Y43        DSP_A_B_DATA (Prop_DSP_A_B_DATA_DSP48E2_B[4]_B2_DATA[4])
+                                                      0.151     1.745 r  bd_0_i/hls_inst/inst/mul_16s_16s_32_2_1_U109/buff0_reg/DSP_A_B_DATA_INST/B2_DATA[4]
+                         net (fo=1, routed)           0.000     1.745    bd_0_i/hls_inst/inst/mul_16s_16s_32_2_1_U109/buff0_reg/DSP_A_B_DATA.B2_DATA<4>
+    DSP48E2_X6Y43        DSP_PREADD_DATA (Prop_DSP_PREADD_DATA_DSP48E2_B2_DATA[4]_B2B1[4])
+                                                      0.073     1.818 r  bd_0_i/hls_inst/inst/mul_16s_16s_32_2_1_U109/buff0_reg/DSP_PREADD_DATA_INST/B2B1[4]
+                         net (fo=1, routed)           0.000     1.818    bd_0_i/hls_inst/inst/mul_16s_16s_32_2_1_U109/buff0_reg/DSP_PREADD_DATA.B2B1<4>
+    DSP48E2_X6Y43        DSP_MULTIPLIER (Prop_DSP_MULTIPLIER_DSP48E2_B2B1[4]_V[12])
+                                                      0.609     2.427 f  bd_0_i/hls_inst/inst/mul_16s_16s_32_2_1_U109/buff0_reg/DSP_MULTIPLIER_INST/V[12]
+                         net (fo=1, routed)           0.000     2.427    bd_0_i/hls_inst/inst/mul_16s_16s_32_2_1_U109/buff0_reg/DSP_MULTIPLIER.V<12>
+    DSP48E2_X6Y43        DSP_M_DATA (Prop_DSP_M_DATA_DSP48E2_V[12]_V_DATA[12])
+                                                      0.046     2.473 r  bd_0_i/hls_inst/inst/mul_16s_16s_32_2_1_U109/buff0_reg/DSP_M_DATA_INST/V_DATA[12]
+                         net (fo=1, routed)           0.000     2.473    bd_0_i/hls_inst/inst/mul_16s_16s_32_2_1_U109/buff0_reg/DSP_M_DATA.V_DATA<12>
+    DSP48E2_X6Y43        DSP_ALU (Prop_DSP_ALU_DSP48E2_V_DATA[12]_ALU_OUT[12])
+                                                      0.571     3.044 r  bd_0_i/hls_inst/inst/mul_16s_16s_32_2_1_U109/buff0_reg/DSP_ALU_INST/ALU_OUT[12]
+                         net (fo=1, routed)           0.000     3.044    bd_0_i/hls_inst/inst/mul_16s_16s_32_2_1_U109/buff0_reg/DSP_ALU.ALU_OUT<12>
+    DSP48E2_X6Y43        DSP_OUTPUT                                   r  bd_0_i/hls_inst/inst/mul_16s_16s_32_2_1_U109/buff0_reg/DSP_OUTPUT_INST/ALU_OUT[12]
+  -------------------------------------------------------------------    -------------------
+
+                         (clock ap_clk rise edge)     2.500     2.500 r  
+                                                      0.000     2.500 r  ap_clk (IN)
+                         net (fo=23428, unset)        0.043     2.543    bd_0_i/hls_inst/inst/mul_16s_16s_32_2_1_U109/buff0_reg/CLK
+    DSP48E2_X6Y43        DSP_OUTPUT                                   r  bd_0_i/hls_inst/inst/mul_16s_16s_32_2_1_U109/buff0_reg/DSP_OUTPUT_INST/CLK
+                         clock pessimism              0.000     2.543    
+                         clock uncertainty           -0.035     2.508    
+    DSP48E2_X6Y43        DSP_OUTPUT (Setup_DSP_OUTPUT_DSP48E2_CLK_ALU_OUT[12])
+                                                      0.015     2.523    bd_0_i/hls_inst/inst/mul_16s_16s_32_2_1_U109/buff0_reg/DSP_OUTPUT_INST
+  -------------------------------------------------------------------
+                         required time                          2.523    
+                         arrival time                          -3.044    
+  -------------------------------------------------------------------
+                         slack                                 -0.521    
+
+Slack (VIOLATED) :        -0.521ns  (required time - arrival time)
+  Source:                 bd_0_i/hls_inst/inst/lshr_ln87_4_reg_9303_reg[18]/C
+                            (rising edge-triggered cell FDRE clocked by ap_clk  {rise@0.000ns fall@1.250ns period=2.500ns})
+  Destination:            bd_0_i/hls_inst/inst/mul_16s_16s_32_2_1_U109/buff0_reg/DSP_OUTPUT_INST/ALU_OUT[13]
+                            (rising edge-triggered cell DSP_OUTPUT clocked by ap_clk  {rise@0.000ns fall@1.250ns period=2.500ns})
+  Path Group:             ap_clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            2.500ns  (ap_clk rise@2.500ns - ap_clk rise@0.000ns)
+  Data Path Delay:        3.014ns  (logic 2.065ns (68.516%)  route 0.949ns (31.484%))
+  Logic Levels:           11  (DSP_A_B_DATA=1 DSP_ALU=1 DSP_M_DATA=1 DSP_MULTIPLIER=1 DSP_PREADD_DATA=1 LUT4=1 LUT5=3 LUT6=2)
+  Clock Path Skew:        0.013ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.043ns = ( 2.543 - 2.500 ) 
+    Source Clock Delay      (SCD):    0.030ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock ap_clk rise edge)     0.000     0.000 r  
+                                                      0.000     0.000 r  ap_clk (IN)
+                         net (fo=23428, unset)        0.030     0.030    bd_0_i/hls_inst/inst/ap_clk
+    SLICE_X61Y111        FDRE                                         r  bd_0_i/hls_inst/inst/lshr_ln87_4_reg_9303_reg[18]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X61Y111        FDRE (Prop_EFF_SLICEM_C_Q)
+                                                      0.076     0.106 f  bd_0_i/hls_inst/inst/lshr_ln87_4_reg_9303_reg[18]/Q
+                         net (fo=1, routed)           0.125     0.231    bd_0_i/hls_inst/inst/mul_16s_16s_32_2_1_U111/buff0_reg_i_38__11_1[18]
+    SLICE_X61Y111        LUT4 (Prop_H6LUT_SLICEM_I3_O)
+                                                      0.152     0.383 f  bd_0_i/hls_inst/inst/mul_16s_16s_32_2_1_U111/buff0_reg_i_55__3/O
+                         net (fo=1, routed)           0.042     0.425    bd_0_i/hls_inst/inst/mul_16s_16s_32_2_1_U111/buff0_reg_i_55__3_n_2
+    SLICE_X61Y111        LUT5 (Prop_G6LUT_SLICEM_I4_O)
+                                                      0.037     0.462 f  bd_0_i/hls_inst/inst/mul_16s_16s_32_2_1_U111/buff0_reg_i_50__3/O
+                         net (fo=1, routed)           0.048     0.510    bd_0_i/hls_inst/inst/mul_16s_16s_32_2_1_U111/buff0_reg_i_50__3_n_2
+    SLICE_X61Y111        LUT6 (Prop_E6LUT_SLICEM_I5_O)
+                                                      0.100     0.610 f  bd_0_i/hls_inst/inst/mul_16s_16s_32_2_1_U111/buff0_reg_i_43__11/O
+                         net (fo=1, routed)           0.223     0.833    bd_0_i/hls_inst/inst/mul_16s_16s_32_2_1_U111/buff0_reg_i_43__11_n_2
+    SLICE_X62Y111        LUT5 (Prop_B6LUT_SLICEL_I2_O)
+                                                      0.051     0.884 f  bd_0_i/hls_inst/inst/mul_16s_16s_32_2_1_U111/buff0_reg_i_38__11/O
+                         net (fo=1, routed)           0.086     0.970    bd_0_i/hls_inst/inst/mul_16s_16s_32_2_1_U111/buff0_reg_i_38__11_n_2
+    SLICE_X62Y110        LUT6 (Prop_B6LUT_SLICEL_I1_O)
+                                                      0.098     1.068 f  bd_0_i/hls_inst/inst/mul_16s_16s_32_2_1_U111/buff0_reg_i_18__21/O
+                         net (fo=16, routed)          0.162     1.230    bd_0_i/hls_inst/inst/mul_16s_16s_32_2_1_U111/buff0_reg_i_18__21_n_2
+    SLICE_X63Y111        LUT5 (Prop_H6LUT_SLICEM_I1_O)
+                                                      0.101     1.331 f  bd_0_i/hls_inst/inst/mul_16s_16s_32_2_1_U111/buff0_reg_i_12__19/O
+                         net (fo=2, routed)           0.263     1.594    bd_0_i/hls_inst/inst/mul_16s_16s_32_2_1_U109/buff0_reg/B[4]
+    DSP48E2_X6Y43        DSP_A_B_DATA (Prop_DSP_A_B_DATA_DSP48E2_B[4]_B2_DATA[4])
+                                                      0.151     1.745 r  bd_0_i/hls_inst/inst/mul_16s_16s_32_2_1_U109/buff0_reg/DSP_A_B_DATA_INST/B2_DATA[4]
+                         net (fo=1, routed)           0.000     1.745    bd_0_i/hls_inst/inst/mul_16s_16s_32_2_1_U109/buff0_reg/DSP_A_B_DATA.B2_DATA<4>
+    DSP48E2_X6Y43        DSP_PREADD_DATA (Prop_DSP_PREADD_DATA_DSP48E2_B2_DATA[4]_B2B1[4])
+                                                      0.073     1.818 r  bd_0_i/hls_inst/inst/mul_16s_16s_32_2_1_U109/buff0_reg/DSP_PREADD_DATA_INST/B2B1[4]
+                         net (fo=1, routed)           0.000     1.818    bd_0_i/hls_inst/inst/mul_16s_16s_32_2_1_U109/buff0_reg/DSP_PREADD_DATA.B2B1<4>
+    DSP48E2_X6Y43        DSP_MULTIPLIER (Prop_DSP_MULTIPLIER_DSP48E2_B2B1[4]_V[13])
+                                                      0.609     2.427 f  bd_0_i/hls_inst/inst/mul_16s_16s_32_2_1_U109/buff0_reg/DSP_MULTIPLIER_INST/V[13]
+                         net (fo=1, routed)           0.000     2.427    bd_0_i/hls_inst/inst/mul_16s_16s_32_2_1_U109/buff0_reg/DSP_MULTIPLIER.V<13>
+    DSP48E2_X6Y43        DSP_M_DATA (Prop_DSP_M_DATA_DSP48E2_V[13]_V_DATA[13])
+                                                      0.046     2.473 r  bd_0_i/hls_inst/inst/mul_16s_16s_32_2_1_U109/buff0_reg/DSP_M_DATA_INST/V_DATA[13]
+                         net (fo=1, routed)           0.000     2.473    bd_0_i/hls_inst/inst/mul_16s_16s_32_2_1_U109/buff0_reg/DSP_M_DATA.V_DATA<13>
+    DSP48E2_X6Y43        DSP_ALU (Prop_DSP_ALU_DSP48E2_V_DATA[13]_ALU_OUT[13])
+                                                      0.571     3.044 r  bd_0_i/hls_inst/inst/mul_16s_16s_32_2_1_U109/buff0_reg/DSP_ALU_INST/ALU_OUT[13]
+                         net (fo=1, routed)           0.000     3.044    bd_0_i/hls_inst/inst/mul_16s_16s_32_2_1_U109/buff0_reg/DSP_ALU.ALU_OUT<13>
+    DSP48E2_X6Y43        DSP_OUTPUT                                   r  bd_0_i/hls_inst/inst/mul_16s_16s_32_2_1_U109/buff0_reg/DSP_OUTPUT_INST/ALU_OUT[13]
+  -------------------------------------------------------------------    -------------------
+
+                         (clock ap_clk rise edge)     2.500     2.500 r  
+                                                      0.000     2.500 r  ap_clk (IN)
+                         net (fo=23428, unset)        0.043     2.543    bd_0_i/hls_inst/inst/mul_16s_16s_32_2_1_U109/buff0_reg/CLK
+    DSP48E2_X6Y43        DSP_OUTPUT                                   r  bd_0_i/hls_inst/inst/mul_16s_16s_32_2_1_U109/buff0_reg/DSP_OUTPUT_INST/CLK
+                         clock pessimism              0.000     2.543    
+                         clock uncertainty           -0.035     2.508    
+    DSP48E2_X6Y43        DSP_OUTPUT (Setup_DSP_OUTPUT_DSP48E2_CLK_ALU_OUT[13])
+                                                      0.015     2.523    bd_0_i/hls_inst/inst/mul_16s_16s_32_2_1_U109/buff0_reg/DSP_OUTPUT_INST
+  -------------------------------------------------------------------
+                         required time                          2.523    
+                         arrival time                          -3.044    
+  -------------------------------------------------------------------
+                         slack                                 -0.521    
+
+Slack (VIOLATED) :        -0.521ns  (required time - arrival time)
+  Source:                 bd_0_i/hls_inst/inst/lshr_ln87_4_reg_9303_reg[18]/C
+                            (rising edge-triggered cell FDRE clocked by ap_clk  {rise@0.000ns fall@1.250ns period=2.500ns})
+  Destination:            bd_0_i/hls_inst/inst/mul_16s_16s_32_2_1_U109/buff0_reg/DSP_OUTPUT_INST/ALU_OUT[14]
+                            (rising edge-triggered cell DSP_OUTPUT clocked by ap_clk  {rise@0.000ns fall@1.250ns period=2.500ns})
+  Path Group:             ap_clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            2.500ns  (ap_clk rise@2.500ns - ap_clk rise@0.000ns)
+  Data Path Delay:        3.014ns  (logic 2.065ns (68.516%)  route 0.949ns (31.484%))
+  Logic Levels:           11  (DSP_A_B_DATA=1 DSP_ALU=1 DSP_M_DATA=1 DSP_MULTIPLIER=1 DSP_PREADD_DATA=1 LUT4=1 LUT5=3 LUT6=2)
+  Clock Path Skew:        0.013ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.043ns = ( 2.543 - 2.500 ) 
+    Source Clock Delay      (SCD):    0.030ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock ap_clk rise edge)     0.000     0.000 r  
+                                                      0.000     0.000 r  ap_clk (IN)
+                         net (fo=23428, unset)        0.030     0.030    bd_0_i/hls_inst/inst/ap_clk
+    SLICE_X61Y111        FDRE                                         r  bd_0_i/hls_inst/inst/lshr_ln87_4_reg_9303_reg[18]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X61Y111        FDRE (Prop_EFF_SLICEM_C_Q)
+                                                      0.076     0.106 f  bd_0_i/hls_inst/inst/lshr_ln87_4_reg_9303_reg[18]/Q
+                         net (fo=1, routed)           0.125     0.231    bd_0_i/hls_inst/inst/mul_16s_16s_32_2_1_U111/buff0_reg_i_38__11_1[18]
+    SLICE_X61Y111        LUT4 (Prop_H6LUT_SLICEM_I3_O)
+                                                      0.152     0.383 f  bd_0_i/hls_inst/inst/mul_16s_16s_32_2_1_U111/buff0_reg_i_55__3/O
+                         net (fo=1, routed)           0.042     0.425    bd_0_i/hls_inst/inst/mul_16s_16s_32_2_1_U111/buff0_reg_i_55__3_n_2
+    SLICE_X61Y111        LUT5 (Prop_G6LUT_SLICEM_I4_O)
+                                                      0.037     0.462 f  bd_0_i/hls_inst/inst/mul_16s_16s_32_2_1_U111/buff0_reg_i_50__3/O
+                         net (fo=1, routed)           0.048     0.510    bd_0_i/hls_inst/inst/mul_16s_16s_32_2_1_U111/buff0_reg_i_50__3_n_2
+    SLICE_X61Y111        LUT6 (Prop_E6LUT_SLICEM_I5_O)
+                                                      0.100     0.610 f  bd_0_i/hls_inst/inst/mul_16s_16s_32_2_1_U111/buff0_reg_i_43__11/O
+                         net (fo=1, routed)           0.223     0.833    bd_0_i/hls_inst/inst/mul_16s_16s_32_2_1_U111/buff0_reg_i_43__11_n_2
+    SLICE_X62Y111        LUT5 (Prop_B6LUT_SLICEL_I2_O)
+                                                      0.051     0.884 f  bd_0_i/hls_inst/inst/mul_16s_16s_32_2_1_U111/buff0_reg_i_38__11/O
+                         net (fo=1, routed)           0.086     0.970    bd_0_i/hls_inst/inst/mul_16s_16s_32_2_1_U111/buff0_reg_i_38__11_n_2
+    SLICE_X62Y110        LUT6 (Prop_B6LUT_SLICEL_I1_O)
+                                                      0.098     1.068 f  bd_0_i/hls_inst/inst/mul_16s_16s_32_2_1_U111/buff0_reg_i_18__21/O
+                         net (fo=16, routed)          0.162     1.230    bd_0_i/hls_inst/inst/mul_16s_16s_32_2_1_U111/buff0_reg_i_18__21_n_2
+    SLICE_X63Y111        LUT5 (Prop_H6LUT_SLICEM_I1_O)
+                                                      0.101     1.331 f  bd_0_i/hls_inst/inst/mul_16s_16s_32_2_1_U111/buff0_reg_i_12__19/O
+                         net (fo=2, routed)           0.263     1.594    bd_0_i/hls_inst/inst/mul_16s_16s_32_2_1_U109/buff0_reg/B[4]
+    DSP48E2_X6Y43        DSP_A_B_DATA (Prop_DSP_A_B_DATA_DSP48E2_B[4]_B2_DATA[4])
+                                                      0.151     1.745 r  bd_0_i/hls_inst/inst/mul_16s_16s_32_2_1_U109/buff0_reg/DSP_A_B_DATA_INST/B2_DATA[4]
+                         net (fo=1, routed)           0.000     1.745    bd_0_i/hls_inst/inst/mul_16s_16s_32_2_1_U109/buff0_reg/DSP_A_B_DATA.B2_DATA<4>
+    DSP48E2_X6Y43        DSP_PREADD_DATA (Prop_DSP_PREADD_DATA_DSP48E2_B2_DATA[4]_B2B1[4])
+                                                      0.073     1.818 r  bd_0_i/hls_inst/inst/mul_16s_16s_32_2_1_U109/buff0_reg/DSP_PREADD_DATA_INST/B2B1[4]
+                         net (fo=1, routed)           0.000     1.818    bd_0_i/hls_inst/inst/mul_16s_16s_32_2_1_U109/buff0_reg/DSP_PREADD_DATA.B2B1<4>
+    DSP48E2_X6Y43        DSP_MULTIPLIER (Prop_DSP_MULTIPLIER_DSP48E2_B2B1[4]_V[14])
+                                                      0.609     2.427 f  bd_0_i/hls_inst/inst/mul_16s_16s_32_2_1_U109/buff0_reg/DSP_MULTIPLIER_INST/V[14]
+                         net (fo=1, routed)           0.000     2.427    bd_0_i/hls_inst/inst/mul_16s_16s_32_2_1_U109/buff0_reg/DSP_MULTIPLIER.V<14>
+    DSP48E2_X6Y43        DSP_M_DATA (Prop_DSP_M_DATA_DSP48E2_V[14]_V_DATA[14])
+                                                      0.046     2.473 r  bd_0_i/hls_inst/inst/mul_16s_16s_32_2_1_U109/buff0_reg/DSP_M_DATA_INST/V_DATA[14]
+                         net (fo=1, routed)           0.000     2.473    bd_0_i/hls_inst/inst/mul_16s_16s_32_2_1_U109/buff0_reg/DSP_M_DATA.V_DATA<14>
+    DSP48E2_X6Y43        DSP_ALU (Prop_DSP_ALU_DSP48E2_V_DATA[14]_ALU_OUT[14])
+                                                      0.571     3.044 r  bd_0_i/hls_inst/inst/mul_16s_16s_32_2_1_U109/buff0_reg/DSP_ALU_INST/ALU_OUT[14]
+                         net (fo=1, routed)           0.000     3.044    bd_0_i/hls_inst/inst/mul_16s_16s_32_2_1_U109/buff0_reg/DSP_ALU.ALU_OUT<14>
+    DSP48E2_X6Y43        DSP_OUTPUT                                   r  bd_0_i/hls_inst/inst/mul_16s_16s_32_2_1_U109/buff0_reg/DSP_OUTPUT_INST/ALU_OUT[14]
+  -------------------------------------------------------------------    -------------------
+
+                         (clock ap_clk rise edge)     2.500     2.500 r  
+                                                      0.000     2.500 r  ap_clk (IN)
+                         net (fo=23428, unset)        0.043     2.543    bd_0_i/hls_inst/inst/mul_16s_16s_32_2_1_U109/buff0_reg/CLK
+    DSP48E2_X6Y43        DSP_OUTPUT                                   r  bd_0_i/hls_inst/inst/mul_16s_16s_32_2_1_U109/buff0_reg/DSP_OUTPUT_INST/CLK
+                         clock pessimism              0.000     2.543    
+                         clock uncertainty           -0.035     2.508    
+    DSP48E2_X6Y43        DSP_OUTPUT (Setup_DSP_OUTPUT_DSP48E2_CLK_ALU_OUT[14])
+                                                      0.015     2.523    bd_0_i/hls_inst/inst/mul_16s_16s_32_2_1_U109/buff0_reg/DSP_OUTPUT_INST
+  -------------------------------------------------------------------
+                         required time                          2.523    
+                         arrival time                          -3.044    
+  -------------------------------------------------------------------
+                         slack                                 -0.521    
+
+Slack (VIOLATED) :        -0.521ns  (required time - arrival time)
+  Source:                 bd_0_i/hls_inst/inst/lshr_ln87_4_reg_9303_reg[18]/C
+                            (rising edge-triggered cell FDRE clocked by ap_clk  {rise@0.000ns fall@1.250ns period=2.500ns})
+  Destination:            bd_0_i/hls_inst/inst/mul_16s_16s_32_2_1_U109/buff0_reg/DSP_OUTPUT_INST/ALU_OUT[15]
+                            (rising edge-triggered cell DSP_OUTPUT clocked by ap_clk  {rise@0.000ns fall@1.250ns period=2.500ns})
+  Path Group:             ap_clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            2.500ns  (ap_clk rise@2.500ns - ap_clk rise@0.000ns)
+  Data Path Delay:        3.014ns  (logic 2.065ns (68.516%)  route 0.949ns (31.484%))
+  Logic Levels:           11  (DSP_A_B_DATA=1 DSP_ALU=1 DSP_M_DATA=1 DSP_MULTIPLIER=1 DSP_PREADD_DATA=1 LUT4=1 LUT5=3 LUT6=2)
+  Clock Path Skew:        0.013ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.043ns = ( 2.543 - 2.500 ) 
+    Source Clock Delay      (SCD):    0.030ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock ap_clk rise edge)     0.000     0.000 r  
+                                                      0.000     0.000 r  ap_clk (IN)
+                         net (fo=23428, unset)        0.030     0.030    bd_0_i/hls_inst/inst/ap_clk
+    SLICE_X61Y111        FDRE                                         r  bd_0_i/hls_inst/inst/lshr_ln87_4_reg_9303_reg[18]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X61Y111        FDRE (Prop_EFF_SLICEM_C_Q)
+                                                      0.076     0.106 f  bd_0_i/hls_inst/inst/lshr_ln87_4_reg_9303_reg[18]/Q
+                         net (fo=1, routed)           0.125     0.231    bd_0_i/hls_inst/inst/mul_16s_16s_32_2_1_U111/buff0_reg_i_38__11_1[18]
+    SLICE_X61Y111        LUT4 (Prop_H6LUT_SLICEM_I3_O)
+                                                      0.152     0.383 f  bd_0_i/hls_inst/inst/mul_16s_16s_32_2_1_U111/buff0_reg_i_55__3/O
+                         net (fo=1, routed)           0.042     0.425    bd_0_i/hls_inst/inst/mul_16s_16s_32_2_1_U111/buff0_reg_i_55__3_n_2
+    SLICE_X61Y111        LUT5 (Prop_G6LUT_SLICEM_I4_O)
+                                                      0.037     0.462 f  bd_0_i/hls_inst/inst/mul_16s_16s_32_2_1_U111/buff0_reg_i_50__3/O
+                         net (fo=1, routed)           0.048     0.510    bd_0_i/hls_inst/inst/mul_16s_16s_32_2_1_U111/buff0_reg_i_50__3_n_2
+    SLICE_X61Y111        LUT6 (Prop_E6LUT_SLICEM_I5_O)
+                                                      0.100     0.610 f  bd_0_i/hls_inst/inst/mul_16s_16s_32_2_1_U111/buff0_reg_i_43__11/O
+                         net (fo=1, routed)           0.223     0.833    bd_0_i/hls_inst/inst/mul_16s_16s_32_2_1_U111/buff0_reg_i_43__11_n_2
+    SLICE_X62Y111        LUT5 (Prop_B6LUT_SLICEL_I2_O)
+                                                      0.051     0.884 f  bd_0_i/hls_inst/inst/mul_16s_16s_32_2_1_U111/buff0_reg_i_38__11/O
+                         net (fo=1, routed)           0.086     0.970    bd_0_i/hls_inst/inst/mul_16s_16s_32_2_1_U111/buff0_reg_i_38__11_n_2
+    SLICE_X62Y110        LUT6 (Prop_B6LUT_SLICEL_I1_O)
+                                                      0.098     1.068 f  bd_0_i/hls_inst/inst/mul_16s_16s_32_2_1_U111/buff0_reg_i_18__21/O
+                         net (fo=16, routed)          0.162     1.230    bd_0_i/hls_inst/inst/mul_16s_16s_32_2_1_U111/buff0_reg_i_18__21_n_2
+    SLICE_X63Y111        LUT5 (Prop_H6LUT_SLICEM_I1_O)
+                                                      0.101     1.331 f  bd_0_i/hls_inst/inst/mul_16s_16s_32_2_1_U111/buff0_reg_i_12__19/O
+                         net (fo=2, routed)           0.263     1.594    bd_0_i/hls_inst/inst/mul_16s_16s_32_2_1_U109/buff0_reg/B[4]
+    DSP48E2_X6Y43        DSP_A_B_DATA (Prop_DSP_A_B_DATA_DSP48E2_B[4]_B2_DATA[4])
+                                                      0.151     1.745 r  bd_0_i/hls_inst/inst/mul_16s_16s_32_2_1_U109/buff0_reg/DSP_A_B_DATA_INST/B2_DATA[4]
+                         net (fo=1, routed)           0.000     1.745    bd_0_i/hls_inst/inst/mul_16s_16s_32_2_1_U109/buff0_reg/DSP_A_B_DATA.B2_DATA<4>
+    DSP48E2_X6Y43        DSP_PREADD_DATA (Prop_DSP_PREADD_DATA_DSP48E2_B2_DATA[4]_B2B1[4])
+                                                      0.073     1.818 r  bd_0_i/hls_inst/inst/mul_16s_16s_32_2_1_U109/buff0_reg/DSP_PREADD_DATA_INST/B2B1[4]
+                         net (fo=1, routed)           0.000     1.818    bd_0_i/hls_inst/inst/mul_16s_16s_32_2_1_U109/buff0_reg/DSP_PREADD_DATA.B2B1<4>
+    DSP48E2_X6Y43        DSP_MULTIPLIER (Prop_DSP_MULTIPLIER_DSP48E2_B2B1[4]_V[15])
+                                                      0.609     2.427 f  bd_0_i/hls_inst/inst/mul_16s_16s_32_2_1_U109/buff0_reg/DSP_MULTIPLIER_INST/V[15]
+                         net (fo=1, routed)           0.000     2.427    bd_0_i/hls_inst/inst/mul_16s_16s_32_2_1_U109/buff0_reg/DSP_MULTIPLIER.V<15>
+    DSP48E2_X6Y43        DSP_M_DATA (Prop_DSP_M_DATA_DSP48E2_V[15]_V_DATA[15])
+                                                      0.046     2.473 r  bd_0_i/hls_inst/inst/mul_16s_16s_32_2_1_U109/buff0_reg/DSP_M_DATA_INST/V_DATA[15]
+                         net (fo=1, routed)           0.000     2.473    bd_0_i/hls_inst/inst/mul_16s_16s_32_2_1_U109/buff0_reg/DSP_M_DATA.V_DATA<15>
+    DSP48E2_X6Y43        DSP_ALU (Prop_DSP_ALU_DSP48E2_V_DATA[15]_ALU_OUT[15])
+                                                      0.571     3.044 r  bd_0_i/hls_inst/inst/mul_16s_16s_32_2_1_U109/buff0_reg/DSP_ALU_INST/ALU_OUT[15]
+                         net (fo=1, routed)           0.000     3.044    bd_0_i/hls_inst/inst/mul_16s_16s_32_2_1_U109/buff0_reg/DSP_ALU.ALU_OUT<15>
+    DSP48E2_X6Y43        DSP_OUTPUT                                   r  bd_0_i/hls_inst/inst/mul_16s_16s_32_2_1_U109/buff0_reg/DSP_OUTPUT_INST/ALU_OUT[15]
+  -------------------------------------------------------------------    -------------------
+
+                         (clock ap_clk rise edge)     2.500     2.500 r  
+                                                      0.000     2.500 r  ap_clk (IN)
+                         net (fo=23428, unset)        0.043     2.543    bd_0_i/hls_inst/inst/mul_16s_16s_32_2_1_U109/buff0_reg/CLK
+    DSP48E2_X6Y43        DSP_OUTPUT                                   r  bd_0_i/hls_inst/inst/mul_16s_16s_32_2_1_U109/buff0_reg/DSP_OUTPUT_INST/CLK
+                         clock pessimism              0.000     2.543    
+                         clock uncertainty           -0.035     2.508    
+    DSP48E2_X6Y43        DSP_OUTPUT (Setup_DSP_OUTPUT_DSP48E2_CLK_ALU_OUT[15])
+                                                      0.015     2.523    bd_0_i/hls_inst/inst/mul_16s_16s_32_2_1_U109/buff0_reg/DSP_OUTPUT_INST
+  -------------------------------------------------------------------
+                         required time                          2.523    
+                         arrival time                          -3.044    
+  -------------------------------------------------------------------
+                         slack                                 -0.521    
+
+Slack (VIOLATED) :        -0.521ns  (required time - arrival time)
+  Source:                 bd_0_i/hls_inst/inst/lshr_ln87_4_reg_9303_reg[18]/C
+                            (rising edge-triggered cell FDRE clocked by ap_clk  {rise@0.000ns fall@1.250ns period=2.500ns})
+  Destination:            bd_0_i/hls_inst/inst/mul_16s_16s_32_2_1_U109/buff0_reg/DSP_OUTPUT_INST/ALU_OUT[16]
+                            (rising edge-triggered cell DSP_OUTPUT clocked by ap_clk  {rise@0.000ns fall@1.250ns period=2.500ns})
+  Path Group:             ap_clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            2.500ns  (ap_clk rise@2.500ns - ap_clk rise@0.000ns)
+  Data Path Delay:        3.014ns  (logic 2.065ns (68.516%)  route 0.949ns (31.484%))
+  Logic Levels:           11  (DSP_A_B_DATA=1 DSP_ALU=1 DSP_M_DATA=1 DSP_MULTIPLIER=1 DSP_PREADD_DATA=1 LUT4=1 LUT5=3 LUT6=2)
+  Clock Path Skew:        0.013ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.043ns = ( 2.543 - 2.500 ) 
+    Source Clock Delay      (SCD):    0.030ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock ap_clk rise edge)     0.000     0.000 r  
+                                                      0.000     0.000 r  ap_clk (IN)
+                         net (fo=23428, unset)        0.030     0.030    bd_0_i/hls_inst/inst/ap_clk
+    SLICE_X61Y111        FDRE                                         r  bd_0_i/hls_inst/inst/lshr_ln87_4_reg_9303_reg[18]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X61Y111        FDRE (Prop_EFF_SLICEM_C_Q)
+                                                      0.076     0.106 f  bd_0_i/hls_inst/inst/lshr_ln87_4_reg_9303_reg[18]/Q
+                         net (fo=1, routed)           0.125     0.231    bd_0_i/hls_inst/inst/mul_16s_16s_32_2_1_U111/buff0_reg_i_38__11_1[18]
+    SLICE_X61Y111        LUT4 (Prop_H6LUT_SLICEM_I3_O)
+                                                      0.152     0.383 f  bd_0_i/hls_inst/inst/mul_16s_16s_32_2_1_U111/buff0_reg_i_55__3/O
+                         net (fo=1, routed)           0.042     0.425    bd_0_i/hls_inst/inst/mul_16s_16s_32_2_1_U111/buff0_reg_i_55__3_n_2
+    SLICE_X61Y111        LUT5 (Prop_G6LUT_SLICEM_I4_O)
+                                                      0.037     0.462 f  bd_0_i/hls_inst/inst/mul_16s_16s_32_2_1_U111/buff0_reg_i_50__3/O
+                         net (fo=1, routed)           0.048     0.510    bd_0_i/hls_inst/inst/mul_16s_16s_32_2_1_U111/buff0_reg_i_50__3_n_2
+    SLICE_X61Y111        LUT6 (Prop_E6LUT_SLICEM_I5_O)
+                                                      0.100     0.610 f  bd_0_i/hls_inst/inst/mul_16s_16s_32_2_1_U111/buff0_reg_i_43__11/O
+                         net (fo=1, routed)           0.223     0.833    bd_0_i/hls_inst/inst/mul_16s_16s_32_2_1_U111/buff0_reg_i_43__11_n_2
+    SLICE_X62Y111        LUT5 (Prop_B6LUT_SLICEL_I2_O)
+                                                      0.051     0.884 f  bd_0_i/hls_inst/inst/mul_16s_16s_32_2_1_U111/buff0_reg_i_38__11/O
+                         net (fo=1, routed)           0.086     0.970    bd_0_i/hls_inst/inst/mul_16s_16s_32_2_1_U111/buff0_reg_i_38__11_n_2
+    SLICE_X62Y110        LUT6 (Prop_B6LUT_SLICEL_I1_O)
+                                                      0.098     1.068 f  bd_0_i/hls_inst/inst/mul_16s_16s_32_2_1_U111/buff0_reg_i_18__21/O
+                         net (fo=16, routed)          0.162     1.230    bd_0_i/hls_inst/inst/mul_16s_16s_32_2_1_U111/buff0_reg_i_18__21_n_2
+    SLICE_X63Y111        LUT5 (Prop_H6LUT_SLICEM_I1_O)
+                                                      0.101     1.331 f  bd_0_i/hls_inst/inst/mul_16s_16s_32_2_1_U111/buff0_reg_i_12__19/O
+                         net (fo=2, routed)           0.263     1.594    bd_0_i/hls_inst/inst/mul_16s_16s_32_2_1_U109/buff0_reg/B[4]
+    DSP48E2_X6Y43        DSP_A_B_DATA (Prop_DSP_A_B_DATA_DSP48E2_B[4]_B2_DATA[4])
+                                                      0.151     1.745 r  bd_0_i/hls_inst/inst/mul_16s_16s_32_2_1_U109/buff0_reg/DSP_A_B_DATA_INST/B2_DATA[4]
+                         net (fo=1, routed)           0.000     1.745    bd_0_i/hls_inst/inst/mul_16s_16s_32_2_1_U109/buff0_reg/DSP_A_B_DATA.B2_DATA<4>
+    DSP48E2_X6Y43        DSP_PREADD_DATA (Prop_DSP_PREADD_DATA_DSP48E2_B2_DATA[4]_B2B1[4])
+                                                      0.073     1.818 r  bd_0_i/hls_inst/inst/mul_16s_16s_32_2_1_U109/buff0_reg/DSP_PREADD_DATA_INST/B2B1[4]
+                         net (fo=1, routed)           0.000     1.818    bd_0_i/hls_inst/inst/mul_16s_16s_32_2_1_U109/buff0_reg/DSP_PREADD_DATA.B2B1<4>
+    DSP48E2_X6Y43        DSP_MULTIPLIER (Prop_DSP_MULTIPLIER_DSP48E2_B2B1[4]_V[16])
+                                                      0.609     2.427 f  bd_0_i/hls_inst/inst/mul_16s_16s_32_2_1_U109/buff0_reg/DSP_MULTIPLIER_INST/V[16]
+                         net (fo=1, routed)           0.000     2.427    bd_0_i/hls_inst/inst/mul_16s_16s_32_2_1_U109/buff0_reg/DSP_MULTIPLIER.V<16>
+    DSP48E2_X6Y43        DSP_M_DATA (Prop_DSP_M_DATA_DSP48E2_V[16]_V_DATA[16])
+                                                      0.046     2.473 r  bd_0_i/hls_inst/inst/mul_16s_16s_32_2_1_U109/buff0_reg/DSP_M_DATA_INST/V_DATA[16]
+                         net (fo=1, routed)           0.000     2.473    bd_0_i/hls_inst/inst/mul_16s_16s_32_2_1_U109/buff0_reg/DSP_M_DATA.V_DATA<16>
+    DSP48E2_X6Y43        DSP_ALU (Prop_DSP_ALU_DSP48E2_V_DATA[16]_ALU_OUT[16])
+                                                      0.571     3.044 r  bd_0_i/hls_inst/inst/mul_16s_16s_32_2_1_U109/buff0_reg/DSP_ALU_INST/ALU_OUT[16]
+                         net (fo=1, routed)           0.000     3.044    bd_0_i/hls_inst/inst/mul_16s_16s_32_2_1_U109/buff0_reg/DSP_ALU.ALU_OUT<16>
+    DSP48E2_X6Y43        DSP_OUTPUT                                   r  bd_0_i/hls_inst/inst/mul_16s_16s_32_2_1_U109/buff0_reg/DSP_OUTPUT_INST/ALU_OUT[16]
+  -------------------------------------------------------------------    -------------------
+
+                         (clock ap_clk rise edge)     2.500     2.500 r  
+                                                      0.000     2.500 r  ap_clk (IN)
+                         net (fo=23428, unset)        0.043     2.543    bd_0_i/hls_inst/inst/mul_16s_16s_32_2_1_U109/buff0_reg/CLK
+    DSP48E2_X6Y43        DSP_OUTPUT                                   r  bd_0_i/hls_inst/inst/mul_16s_16s_32_2_1_U109/buff0_reg/DSP_OUTPUT_INST/CLK
+                         clock pessimism              0.000     2.543    
+                         clock uncertainty           -0.035     2.508    
+    DSP48E2_X6Y43        DSP_OUTPUT (Setup_DSP_OUTPUT_DSP48E2_CLK_ALU_OUT[16])
+                                                      0.015     2.523    bd_0_i/hls_inst/inst/mul_16s_16s_32_2_1_U109/buff0_reg/DSP_OUTPUT_INST
+  -------------------------------------------------------------------
+                         required time                          2.523    
+                         arrival time                          -3.044    
+  -------------------------------------------------------------------
+                         slack                                 -0.521    
+
+Slack (VIOLATED) :        -0.521ns  (required time - arrival time)
+  Source:                 bd_0_i/hls_inst/inst/lshr_ln87_4_reg_9303_reg[18]/C
+                            (rising edge-triggered cell FDRE clocked by ap_clk  {rise@0.000ns fall@1.250ns period=2.500ns})
+  Destination:            bd_0_i/hls_inst/inst/mul_16s_16s_32_2_1_U109/buff0_reg/DSP_OUTPUT_INST/ALU_OUT[17]
+                            (rising edge-triggered cell DSP_OUTPUT clocked by ap_clk  {rise@0.000ns fall@1.250ns period=2.500ns})
+  Path Group:             ap_clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            2.500ns  (ap_clk rise@2.500ns - ap_clk rise@0.000ns)
+  Data Path Delay:        3.014ns  (logic 2.065ns (68.516%)  route 0.949ns (31.484%))
+  Logic Levels:           11  (DSP_A_B_DATA=1 DSP_ALU=1 DSP_M_DATA=1 DSP_MULTIPLIER=1 DSP_PREADD_DATA=1 LUT4=1 LUT5=3 LUT6=2)
+  Clock Path Skew:        0.013ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.043ns = ( 2.543 - 2.500 ) 
+    Source Clock Delay      (SCD):    0.030ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock ap_clk rise edge)     0.000     0.000 r  
+                                                      0.000     0.000 r  ap_clk (IN)
+                         net (fo=23428, unset)        0.030     0.030    bd_0_i/hls_inst/inst/ap_clk
+    SLICE_X61Y111        FDRE                                         r  bd_0_i/hls_inst/inst/lshr_ln87_4_reg_9303_reg[18]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X61Y111        FDRE (Prop_EFF_SLICEM_C_Q)
+                                                      0.076     0.106 f  bd_0_i/hls_inst/inst/lshr_ln87_4_reg_9303_reg[18]/Q
+                         net (fo=1, routed)           0.125     0.231    bd_0_i/hls_inst/inst/mul_16s_16s_32_2_1_U111/buff0_reg_i_38__11_1[18]
+    SLICE_X61Y111        LUT4 (Prop_H6LUT_SLICEM_I3_O)
+                                                      0.152     0.383 f  bd_0_i/hls_inst/inst/mul_16s_16s_32_2_1_U111/buff0_reg_i_55__3/O
+                         net (fo=1, routed)           0.042     0.425    bd_0_i/hls_inst/inst/mul_16s_16s_32_2_1_U111/buff0_reg_i_55__3_n_2
+    SLICE_X61Y111        LUT5 (Prop_G6LUT_SLICEM_I4_O)
+                                                      0.037     0.462 f  bd_0_i/hls_inst/inst/mul_16s_16s_32_2_1_U111/buff0_reg_i_50__3/O
+                         net (fo=1, routed)           0.048     0.510    bd_0_i/hls_inst/inst/mul_16s_16s_32_2_1_U111/buff0_reg_i_50__3_n_2
+    SLICE_X61Y111        LUT6 (Prop_E6LUT_SLICEM_I5_O)
+                                                      0.100     0.610 f  bd_0_i/hls_inst/inst/mul_16s_16s_32_2_1_U111/buff0_reg_i_43__11/O
+                         net (fo=1, routed)           0.223     0.833    bd_0_i/hls_inst/inst/mul_16s_16s_32_2_1_U111/buff0_reg_i_43__11_n_2
+    SLICE_X62Y111        LUT5 (Prop_B6LUT_SLICEL_I2_O)
+                                                      0.051     0.884 f  bd_0_i/hls_inst/inst/mul_16s_16s_32_2_1_U111/buff0_reg_i_38__11/O
+                         net (fo=1, routed)           0.086     0.970    bd_0_i/hls_inst/inst/mul_16s_16s_32_2_1_U111/buff0_reg_i_38__11_n_2
+    SLICE_X62Y110        LUT6 (Prop_B6LUT_SLICEL_I1_O)
+                                                      0.098     1.068 f  bd_0_i/hls_inst/inst/mul_16s_16s_32_2_1_U111/buff0_reg_i_18__21/O
+                         net (fo=16, routed)          0.162     1.230    bd_0_i/hls_inst/inst/mul_16s_16s_32_2_1_U111/buff0_reg_i_18__21_n_2
+    SLICE_X63Y111        LUT5 (Prop_H6LUT_SLICEM_I1_O)
+                                                      0.101     1.331 f  bd_0_i/hls_inst/inst/mul_16s_16s_32_2_1_U111/buff0_reg_i_12__19/O
+                         net (fo=2, routed)           0.263     1.594    bd_0_i/hls_inst/inst/mul_16s_16s_32_2_1_U109/buff0_reg/B[4]
+    DSP48E2_X6Y43        DSP_A_B_DATA (Prop_DSP_A_B_DATA_DSP48E2_B[4]_B2_DATA[4])
+                                                      0.151     1.745 r  bd_0_i/hls_inst/inst/mul_16s_16s_32_2_1_U109/buff0_reg/DSP_A_B_DATA_INST/B2_DATA[4]
+                         net (fo=1, routed)           0.000     1.745    bd_0_i/hls_inst/inst/mul_16s_16s_32_2_1_U109/buff0_reg/DSP_A_B_DATA.B2_DATA<4>
+    DSP48E2_X6Y43        DSP_PREADD_DATA (Prop_DSP_PREADD_DATA_DSP48E2_B2_DATA[4]_B2B1[4])
+                                                      0.073     1.818 r  bd_0_i/hls_inst/inst/mul_16s_16s_32_2_1_U109/buff0_reg/DSP_PREADD_DATA_INST/B2B1[4]
+                         net (fo=1, routed)           0.000     1.818    bd_0_i/hls_inst/inst/mul_16s_16s_32_2_1_U109/buff0_reg/DSP_PREADD_DATA.B2B1<4>
+    DSP48E2_X6Y43        DSP_MULTIPLIER (Prop_DSP_MULTIPLIER_DSP48E2_B2B1[4]_V[17])
+                                                      0.609     2.427 f  bd_0_i/hls_inst/inst/mul_16s_16s_32_2_1_U109/buff0_reg/DSP_MULTIPLIER_INST/V[17]
+                         net (fo=1, routed)           0.000     2.427    bd_0_i/hls_inst/inst/mul_16s_16s_32_2_1_U109/buff0_reg/DSP_MULTIPLIER.V<17>
+    DSP48E2_X6Y43        DSP_M_DATA (Prop_DSP_M_DATA_DSP48E2_V[17]_V_DATA[17])
+                                                      0.046     2.473 r  bd_0_i/hls_inst/inst/mul_16s_16s_32_2_1_U109/buff0_reg/DSP_M_DATA_INST/V_DATA[17]
+                         net (fo=1, routed)           0.000     2.473    bd_0_i/hls_inst/inst/mul_16s_16s_32_2_1_U109/buff0_reg/DSP_M_DATA.V_DATA<17>
+    DSP48E2_X6Y43        DSP_ALU (Prop_DSP_ALU_DSP48E2_V_DATA[17]_ALU_OUT[17])
+                                                      0.571     3.044 r  bd_0_i/hls_inst/inst/mul_16s_16s_32_2_1_U109/buff0_reg/DSP_ALU_INST/ALU_OUT[17]
+                         net (fo=1, routed)           0.000     3.044    bd_0_i/hls_inst/inst/mul_16s_16s_32_2_1_U109/buff0_reg/DSP_ALU.ALU_OUT<17>
+    DSP48E2_X6Y43        DSP_OUTPUT                                   r  bd_0_i/hls_inst/inst/mul_16s_16s_32_2_1_U109/buff0_reg/DSP_OUTPUT_INST/ALU_OUT[17]
+  -------------------------------------------------------------------    -------------------
+
+                         (clock ap_clk rise edge)     2.500     2.500 r  
+                                                      0.000     2.500 r  ap_clk (IN)
+                         net (fo=23428, unset)        0.043     2.543    bd_0_i/hls_inst/inst/mul_16s_16s_32_2_1_U109/buff0_reg/CLK
+    DSP48E2_X6Y43        DSP_OUTPUT                                   r  bd_0_i/hls_inst/inst/mul_16s_16s_32_2_1_U109/buff0_reg/DSP_OUTPUT_INST/CLK
+                         clock pessimism              0.000     2.543    
+                         clock uncertainty           -0.035     2.508    
+    DSP48E2_X6Y43        DSP_OUTPUT (Setup_DSP_OUTPUT_DSP48E2_CLK_ALU_OUT[17])
+                                                      0.015     2.523    bd_0_i/hls_inst/inst/mul_16s_16s_32_2_1_U109/buff0_reg/DSP_OUTPUT_INST
+  -------------------------------------------------------------------
+                         required time                          2.523    
+                         arrival time                          -3.044    
+  -------------------------------------------------------------------
+                         slack                                 -0.521    
+
+Slack (VIOLATED) :        -0.521ns  (required time - arrival time)
+  Source:                 bd_0_i/hls_inst/inst/lshr_ln87_4_reg_9303_reg[18]/C
+                            (rising edge-triggered cell FDRE clocked by ap_clk  {rise@0.000ns fall@1.250ns period=2.500ns})
+  Destination:            bd_0_i/hls_inst/inst/mul_16s_16s_32_2_1_U109/buff0_reg/DSP_OUTPUT_INST/ALU_OUT[18]
+                            (rising edge-triggered cell DSP_OUTPUT clocked by ap_clk  {rise@0.000ns fall@1.250ns period=2.500ns})
+  Path Group:             ap_clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            2.500ns  (ap_clk rise@2.500ns - ap_clk rise@0.000ns)
+  Data Path Delay:        3.014ns  (logic 2.065ns (68.516%)  route 0.949ns (31.484%))
+  Logic Levels:           11  (DSP_A_B_DATA=1 DSP_ALU=1 DSP_M_DATA=1 DSP_MULTIPLIER=1 DSP_PREADD_DATA=1 LUT4=1 LUT5=3 LUT6=2)
+  Clock Path Skew:        0.013ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.043ns = ( 2.543 - 2.500 ) 
+    Source Clock Delay      (SCD):    0.030ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock ap_clk rise edge)     0.000     0.000 r  
+                                                      0.000     0.000 r  ap_clk (IN)
+                         net (fo=23428, unset)        0.030     0.030    bd_0_i/hls_inst/inst/ap_clk
+    SLICE_X61Y111        FDRE                                         r  bd_0_i/hls_inst/inst/lshr_ln87_4_reg_9303_reg[18]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X61Y111        FDRE (Prop_EFF_SLICEM_C_Q)
+                                                      0.076     0.106 f  bd_0_i/hls_inst/inst/lshr_ln87_4_reg_9303_reg[18]/Q
+                         net (fo=1, routed)           0.125     0.231    bd_0_i/hls_inst/inst/mul_16s_16s_32_2_1_U111/buff0_reg_i_38__11_1[18]
+    SLICE_X61Y111        LUT4 (Prop_H6LUT_SLICEM_I3_O)
+                                                      0.152     0.383 f  bd_0_i/hls_inst/inst/mul_16s_16s_32_2_1_U111/buff0_reg_i_55__3/O
+                         net (fo=1, routed)           0.042     0.425    bd_0_i/hls_inst/inst/mul_16s_16s_32_2_1_U111/buff0_reg_i_55__3_n_2
+    SLICE_X61Y111        LUT5 (Prop_G6LUT_SLICEM_I4_O)
+                                                      0.037     0.462 f  bd_0_i/hls_inst/inst/mul_16s_16s_32_2_1_U111/buff0_reg_i_50__3/O
+                         net (fo=1, routed)           0.048     0.510    bd_0_i/hls_inst/inst/mul_16s_16s_32_2_1_U111/buff0_reg_i_50__3_n_2
+    SLICE_X61Y111        LUT6 (Prop_E6LUT_SLICEM_I5_O)
+                                                      0.100     0.610 f  bd_0_i/hls_inst/inst/mul_16s_16s_32_2_1_U111/buff0_reg_i_43__11/O
+                         net (fo=1, routed)           0.223     0.833    bd_0_i/hls_inst/inst/mul_16s_16s_32_2_1_U111/buff0_reg_i_43__11_n_2
+    SLICE_X62Y111        LUT5 (Prop_B6LUT_SLICEL_I2_O)
+                                                      0.051     0.884 f  bd_0_i/hls_inst/inst/mul_16s_16s_32_2_1_U111/buff0_reg_i_38__11/O
+                         net (fo=1, routed)           0.086     0.970    bd_0_i/hls_inst/inst/mul_16s_16s_32_2_1_U111/buff0_reg_i_38__11_n_2
+    SLICE_X62Y110        LUT6 (Prop_B6LUT_SLICEL_I1_O)
+                                                      0.098     1.068 f  bd_0_i/hls_inst/inst/mul_16s_16s_32_2_1_U111/buff0_reg_i_18__21/O
+                         net (fo=16, routed)          0.162     1.230    bd_0_i/hls_inst/inst/mul_16s_16s_32_2_1_U111/buff0_reg_i_18__21_n_2
+    SLICE_X63Y111        LUT5 (Prop_H6LUT_SLICEM_I1_O)
+                                                      0.101     1.331 f  bd_0_i/hls_inst/inst/mul_16s_16s_32_2_1_U111/buff0_reg_i_12__19/O
+                         net (fo=2, routed)           0.263     1.594    bd_0_i/hls_inst/inst/mul_16s_16s_32_2_1_U109/buff0_reg/B[4]
+    DSP48E2_X6Y43        DSP_A_B_DATA (Prop_DSP_A_B_DATA_DSP48E2_B[4]_B2_DATA[4])
+                                                      0.151     1.745 r  bd_0_i/hls_inst/inst/mul_16s_16s_32_2_1_U109/buff0_reg/DSP_A_B_DATA_INST/B2_DATA[4]
+                         net (fo=1, routed)           0.000     1.745    bd_0_i/hls_inst/inst/mul_16s_16s_32_2_1_U109/buff0_reg/DSP_A_B_DATA.B2_DATA<4>
+    DSP48E2_X6Y43        DSP_PREADD_DATA (Prop_DSP_PREADD_DATA_DSP48E2_B2_DATA[4]_B2B1[4])
+                                                      0.073     1.818 r  bd_0_i/hls_inst/inst/mul_16s_16s_32_2_1_U109/buff0_reg/DSP_PREADD_DATA_INST/B2B1[4]
+                         net (fo=1, routed)           0.000     1.818    bd_0_i/hls_inst/inst/mul_16s_16s_32_2_1_U109/buff0_reg/DSP_PREADD_DATA.B2B1<4>
+    DSP48E2_X6Y43        DSP_MULTIPLIER (Prop_DSP_MULTIPLIER_DSP48E2_B2B1[4]_V[18])
+                                                      0.609     2.427 f  bd_0_i/hls_inst/inst/mul_16s_16s_32_2_1_U109/buff0_reg/DSP_MULTIPLIER_INST/V[18]
+                         net (fo=1, routed)           0.000     2.427    bd_0_i/hls_inst/inst/mul_16s_16s_32_2_1_U109/buff0_reg/DSP_MULTIPLIER.V<18>
+    DSP48E2_X6Y43        DSP_M_DATA (Prop_DSP_M_DATA_DSP48E2_V[18]_V_DATA[18])
+                                                      0.046     2.473 r  bd_0_i/hls_inst/inst/mul_16s_16s_32_2_1_U109/buff0_reg/DSP_M_DATA_INST/V_DATA[18]
+                         net (fo=1, routed)           0.000     2.473    bd_0_i/hls_inst/inst/mul_16s_16s_32_2_1_U109/buff0_reg/DSP_M_DATA.V_DATA<18>
+    DSP48E2_X6Y43        DSP_ALU (Prop_DSP_ALU_DSP48E2_V_DATA[18]_ALU_OUT[18])
+                                                      0.571     3.044 r  bd_0_i/hls_inst/inst/mul_16s_16s_32_2_1_U109/buff0_reg/DSP_ALU_INST/ALU_OUT[18]
+                         net (fo=1, routed)           0.000     3.044    bd_0_i/hls_inst/inst/mul_16s_16s_32_2_1_U109/buff0_reg/DSP_ALU.ALU_OUT<18>
+    DSP48E2_X6Y43        DSP_OUTPUT                                   r  bd_0_i/hls_inst/inst/mul_16s_16s_32_2_1_U109/buff0_reg/DSP_OUTPUT_INST/ALU_OUT[18]
+  -------------------------------------------------------------------    -------------------
+
+                         (clock ap_clk rise edge)     2.500     2.500 r  
+                                                      0.000     2.500 r  ap_clk (IN)
+                         net (fo=23428, unset)        0.043     2.543    bd_0_i/hls_inst/inst/mul_16s_16s_32_2_1_U109/buff0_reg/CLK
+    DSP48E2_X6Y43        DSP_OUTPUT                                   r  bd_0_i/hls_inst/inst/mul_16s_16s_32_2_1_U109/buff0_reg/DSP_OUTPUT_INST/CLK
+                         clock pessimism              0.000     2.543    
+                         clock uncertainty           -0.035     2.508    
+    DSP48E2_X6Y43        DSP_OUTPUT (Setup_DSP_OUTPUT_DSP48E2_CLK_ALU_OUT[18])
+                                                      0.015     2.523    bd_0_i/hls_inst/inst/mul_16s_16s_32_2_1_U109/buff0_reg/DSP_OUTPUT_INST
+  -------------------------------------------------------------------
+                         required time                          2.523    
+                         arrival time                          -3.044    
+  -------------------------------------------------------------------
+                         slack                                 -0.521    
+
+Slack (VIOLATED) :        -0.521ns  (required time - arrival time)
+  Source:                 bd_0_i/hls_inst/inst/lshr_ln87_4_reg_9303_reg[18]/C
+                            (rising edge-triggered cell FDRE clocked by ap_clk  {rise@0.000ns fall@1.250ns period=2.500ns})
+  Destination:            bd_0_i/hls_inst/inst/mul_16s_16s_32_2_1_U109/buff0_reg/DSP_OUTPUT_INST/ALU_OUT[19]
+                            (rising edge-triggered cell DSP_OUTPUT clocked by ap_clk  {rise@0.000ns fall@1.250ns period=2.500ns})
+  Path Group:             ap_clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            2.500ns  (ap_clk rise@2.500ns - ap_clk rise@0.000ns)
+  Data Path Delay:        3.014ns  (logic 2.065ns (68.516%)  route 0.949ns (31.484%))
+  Logic Levels:           11  (DSP_A_B_DATA=1 DSP_ALU=1 DSP_M_DATA=1 DSP_MULTIPLIER=1 DSP_PREADD_DATA=1 LUT4=1 LUT5=3 LUT6=2)
+  Clock Path Skew:        0.013ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.043ns = ( 2.543 - 2.500 ) 
+    Source Clock Delay      (SCD):    0.030ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock ap_clk rise edge)     0.000     0.000 r  
+                                                      0.000     0.000 r  ap_clk (IN)
+                         net (fo=23428, unset)        0.030     0.030    bd_0_i/hls_inst/inst/ap_clk
+    SLICE_X61Y111        FDRE                                         r  bd_0_i/hls_inst/inst/lshr_ln87_4_reg_9303_reg[18]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X61Y111        FDRE (Prop_EFF_SLICEM_C_Q)
+                                                      0.076     0.106 f  bd_0_i/hls_inst/inst/lshr_ln87_4_reg_9303_reg[18]/Q
+                         net (fo=1, routed)           0.125     0.231    bd_0_i/hls_inst/inst/mul_16s_16s_32_2_1_U111/buff0_reg_i_38__11_1[18]
+    SLICE_X61Y111        LUT4 (Prop_H6LUT_SLICEM_I3_O)
+                                                      0.152     0.383 f  bd_0_i/hls_inst/inst/mul_16s_16s_32_2_1_U111/buff0_reg_i_55__3/O
+                         net (fo=1, routed)           0.042     0.425    bd_0_i/hls_inst/inst/mul_16s_16s_32_2_1_U111/buff0_reg_i_55__3_n_2
+    SLICE_X61Y111        LUT5 (Prop_G6LUT_SLICEM_I4_O)
+                                                      0.037     0.462 f  bd_0_i/hls_inst/inst/mul_16s_16s_32_2_1_U111/buff0_reg_i_50__3/O
+                         net (fo=1, routed)           0.048     0.510    bd_0_i/hls_inst/inst/mul_16s_16s_32_2_1_U111/buff0_reg_i_50__3_n_2
+    SLICE_X61Y111        LUT6 (Prop_E6LUT_SLICEM_I5_O)
+                                                      0.100     0.610 f  bd_0_i/hls_inst/inst/mul_16s_16s_32_2_1_U111/buff0_reg_i_43__11/O
+                         net (fo=1, routed)           0.223     0.833    bd_0_i/hls_inst/inst/mul_16s_16s_32_2_1_U111/buff0_reg_i_43__11_n_2
+    SLICE_X62Y111        LUT5 (Prop_B6LUT_SLICEL_I2_O)
+                                                      0.051     0.884 f  bd_0_i/hls_inst/inst/mul_16s_16s_32_2_1_U111/buff0_reg_i_38__11/O
+                         net (fo=1, routed)           0.086     0.970    bd_0_i/hls_inst/inst/mul_16s_16s_32_2_1_U111/buff0_reg_i_38__11_n_2
+    SLICE_X62Y110        LUT6 (Prop_B6LUT_SLICEL_I1_O)
+                                                      0.098     1.068 f  bd_0_i/hls_inst/inst/mul_16s_16s_32_2_1_U111/buff0_reg_i_18__21/O
+                         net (fo=16, routed)          0.162     1.230    bd_0_i/hls_inst/inst/mul_16s_16s_32_2_1_U111/buff0_reg_i_18__21_n_2
+    SLICE_X63Y111        LUT5 (Prop_H6LUT_SLICEM_I1_O)
+                                                      0.101     1.331 f  bd_0_i/hls_inst/inst/mul_16s_16s_32_2_1_U111/buff0_reg_i_12__19/O
+                         net (fo=2, routed)           0.263     1.594    bd_0_i/hls_inst/inst/mul_16s_16s_32_2_1_U109/buff0_reg/B[4]
+    DSP48E2_X6Y43        DSP_A_B_DATA (Prop_DSP_A_B_DATA_DSP48E2_B[4]_B2_DATA[4])
+                                                      0.151     1.745 r  bd_0_i/hls_inst/inst/mul_16s_16s_32_2_1_U109/buff0_reg/DSP_A_B_DATA_INST/B2_DATA[4]
+                         net (fo=1, routed)           0.000     1.745    bd_0_i/hls_inst/inst/mul_16s_16s_32_2_1_U109/buff0_reg/DSP_A_B_DATA.B2_DATA<4>
+    DSP48E2_X6Y43        DSP_PREADD_DATA (Prop_DSP_PREADD_DATA_DSP48E2_B2_DATA[4]_B2B1[4])
+                                                      0.073     1.818 r  bd_0_i/hls_inst/inst/mul_16s_16s_32_2_1_U109/buff0_reg/DSP_PREADD_DATA_INST/B2B1[4]
+                         net (fo=1, routed)           0.000     1.818    bd_0_i/hls_inst/inst/mul_16s_16s_32_2_1_U109/buff0_reg/DSP_PREADD_DATA.B2B1<4>
+    DSP48E2_X6Y43        DSP_MULTIPLIER (Prop_DSP_MULTIPLIER_DSP48E2_B2B1[4]_V[19])
+                                                      0.609     2.427 f  bd_0_i/hls_inst/inst/mul_16s_16s_32_2_1_U109/buff0_reg/DSP_MULTIPLIER_INST/V[19]
+                         net (fo=1, routed)           0.000     2.427    bd_0_i/hls_inst/inst/mul_16s_16s_32_2_1_U109/buff0_reg/DSP_MULTIPLIER.V<19>
+    DSP48E2_X6Y43        DSP_M_DATA (Prop_DSP_M_DATA_DSP48E2_V[19]_V_DATA[19])
+                                                      0.046     2.473 r  bd_0_i/hls_inst/inst/mul_16s_16s_32_2_1_U109/buff0_reg/DSP_M_DATA_INST/V_DATA[19]
+                         net (fo=1, routed)           0.000     2.473    bd_0_i/hls_inst/inst/mul_16s_16s_32_2_1_U109/buff0_reg/DSP_M_DATA.V_DATA<19>
+    DSP48E2_X6Y43        DSP_ALU (Prop_DSP_ALU_DSP48E2_V_DATA[19]_ALU_OUT[19])
+                                                      0.571     3.044 r  bd_0_i/hls_inst/inst/mul_16s_16s_32_2_1_U109/buff0_reg/DSP_ALU_INST/ALU_OUT[19]
+                         net (fo=1, routed)           0.000     3.044    bd_0_i/hls_inst/inst/mul_16s_16s_32_2_1_U109/buff0_reg/DSP_ALU.ALU_OUT<19>
+    DSP48E2_X6Y43        DSP_OUTPUT                                   r  bd_0_i/hls_inst/inst/mul_16s_16s_32_2_1_U109/buff0_reg/DSP_OUTPUT_INST/ALU_OUT[19]
+  -------------------------------------------------------------------    -------------------
+
+                         (clock ap_clk rise edge)     2.500     2.500 r  
+                                                      0.000     2.500 r  ap_clk (IN)
+                         net (fo=23428, unset)        0.043     2.543    bd_0_i/hls_inst/inst/mul_16s_16s_32_2_1_U109/buff0_reg/CLK
+    DSP48E2_X6Y43        DSP_OUTPUT                                   r  bd_0_i/hls_inst/inst/mul_16s_16s_32_2_1_U109/buff0_reg/DSP_OUTPUT_INST/CLK
+                         clock pessimism              0.000     2.543    
+                         clock uncertainty           -0.035     2.508    
+    DSP48E2_X6Y43        DSP_OUTPUT (Setup_DSP_OUTPUT_DSP48E2_CLK_ALU_OUT[19])
+                                                      0.015     2.523    bd_0_i/hls_inst/inst/mul_16s_16s_32_2_1_U109/buff0_reg/DSP_OUTPUT_INST
+  -------------------------------------------------------------------
+                         required time                          2.523    
+                         arrival time                          -3.044    
+  -------------------------------------------------------------------
+                         slack                                 -0.521    
+
+
+
+

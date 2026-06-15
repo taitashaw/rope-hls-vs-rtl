@@ -1,0 +1,518 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+--------------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version      : Vivado v.2025.2 (lin64) Build 6299465 Fri Nov 14 12:34:56 MST 2025
+| Date              : Mon Jun 15 17:19:10 2026
+| Host              : jotshawlinux-Legion running 64-bit Ubuntu 24.04.4 LTS
+| Command           : report_timing -max_paths 10 -nworst 10 -delay_type max -file reports/rtl_wrap_postroute_timing.rpt
+| Design            : rope_rtl_axis_wrapper
+| Device            : xczu7ev-ffvc1156
+| Speed File        : -2  PRODUCTION 1.30 05-15-2022
+| Design State      : Physopt postRoute
+| Temperature Grade : E
+--------------------------------------------------------------------------------------------------------------------------------------------------
+
+Timing Report
+
+Slack (MET) :             0.405ns  (required time - arrival time)
+  Source:                 u_engine/u_engine/u_in_fifo/rd_ptr_reg[3]/C
+                            (rising edge-triggered cell FDRE clocked by aclk  {rise@0.000ns fall@1.250ns period=2.500ns})
+  Destination:            u_engine/u_engine/g_pe[2].u_pe/s2_p_es_reg/DSP_A_B_DATA_INST/A[29]
+                            (rising edge-triggered cell DSP_A_B_DATA clocked by aclk  {rise@0.000ns fall@1.250ns period=2.500ns})
+  Path Group:             aclk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            2.500ns  (aclk rise@2.500ns - aclk rise@0.000ns)
+  Data Path Delay:        1.798ns  (logic 0.172ns (9.565%)  route 1.626ns (90.435%))
+  Logic Levels:           1  (RAMD32=1)
+  Clock Path Skew:        0.014ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.043ns = ( 2.543 - 2.500 ) 
+    Source Clock Delay      (SCD):    0.029ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock aclk rise edge)       0.000     0.000 r  
+                                                      0.000     0.000 r  aclk (IN)
+                         net (fo=705, unset)          0.029     0.029    u_engine/u_engine/u_in_fifo/aclk
+    SLICE_X69Y265        FDRE                                         r  u_engine/u_engine/u_in_fifo/rd_ptr_reg[3]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X69Y265        FDRE (Prop_FFF2_SLICEL_C_Q)
+                                                      0.081     0.110 r  u_engine/u_engine/u_in_fifo/rd_ptr_reg[3]/Q
+                         net (fo=138, routed)         1.056     1.166    u_engine/u_engine/u_in_fifo/mem_reg_0_31_70_83/ADDRE3
+    SLICE_X64Y266        RAMD32 (Prop_E6LUT_SLICEM_RADR3_O)
+                                                      0.091     1.257 r  u_engine/u_engine/u_in_fifo/mem_reg_0_31_70_83/RAME_D1/O
+                         net (fo=30, routed)          0.570     1.827    u_engine/u_engine/g_pe[2].u_pe/s2_p_es_reg/A[29]
+    DSP48E2_X6Y108       DSP_A_B_DATA                                 r  u_engine/u_engine/g_pe[2].u_pe/s2_p_es_reg/DSP_A_B_DATA_INST/A[29]
+  -------------------------------------------------------------------    -------------------
+
+                         (clock aclk rise edge)       2.500     2.500 r  
+                                                      0.000     2.500 r  aclk (IN)
+                         net (fo=705, unset)          0.043     2.543    u_engine/u_engine/g_pe[2].u_pe/s2_p_es_reg/CLK
+    DSP48E2_X6Y108       DSP_A_B_DATA                                 r  u_engine/u_engine/g_pe[2].u_pe/s2_p_es_reg/DSP_A_B_DATA_INST/CLK
+                         clock pessimism              0.000     2.543    
+                         clock uncertainty           -0.035     2.508    
+    DSP48E2_X6Y108       DSP_A_B_DATA (Setup_DSP_A_B_DATA_DSP48E2_CLK_A[29])
+                                                     -0.275     2.233    u_engine/u_engine/g_pe[2].u_pe/s2_p_es_reg/DSP_A_B_DATA_INST
+  -------------------------------------------------------------------
+                         required time                          2.233    
+                         arrival time                          -1.827    
+  -------------------------------------------------------------------
+                         slack                                  0.405    
+
+Slack (MET) :             0.405ns  (required time - arrival time)
+  Source:                 u_engine/u_engine/u_in_fifo/rd_ptr_reg[3]/C
+                            (rising edge-triggered cell FDRE clocked by aclk  {rise@0.000ns fall@1.250ns period=2.500ns})
+  Destination:            u_engine/u_engine/g_pe[2].u_pe/s2_p_es_reg/DSP_A_B_DATA_INST/A[29]
+                            (rising edge-triggered cell DSP_A_B_DATA clocked by aclk  {rise@0.000ns fall@1.250ns period=2.500ns})
+  Path Group:             aclk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            2.500ns  (aclk rise@2.500ns - aclk rise@0.000ns)
+  Data Path Delay:        1.798ns  (logic 0.172ns (9.565%)  route 1.626ns (90.435%))
+  Logic Levels:           1  (RAMD32=1)
+  Clock Path Skew:        0.014ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.043ns = ( 2.543 - 2.500 ) 
+    Source Clock Delay      (SCD):    0.029ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock aclk rise edge)       0.000     0.000 r  
+                                                      0.000     0.000 r  aclk (IN)
+                         net (fo=705, unset)          0.029     0.029    u_engine/u_engine/u_in_fifo/aclk
+    SLICE_X69Y265        FDRE                                         r  u_engine/u_engine/u_in_fifo/rd_ptr_reg[3]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X69Y265        FDRE (Prop_FFF2_SLICEL_C_Q)
+                                                      0.081     0.110 f  u_engine/u_engine/u_in_fifo/rd_ptr_reg[3]/Q
+                         net (fo=138, routed)         1.056     1.166    u_engine/u_engine/u_in_fifo/mem_reg_0_31_70_83/ADDRE3
+    SLICE_X64Y266        RAMD32 (Prop_E6LUT_SLICEM_RADR3_O)
+                                                      0.091     1.257 r  u_engine/u_engine/u_in_fifo/mem_reg_0_31_70_83/RAME_D1/O
+                         net (fo=30, routed)          0.570     1.827    u_engine/u_engine/g_pe[2].u_pe/s2_p_es_reg/A[29]
+    DSP48E2_X6Y108       DSP_A_B_DATA                                 r  u_engine/u_engine/g_pe[2].u_pe/s2_p_es_reg/DSP_A_B_DATA_INST/A[29]
+  -------------------------------------------------------------------    -------------------
+
+                         (clock aclk rise edge)       2.500     2.500 r  
+                                                      0.000     2.500 r  aclk (IN)
+                         net (fo=705, unset)          0.043     2.543    u_engine/u_engine/g_pe[2].u_pe/s2_p_es_reg/CLK
+    DSP48E2_X6Y108       DSP_A_B_DATA                                 r  u_engine/u_engine/g_pe[2].u_pe/s2_p_es_reg/DSP_A_B_DATA_INST/CLK
+                         clock pessimism              0.000     2.543    
+                         clock uncertainty           -0.035     2.508    
+    DSP48E2_X6Y108       DSP_A_B_DATA (Setup_DSP_A_B_DATA_DSP48E2_CLK_A[29])
+                                                     -0.275     2.233    u_engine/u_engine/g_pe[2].u_pe/s2_p_es_reg/DSP_A_B_DATA_INST
+  -------------------------------------------------------------------
+                         required time                          2.233    
+                         arrival time                          -1.827    
+  -------------------------------------------------------------------
+                         slack                                  0.405    
+
+Slack (MET) :             0.405ns  (required time - arrival time)
+  Source:                 u_engine/u_engine/u_in_fifo/rd_ptr_reg[3]/C
+                            (rising edge-triggered cell FDRE clocked by aclk  {rise@0.000ns fall@1.250ns period=2.500ns})
+  Destination:            u_engine/u_engine/g_pe[2].u_pe/s2_p_es_reg/DSP_A_B_DATA_INST/A[29]
+                            (rising edge-triggered cell DSP_A_B_DATA clocked by aclk  {rise@0.000ns fall@1.250ns period=2.500ns})
+  Path Group:             aclk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            2.500ns  (aclk rise@2.500ns - aclk rise@0.000ns)
+  Data Path Delay:        1.798ns  (logic 0.172ns (9.565%)  route 1.626ns (90.435%))
+  Logic Levels:           1  (RAMD32=1)
+  Clock Path Skew:        0.014ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.043ns = ( 2.543 - 2.500 ) 
+    Source Clock Delay      (SCD):    0.029ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock aclk rise edge)       0.000     0.000 r  
+                                                      0.000     0.000 r  aclk (IN)
+                         net (fo=705, unset)          0.029     0.029    u_engine/u_engine/u_in_fifo/aclk
+    SLICE_X69Y265        FDRE                                         r  u_engine/u_engine/u_in_fifo/rd_ptr_reg[3]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X69Y265        FDRE (Prop_FFF2_SLICEL_C_Q)
+                                                      0.081     0.110 r  u_engine/u_engine/u_in_fifo/rd_ptr_reg[3]/Q
+                         net (fo=138, routed)         1.056     1.166    u_engine/u_engine/u_in_fifo/mem_reg_0_31_70_83/ADDRE3
+    SLICE_X64Y266        RAMD32 (Prop_E6LUT_SLICEM_RADR3_O)
+                                                      0.091     1.257 f  u_engine/u_engine/u_in_fifo/mem_reg_0_31_70_83/RAME_D1/O
+                         net (fo=30, routed)          0.570     1.827    u_engine/u_engine/g_pe[2].u_pe/s2_p_es_reg/A[29]
+    DSP48E2_X6Y108       DSP_A_B_DATA                                 f  u_engine/u_engine/g_pe[2].u_pe/s2_p_es_reg/DSP_A_B_DATA_INST/A[29]
+  -------------------------------------------------------------------    -------------------
+
+                         (clock aclk rise edge)       2.500     2.500 r  
+                                                      0.000     2.500 r  aclk (IN)
+                         net (fo=705, unset)          0.043     2.543    u_engine/u_engine/g_pe[2].u_pe/s2_p_es_reg/CLK
+    DSP48E2_X6Y108       DSP_A_B_DATA                                 r  u_engine/u_engine/g_pe[2].u_pe/s2_p_es_reg/DSP_A_B_DATA_INST/CLK
+                         clock pessimism              0.000     2.543    
+                         clock uncertainty           -0.035     2.508    
+    DSP48E2_X6Y108       DSP_A_B_DATA (Setup_DSP_A_B_DATA_DSP48E2_CLK_A[29])
+                                                     -0.275     2.233    u_engine/u_engine/g_pe[2].u_pe/s2_p_es_reg/DSP_A_B_DATA_INST
+  -------------------------------------------------------------------
+                         required time                          2.233    
+                         arrival time                          -1.827    
+  -------------------------------------------------------------------
+                         slack                                  0.405    
+
+Slack (MET) :             0.405ns  (required time - arrival time)
+  Source:                 u_engine/u_engine/u_in_fifo/rd_ptr_reg[3]/C
+                            (rising edge-triggered cell FDRE clocked by aclk  {rise@0.000ns fall@1.250ns period=2.500ns})
+  Destination:            u_engine/u_engine/g_pe[2].u_pe/s2_p_es_reg/DSP_A_B_DATA_INST/A[29]
+                            (rising edge-triggered cell DSP_A_B_DATA clocked by aclk  {rise@0.000ns fall@1.250ns period=2.500ns})
+  Path Group:             aclk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            2.500ns  (aclk rise@2.500ns - aclk rise@0.000ns)
+  Data Path Delay:        1.798ns  (logic 0.172ns (9.565%)  route 1.626ns (90.435%))
+  Logic Levels:           1  (RAMD32=1)
+  Clock Path Skew:        0.014ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.043ns = ( 2.543 - 2.500 ) 
+    Source Clock Delay      (SCD):    0.029ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock aclk rise edge)       0.000     0.000 r  
+                                                      0.000     0.000 r  aclk (IN)
+                         net (fo=705, unset)          0.029     0.029    u_engine/u_engine/u_in_fifo/aclk
+    SLICE_X69Y265        FDRE                                         r  u_engine/u_engine/u_in_fifo/rd_ptr_reg[3]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X69Y265        FDRE (Prop_FFF2_SLICEL_C_Q)
+                                                      0.081     0.110 f  u_engine/u_engine/u_in_fifo/rd_ptr_reg[3]/Q
+                         net (fo=138, routed)         1.056     1.166    u_engine/u_engine/u_in_fifo/mem_reg_0_31_70_83/ADDRE3
+    SLICE_X64Y266        RAMD32 (Prop_E6LUT_SLICEM_RADR3_O)
+                                                      0.091     1.257 f  u_engine/u_engine/u_in_fifo/mem_reg_0_31_70_83/RAME_D1/O
+                         net (fo=30, routed)          0.570     1.827    u_engine/u_engine/g_pe[2].u_pe/s2_p_es_reg/A[29]
+    DSP48E2_X6Y108       DSP_A_B_DATA                                 f  u_engine/u_engine/g_pe[2].u_pe/s2_p_es_reg/DSP_A_B_DATA_INST/A[29]
+  -------------------------------------------------------------------    -------------------
+
+                         (clock aclk rise edge)       2.500     2.500 r  
+                                                      0.000     2.500 r  aclk (IN)
+                         net (fo=705, unset)          0.043     2.543    u_engine/u_engine/g_pe[2].u_pe/s2_p_es_reg/CLK
+    DSP48E2_X6Y108       DSP_A_B_DATA                                 r  u_engine/u_engine/g_pe[2].u_pe/s2_p_es_reg/DSP_A_B_DATA_INST/CLK
+                         clock pessimism              0.000     2.543    
+                         clock uncertainty           -0.035     2.508    
+    DSP48E2_X6Y108       DSP_A_B_DATA (Setup_DSP_A_B_DATA_DSP48E2_CLK_A[29])
+                                                     -0.275     2.233    u_engine/u_engine/g_pe[2].u_pe/s2_p_es_reg/DSP_A_B_DATA_INST
+  -------------------------------------------------------------------
+                         required time                          2.233    
+                         arrival time                          -1.827    
+  -------------------------------------------------------------------
+                         slack                                  0.405    
+
+Slack (MET) :             0.408ns  (required time - arrival time)
+  Source:                 u_engine/u_engine/u_in_fifo/rd_ptr_reg[3]/C
+                            (rising edge-triggered cell FDRE clocked by aclk  {rise@0.000ns fall@1.250ns period=2.500ns})
+  Destination:            u_engine/u_engine/g_pe[2].u_pe/s2_p_es_reg/DSP_A_B_DATA_INST/A[10]
+                            (rising edge-triggered cell DSP_A_B_DATA clocked by aclk  {rise@0.000ns fall@1.250ns period=2.500ns})
+  Path Group:             aclk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            2.500ns  (aclk rise@2.500ns - aclk rise@0.000ns)
+  Data Path Delay:        1.791ns  (logic 0.180ns (10.051%)  route 1.611ns (89.949%))
+  Logic Levels:           1  (RAMD32=1)
+  Clock Path Skew:        0.014ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.043ns = ( 2.543 - 2.500 ) 
+    Source Clock Delay      (SCD):    0.029ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock aclk rise edge)       0.000     0.000 r  
+                                                      0.000     0.000 r  aclk (IN)
+                         net (fo=705, unset)          0.029     0.029    u_engine/u_engine/u_in_fifo/aclk
+    SLICE_X69Y265        FDRE                                         r  u_engine/u_engine/u_in_fifo/rd_ptr_reg[3]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X69Y265        FDRE (Prop_FFF2_SLICEL_C_Q)
+                                                      0.081     0.110 r  u_engine/u_engine/u_in_fifo/rd_ptr_reg[3]/Q
+                         net (fo=138, routed)         1.161     1.271    u_engine/u_engine/u_in_fifo/mem_reg_0_31_70_83/ADDRC3
+    SLICE_X64Y266        RAMD32 (Prop_C5LUT_SLICEM_RADR3_O)
+                                                      0.099     1.370 r  u_engine/u_engine/u_in_fifo/mem_reg_0_31_70_83/RAMC/O
+                         net (fo=2, routed)           0.450     1.820    u_engine/u_engine/g_pe[2].u_pe/s2_p_es_reg/A[10]
+    DSP48E2_X6Y108       DSP_A_B_DATA                                 r  u_engine/u_engine/g_pe[2].u_pe/s2_p_es_reg/DSP_A_B_DATA_INST/A[10]
+  -------------------------------------------------------------------    -------------------
+
+                         (clock aclk rise edge)       2.500     2.500 r  
+                                                      0.000     2.500 r  aclk (IN)
+                         net (fo=705, unset)          0.043     2.543    u_engine/u_engine/g_pe[2].u_pe/s2_p_es_reg/CLK
+    DSP48E2_X6Y108       DSP_A_B_DATA                                 r  u_engine/u_engine/g_pe[2].u_pe/s2_p_es_reg/DSP_A_B_DATA_INST/CLK
+                         clock pessimism              0.000     2.543    
+                         clock uncertainty           -0.035     2.508    
+    DSP48E2_X6Y108       DSP_A_B_DATA (Setup_DSP_A_B_DATA_DSP48E2_CLK_A[10])
+                                                     -0.280     2.228    u_engine/u_engine/g_pe[2].u_pe/s2_p_es_reg/DSP_A_B_DATA_INST
+  -------------------------------------------------------------------
+                         required time                          2.228    
+                         arrival time                          -1.820    
+  -------------------------------------------------------------------
+                         slack                                  0.408    
+
+Slack (MET) :             0.408ns  (required time - arrival time)
+  Source:                 u_engine/u_engine/u_in_fifo/rd_ptr_reg[3]/C
+                            (rising edge-triggered cell FDRE clocked by aclk  {rise@0.000ns fall@1.250ns period=2.500ns})
+  Destination:            u_engine/u_engine/g_pe[2].u_pe/s2_p_es_reg/DSP_A_B_DATA_INST/A[10]
+                            (rising edge-triggered cell DSP_A_B_DATA clocked by aclk  {rise@0.000ns fall@1.250ns period=2.500ns})
+  Path Group:             aclk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            2.500ns  (aclk rise@2.500ns - aclk rise@0.000ns)
+  Data Path Delay:        1.791ns  (logic 0.180ns (10.051%)  route 1.611ns (89.949%))
+  Logic Levels:           1  (RAMD32=1)
+  Clock Path Skew:        0.014ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.043ns = ( 2.543 - 2.500 ) 
+    Source Clock Delay      (SCD):    0.029ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock aclk rise edge)       0.000     0.000 r  
+                                                      0.000     0.000 r  aclk (IN)
+                         net (fo=705, unset)          0.029     0.029    u_engine/u_engine/u_in_fifo/aclk
+    SLICE_X69Y265        FDRE                                         r  u_engine/u_engine/u_in_fifo/rd_ptr_reg[3]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X69Y265        FDRE (Prop_FFF2_SLICEL_C_Q)
+                                                      0.081     0.110 f  u_engine/u_engine/u_in_fifo/rd_ptr_reg[3]/Q
+                         net (fo=138, routed)         1.161     1.271    u_engine/u_engine/u_in_fifo/mem_reg_0_31_70_83/ADDRC3
+    SLICE_X64Y266        RAMD32 (Prop_C5LUT_SLICEM_RADR3_O)
+                                                      0.099     1.370 r  u_engine/u_engine/u_in_fifo/mem_reg_0_31_70_83/RAMC/O
+                         net (fo=2, routed)           0.450     1.820    u_engine/u_engine/g_pe[2].u_pe/s2_p_es_reg/A[10]
+    DSP48E2_X6Y108       DSP_A_B_DATA                                 r  u_engine/u_engine/g_pe[2].u_pe/s2_p_es_reg/DSP_A_B_DATA_INST/A[10]
+  -------------------------------------------------------------------    -------------------
+
+                         (clock aclk rise edge)       2.500     2.500 r  
+                                                      0.000     2.500 r  aclk (IN)
+                         net (fo=705, unset)          0.043     2.543    u_engine/u_engine/g_pe[2].u_pe/s2_p_es_reg/CLK
+    DSP48E2_X6Y108       DSP_A_B_DATA                                 r  u_engine/u_engine/g_pe[2].u_pe/s2_p_es_reg/DSP_A_B_DATA_INST/CLK
+                         clock pessimism              0.000     2.543    
+                         clock uncertainty           -0.035     2.508    
+    DSP48E2_X6Y108       DSP_A_B_DATA (Setup_DSP_A_B_DATA_DSP48E2_CLK_A[10])
+                                                     -0.280     2.228    u_engine/u_engine/g_pe[2].u_pe/s2_p_es_reg/DSP_A_B_DATA_INST
+  -------------------------------------------------------------------
+                         required time                          2.228    
+                         arrival time                          -1.820    
+  -------------------------------------------------------------------
+                         slack                                  0.408    
+
+Slack (MET) :             0.408ns  (required time - arrival time)
+  Source:                 u_engine/u_engine/u_in_fifo/rd_ptr_reg[3]/C
+                            (rising edge-triggered cell FDRE clocked by aclk  {rise@0.000ns fall@1.250ns period=2.500ns})
+  Destination:            u_engine/u_engine/g_pe[2].u_pe/s2_p_es_reg/DSP_A_B_DATA_INST/A[10]
+                            (rising edge-triggered cell DSP_A_B_DATA clocked by aclk  {rise@0.000ns fall@1.250ns period=2.500ns})
+  Path Group:             aclk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            2.500ns  (aclk rise@2.500ns - aclk rise@0.000ns)
+  Data Path Delay:        1.791ns  (logic 0.180ns (10.051%)  route 1.611ns (89.949%))
+  Logic Levels:           1  (RAMD32=1)
+  Clock Path Skew:        0.014ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.043ns = ( 2.543 - 2.500 ) 
+    Source Clock Delay      (SCD):    0.029ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock aclk rise edge)       0.000     0.000 r  
+                                                      0.000     0.000 r  aclk (IN)
+                         net (fo=705, unset)          0.029     0.029    u_engine/u_engine/u_in_fifo/aclk
+    SLICE_X69Y265        FDRE                                         r  u_engine/u_engine/u_in_fifo/rd_ptr_reg[3]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X69Y265        FDRE (Prop_FFF2_SLICEL_C_Q)
+                                                      0.081     0.110 r  u_engine/u_engine/u_in_fifo/rd_ptr_reg[3]/Q
+                         net (fo=138, routed)         1.161     1.271    u_engine/u_engine/u_in_fifo/mem_reg_0_31_70_83/ADDRC3
+    SLICE_X64Y266        RAMD32 (Prop_C5LUT_SLICEM_RADR3_O)
+                                                      0.099     1.370 f  u_engine/u_engine/u_in_fifo/mem_reg_0_31_70_83/RAMC/O
+                         net (fo=2, routed)           0.450     1.820    u_engine/u_engine/g_pe[2].u_pe/s2_p_es_reg/A[10]
+    DSP48E2_X6Y108       DSP_A_B_DATA                                 f  u_engine/u_engine/g_pe[2].u_pe/s2_p_es_reg/DSP_A_B_DATA_INST/A[10]
+  -------------------------------------------------------------------    -------------------
+
+                         (clock aclk rise edge)       2.500     2.500 r  
+                                                      0.000     2.500 r  aclk (IN)
+                         net (fo=705, unset)          0.043     2.543    u_engine/u_engine/g_pe[2].u_pe/s2_p_es_reg/CLK
+    DSP48E2_X6Y108       DSP_A_B_DATA                                 r  u_engine/u_engine/g_pe[2].u_pe/s2_p_es_reg/DSP_A_B_DATA_INST/CLK
+                         clock pessimism              0.000     2.543    
+                         clock uncertainty           -0.035     2.508    
+    DSP48E2_X6Y108       DSP_A_B_DATA (Setup_DSP_A_B_DATA_DSP48E2_CLK_A[10])
+                                                     -0.280     2.228    u_engine/u_engine/g_pe[2].u_pe/s2_p_es_reg/DSP_A_B_DATA_INST
+  -------------------------------------------------------------------
+                         required time                          2.228    
+                         arrival time                          -1.820    
+  -------------------------------------------------------------------
+                         slack                                  0.408    
+
+Slack (MET) :             0.408ns  (required time - arrival time)
+  Source:                 u_engine/u_engine/u_in_fifo/rd_ptr_reg[3]/C
+                            (rising edge-triggered cell FDRE clocked by aclk  {rise@0.000ns fall@1.250ns period=2.500ns})
+  Destination:            u_engine/u_engine/g_pe[2].u_pe/s2_p_es_reg/DSP_A_B_DATA_INST/A[10]
+                            (rising edge-triggered cell DSP_A_B_DATA clocked by aclk  {rise@0.000ns fall@1.250ns period=2.500ns})
+  Path Group:             aclk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            2.500ns  (aclk rise@2.500ns - aclk rise@0.000ns)
+  Data Path Delay:        1.791ns  (logic 0.180ns (10.051%)  route 1.611ns (89.949%))
+  Logic Levels:           1  (RAMD32=1)
+  Clock Path Skew:        0.014ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.043ns = ( 2.543 - 2.500 ) 
+    Source Clock Delay      (SCD):    0.029ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock aclk rise edge)       0.000     0.000 r  
+                                                      0.000     0.000 r  aclk (IN)
+                         net (fo=705, unset)          0.029     0.029    u_engine/u_engine/u_in_fifo/aclk
+    SLICE_X69Y265        FDRE                                         r  u_engine/u_engine/u_in_fifo/rd_ptr_reg[3]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X69Y265        FDRE (Prop_FFF2_SLICEL_C_Q)
+                                                      0.081     0.110 f  u_engine/u_engine/u_in_fifo/rd_ptr_reg[3]/Q
+                         net (fo=138, routed)         1.161     1.271    u_engine/u_engine/u_in_fifo/mem_reg_0_31_70_83/ADDRC3
+    SLICE_X64Y266        RAMD32 (Prop_C5LUT_SLICEM_RADR3_O)
+                                                      0.099     1.370 f  u_engine/u_engine/u_in_fifo/mem_reg_0_31_70_83/RAMC/O
+                         net (fo=2, routed)           0.450     1.820    u_engine/u_engine/g_pe[2].u_pe/s2_p_es_reg/A[10]
+    DSP48E2_X6Y108       DSP_A_B_DATA                                 f  u_engine/u_engine/g_pe[2].u_pe/s2_p_es_reg/DSP_A_B_DATA_INST/A[10]
+  -------------------------------------------------------------------    -------------------
+
+                         (clock aclk rise edge)       2.500     2.500 r  
+                                                      0.000     2.500 r  aclk (IN)
+                         net (fo=705, unset)          0.043     2.543    u_engine/u_engine/g_pe[2].u_pe/s2_p_es_reg/CLK
+    DSP48E2_X6Y108       DSP_A_B_DATA                                 r  u_engine/u_engine/g_pe[2].u_pe/s2_p_es_reg/DSP_A_B_DATA_INST/CLK
+                         clock pessimism              0.000     2.543    
+                         clock uncertainty           -0.035     2.508    
+    DSP48E2_X6Y108       DSP_A_B_DATA (Setup_DSP_A_B_DATA_DSP48E2_CLK_A[10])
+                                                     -0.280     2.228    u_engine/u_engine/g_pe[2].u_pe/s2_p_es_reg/DSP_A_B_DATA_INST
+  -------------------------------------------------------------------
+                         required time                          2.228    
+                         arrival time                          -1.820    
+  -------------------------------------------------------------------
+                         slack                                  0.408    
+
+Slack (MET) :             0.439ns  (required time - arrival time)
+  Source:                 u_engine/u_engine/u_in_fifo/rd_ptr_reg[3]/C
+                            (rising edge-triggered cell FDRE clocked by aclk  {rise@0.000ns fall@1.250ns period=2.500ns})
+  Destination:            u_engine/u_engine/g_pe[2].u_pe/s2_p_es_reg/DSP_A_B_DATA_INST/A[12]
+                            (rising edge-triggered cell DSP_A_B_DATA clocked by aclk  {rise@0.000ns fall@1.250ns period=2.500ns})
+  Path Group:             aclk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            2.500ns  (aclk rise@2.500ns - aclk rise@0.000ns)
+  Data Path Delay:        1.782ns  (logic 0.178ns (9.988%)  route 1.604ns (90.012%))
+  Logic Levels:           1  (RAMD32=1)
+  Clock Path Skew:        0.014ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.043ns = ( 2.543 - 2.500 ) 
+    Source Clock Delay      (SCD):    0.029ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock aclk rise edge)       0.000     0.000 r  
+                                                      0.000     0.000 r  aclk (IN)
+                         net (fo=705, unset)          0.029     0.029    u_engine/u_engine/u_in_fifo/aclk
+    SLICE_X69Y265        FDRE                                         r  u_engine/u_engine/u_in_fifo/rd_ptr_reg[3]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X69Y265        FDRE (Prop_FFF2_SLICEL_C_Q)
+                                                      0.081     0.110 r  u_engine/u_engine/u_in_fifo/rd_ptr_reg[3]/Q
+                         net (fo=138, routed)         1.161     1.271    u_engine/u_engine/u_in_fifo/mem_reg_0_31_70_83/ADDRD3
+    SLICE_X64Y266        RAMD32 (Prop_D5LUT_SLICEM_RADR3_O)
+                                                      0.097     1.368 r  u_engine/u_engine/u_in_fifo/mem_reg_0_31_70_83/RAMD/O
+                         net (fo=2, routed)           0.443     1.811    u_engine/u_engine/g_pe[2].u_pe/s2_p_es_reg/A[12]
+    DSP48E2_X6Y108       DSP_A_B_DATA                                 r  u_engine/u_engine/g_pe[2].u_pe/s2_p_es_reg/DSP_A_B_DATA_INST/A[12]
+  -------------------------------------------------------------------    -------------------
+
+                         (clock aclk rise edge)       2.500     2.500 r  
+                                                      0.000     2.500 r  aclk (IN)
+                         net (fo=705, unset)          0.043     2.543    u_engine/u_engine/g_pe[2].u_pe/s2_p_es_reg/CLK
+    DSP48E2_X6Y108       DSP_A_B_DATA                                 r  u_engine/u_engine/g_pe[2].u_pe/s2_p_es_reg/DSP_A_B_DATA_INST/CLK
+                         clock pessimism              0.000     2.543    
+                         clock uncertainty           -0.035     2.508    
+    DSP48E2_X6Y108       DSP_A_B_DATA (Setup_DSP_A_B_DATA_DSP48E2_CLK_A[12])
+                                                     -0.258     2.250    u_engine/u_engine/g_pe[2].u_pe/s2_p_es_reg/DSP_A_B_DATA_INST
+  -------------------------------------------------------------------
+                         required time                          2.250    
+                         arrival time                          -1.811    
+  -------------------------------------------------------------------
+                         slack                                  0.439    
+
+Slack (MET) :             0.439ns  (required time - arrival time)
+  Source:                 u_engine/u_engine/u_in_fifo/rd_ptr_reg[3]/C
+                            (rising edge-triggered cell FDRE clocked by aclk  {rise@0.000ns fall@1.250ns period=2.500ns})
+  Destination:            u_engine/u_engine/g_pe[2].u_pe/s2_p_es_reg/DSP_A_B_DATA_INST/A[12]
+                            (rising edge-triggered cell DSP_A_B_DATA clocked by aclk  {rise@0.000ns fall@1.250ns period=2.500ns})
+  Path Group:             aclk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            2.500ns  (aclk rise@2.500ns - aclk rise@0.000ns)
+  Data Path Delay:        1.782ns  (logic 0.178ns (9.988%)  route 1.604ns (90.012%))
+  Logic Levels:           1  (RAMD32=1)
+  Clock Path Skew:        0.014ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.043ns = ( 2.543 - 2.500 ) 
+    Source Clock Delay      (SCD):    0.029ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock aclk rise edge)       0.000     0.000 r  
+                                                      0.000     0.000 r  aclk (IN)
+                         net (fo=705, unset)          0.029     0.029    u_engine/u_engine/u_in_fifo/aclk
+    SLICE_X69Y265        FDRE                                         r  u_engine/u_engine/u_in_fifo/rd_ptr_reg[3]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X69Y265        FDRE (Prop_FFF2_SLICEL_C_Q)
+                                                      0.081     0.110 f  u_engine/u_engine/u_in_fifo/rd_ptr_reg[3]/Q
+                         net (fo=138, routed)         1.161     1.271    u_engine/u_engine/u_in_fifo/mem_reg_0_31_70_83/ADDRD3
+    SLICE_X64Y266        RAMD32 (Prop_D5LUT_SLICEM_RADR3_O)
+                                                      0.097     1.368 r  u_engine/u_engine/u_in_fifo/mem_reg_0_31_70_83/RAMD/O
+                         net (fo=2, routed)           0.443     1.811    u_engine/u_engine/g_pe[2].u_pe/s2_p_es_reg/A[12]
+    DSP48E2_X6Y108       DSP_A_B_DATA                                 r  u_engine/u_engine/g_pe[2].u_pe/s2_p_es_reg/DSP_A_B_DATA_INST/A[12]
+  -------------------------------------------------------------------    -------------------
+
+                         (clock aclk rise edge)       2.500     2.500 r  
+                                                      0.000     2.500 r  aclk (IN)
+                         net (fo=705, unset)          0.043     2.543    u_engine/u_engine/g_pe[2].u_pe/s2_p_es_reg/CLK
+    DSP48E2_X6Y108       DSP_A_B_DATA                                 r  u_engine/u_engine/g_pe[2].u_pe/s2_p_es_reg/DSP_A_B_DATA_INST/CLK
+                         clock pessimism              0.000     2.543    
+                         clock uncertainty           -0.035     2.508    
+    DSP48E2_X6Y108       DSP_A_B_DATA (Setup_DSP_A_B_DATA_DSP48E2_CLK_A[12])
+                                                     -0.258     2.250    u_engine/u_engine/g_pe[2].u_pe/s2_p_es_reg/DSP_A_B_DATA_INST
+  -------------------------------------------------------------------
+                         required time                          2.250    
+                         arrival time                          -1.811    
+  -------------------------------------------------------------------
+                         slack                                  0.439    
+
+
+
+
