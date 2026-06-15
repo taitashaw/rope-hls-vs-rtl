@@ -81,17 +81,20 @@ module rope_axis_smoke_tb;
     endtask
 
     // ----- collector: clean ready, check every output beat -----
+    // Consume the stream framed by the kernel's own TLAST: head index advances on
+    // each accepted TLAST, beat index resets per head. This is robust to any fixed
+    // leading latency and does not assume a rigid beat-0 alignment.
     task automatic collect_all;
-        integer ob, t, b, lane, idx, lsb;
-        integer got, exp;
+        integer t, b, lane, idx, lsb, got, exp, head_beats;
         begin
-            m_tready = 1;
-            ob = 0;
-            while (ob < NBEATS) begin
+            t = 0; b = 0; head_beats = 0;
+            while (t < NT) begin
                 @(posedge aclk);
                 if (m_tvalid && m_tready) begin
-                    t = ob / BEATS;
-                    b = ob % BEATS;
+                    if (beats_out < 34)
+                        $display("[dbg] n=%0d head=%0d beat=%0d tuser=%0d tlast=%0d d0=%0d exp_here=%0d",
+                                 beats_out, t, b, m_tuser, m_tlast, $signed(m_tdata[15:0]),
+                                 $signed(exp_mem[t*`CFG_HEAD_DIM + b*LANES]));
                     for (lane = 0; lane < LANES; lane = lane + 1) begin
                         idx = t*`CFG_HEAD_DIM + b*LANES + lane;
                         if (^m_tdata[lane*16 +: 16] === 1'bx) begin
@@ -108,15 +111,22 @@ module rope_axis_smoke_tb;
                     if (m_tuser !== pos_mem[t]) begin
                         frame_fail = frame_fail + 1;
                         if (frame_fail <= 4)
-                            $display("[FAIL] beat %0d: m_tuser=%0d expected position=%0d", ob, m_tuser, pos_mem[t]);
+                            $display("[FAIL] head %0d beat %0d: m_tuser=%0d expected position=%0d",
+                                     t, b, m_tuser, pos_mem[t]);
                     end
-                    if ((b == BEATS-1) && !m_tlast) begin
-                        frame_fail = frame_fail + 1;
-                        if (frame_fail <= 4)
-                            $display("[FAIL] beat %0d: TLAST not set on head end", ob);
+                    head_beats = head_beats + 1;
+                    beats_out  = beats_out + 1;
+                    if (m_tlast) begin
+                        if (head_beats != BEATS) begin
+                            frame_fail = frame_fail + 1;
+                            if (frame_fail <= 6)
+                                $display("[FAIL] head %0d emitted %0d beats (expected %0d)",
+                                         t, head_beats, BEATS);
+                        end
+                        t = t + 1; b = 0; head_beats = 0;
+                    end else begin
+                        b = (b + 1 < BEATS) ? (b + 1) : (BEATS - 1);
                     end
-                    beats_out = beats_out + 1;
-                    ob = ob + 1;
                 end
             end
         end
@@ -136,6 +146,7 @@ module rope_axis_smoke_tb;
         $readmemh("positions.hex", pos_mem);
         $display("[smoke] IMPLEMENTATION=%s NBEATS=%0d", IMPLEMENTATION, NBEATS);
 
+        m_tready = 1;            // ready from the very start so no first beat is missed
         aresetn = 0;
         repeat (8) @(posedge aclk);
         aresetn = 1;

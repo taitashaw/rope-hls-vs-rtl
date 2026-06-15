@@ -3,7 +3,7 @@
   **** SW Build 6299465 on Fri Nov 14 12:34:56 MST 2025
   **** IP Build 6300035 on Fri Nov 14 10:48:45 MST 2025
   **** SharedData Build 6298862 on Thu Nov 13 04:50:51 MST 2025
-  **** Start of session at: Mon Jun 15 14:13:16 2026
+  **** Start of session at: Mon Jun 15 14:30:11 2026
     ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
     ** Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
 
@@ -12,9 +12,43 @@ source xsim.dir/smoke_rtl/xsim_script.tcl
 Time resolution is 1 ps
 run -all
 [smoke] IMPLEMENTATION=RTL NBEATS=256
+[dbg] n=0 head=0 beat=0 tuser=0 tlast=0 d0=32766 exp_here=32766
+[dbg] n=1 head=0 beat=1 tuser=0 tlast=0 d0=32766 exp_here=32766
+[dbg] n=2 head=0 beat=2 tuser=0 tlast=0 d0=32766 exp_here=32766
+[dbg] n=3 head=0 beat=3 tuser=0 tlast=0 d0=32766 exp_here=32766
+[dbg] n=4 head=0 beat=4 tuser=0 tlast=0 d0=32766 exp_here=32766
+[dbg] n=5 head=0 beat=5 tuser=0 tlast=0 d0=32766 exp_here=32766
+[dbg] n=6 head=0 beat=6 tuser=0 tlast=0 d0=32766 exp_here=32766
+[dbg] n=7 head=0 beat=7 tuser=0 tlast=0 d0=32766 exp_here=32766
+[dbg] n=8 head=0 beat=8 tuser=0 tlast=0 d0=32766 exp_here=32766
+[dbg] n=9 head=0 beat=9 tuser=0 tlast=0 d0=32766 exp_here=32766
+[dbg] n=10 head=0 beat=10 tuser=0 tlast=0 d0=32766 exp_here=32766
+[dbg] n=11 head=0 beat=11 tuser=0 tlast=0 d0=32766 exp_here=32766
+[dbg] n=12 head=0 beat=12 tuser=0 tlast=0 d0=32766 exp_here=32766
+[dbg] n=13 head=0 beat=13 tuser=0 tlast=0 d0=32766 exp_here=32766
+[dbg] n=14 head=0 beat=14 tuser=0 tlast=0 d0=32766 exp_here=32766
+[dbg] n=15 head=0 beat=15 tuser=0 tlast=1 d0=32766 exp_here=32766
+[dbg] n=16 head=1 beat=0 tuser=1 tlast=0 d0=9868 exp_here=9868
+[dbg] n=17 head=1 beat=1 tuser=1 tlast=0 d0=-10251 exp_here=-10251
+[dbg] n=18 head=1 beat=2 tuser=1 tlast=0 d0=-20953 exp_here=-20953
+[dbg] n=19 head=1 beat=3 tuser=1 tlast=0 d0=-26455 exp_here=-26455
+[dbg] n=20 head=1 beat=4 tuser=1 tlast=0 d0=-29333 exp_here=-29333
+[dbg] n=21 head=1 beat=5 tuser=1 tlast=0 d0=-30874 exp_here=-30874
+[dbg] n=22 head=1 beat=6 tuser=1 tlast=0 d0=-31716 exp_here=-31716
+[dbg] n=23 head=1 beat=7 tuser=1 tlast=0 d0=-32180 exp_here=-32180
+[dbg] n=24 head=1 beat=8 tuser=1 tlast=0 d0=-32438 exp_here=-32438
+[dbg] n=25 head=1 beat=9 tuser=1 tlast=0 d0=-32583 exp_here=-32583
+[dbg] n=26 head=1 beat=10 tuser=1 tlast=0 d0=-32663 exp_here=-32663
+[dbg] n=27 head=1 beat=11 tuser=1 tlast=0 d0=-32709 exp_here=-32709
+[dbg] n=28 head=1 beat=12 tuser=1 tlast=0 d0=-32734 exp_here=-32734
+[dbg] n=29 head=1 beat=13 tuser=1 tlast=0 d0=-32749 exp_here=-32749
+[dbg] n=30 head=1 beat=14 tuser=1 tlast=0 d0=-32757 exp_here=-32757
+[dbg] n=31 head=1 beat=15 tuser=1 tlast=1 d0=-32761 exp_here=-32761
+[dbg] n=32 head=2 beat=0 tuser=2 tlast=0 d0=0 exp_here=0
+[dbg] n=33 head=2 beat=1 tuser=2 tlast=0 d0=0 exp_here=0
 [smoke] IMPLEMENTATION=RTL beats_out=256 bit_exact=2048 mism=0 max_lsb=0 x_count=0 frame_fail=0
 RESULT: PASS (256 beats, bit-exact, position+TLAST aligned)
-$finish called at time : 2735 ns : File "/home/jotshawlinux/Downloads/rope-hls-vs-rtl/harness/rope_axis_smoke_tb.sv" Line 159
+$finish called at time : 2735 ns : File "/home/jotshawlinux/Downloads/rope-hls-vs-rtl/harness/rope_axis_smoke_tb.sv" Line 170
 exit
-INFO: xsimkernel Simulation Memory Usage: 285276 KB (Peak: 342548 KB), Simulation CPU Usage: 1100 ms
-INFO: [Common 17-206] Exiting xsim at Mon Jun 15 14:13:19 2026...
+INFO: xsimkernel Simulation Memory Usage: 285276 KB (Peak: 342548 KB), Simulation CPU Usage: 990 ms
+INFO: [Common 17-206] Exiting xsim at Mon Jun 15 14:30:13 2026...
