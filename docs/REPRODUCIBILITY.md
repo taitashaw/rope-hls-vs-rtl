@@ -52,8 +52,8 @@ control style.
 | HLS csim + synth + export | `scripts/run_hls.sh` | `reports/hls_*.rpt`, exported RTL/IP |
 | RTL simulation | `scripts/run_rtl_sim.sh` (Phase 2B) | `results/rtl_*.csv` |
 | HLS-RTL latency bake-off | `scripts/run_latency_bakeoff.sh` (Phase 2B) | `results/*.csv` |
-| RTL implementation | `scripts/run_rtl_impl.sh` (Phase 3) | `reports/rtl_postroute_*.rpt` |
-| HLS implementation | `scripts/run_hls_impl.sh` (Phase 3) | `reports/hls_postroute_*.rpt` |
+| RTL kernel OOC | `scripts/run_rtl_impl.sh`, `scripts/run_wrapper_impl.sh` | `reports/rtl_*postroute*.rpt`, `reports/rtl_wrap_*.rpt` |
+| HLS kernel OOC | `vitis-run --mode hls --impl` (see phase3_impl_summary.md) | `reports/hls_wrap_*.rpt` |
 | Integration | `scripts/run_integration.sh` (Phase 4) | `reports/integration_*.rpt`, BD image |
 | Figures | `scripts/generate_figures.py` (Phase 5) | `docs/img/*.png` |
 | Evidence check | `scripts/verify_evidence.py` (Phase 5) | `reports/evidence_verification.txt` |

@@ -1,0 +1,44 @@
+Evidence verification - RoPE HLS-vs-RTL bake-off
+Author: John Bagshaw
+
+PASS exists: results/rtl_clean.csv
+PASS exists: results/rtl_bp.csv
+PASS exists: results/rtl_burst.csv
+PASS exists: results/hls_clean.csv
+PASS exists: results/hls_bp.csv
+PASS exists: results/hls_burst.csv
+PASS exists: reports/hls_csynth.rpt
+PASS exists: reports/rtl_wrap_utilization.rpt
+PASS exists: reports/hls_wrap_utilization.rpt
+PASS exists: reports/rtl_wrap_postroute_timing_summary.rpt
+PASS exists: reports/hls_wrap_postroute_timing.rpt
+PASS exists: reports/phase3_impl_summary.md
+PASS exists: reports/phase4_integration_summary.md
+PASS exists: reports/latency_summary.md
+PASS exists: docs/img/integrated_block_design.png
+PASS exists: docs/img/fig_compute_latency.png
+PASS exists: docs/img/fig_retirement_backpressure.png
+PASS exists: docs/img/fig_jitter.png
+PASS exists: docs/img/fig_throughput.png
+PASS exists: docs/img/fig_dsp.png
+PASS exists: docs/img/fig_lut.png
+PASS exists: docs/img/fig_ff.png
+PASS exists: docs/img/fig_timing_pass_fail.png
+PASS exists: docs/img/fig_estimate_vs_implemented.png
+PASS exists: README.md
+PASS exists: docs/FINDINGS.md
+PASS exists: docs/REPRODUCIBILITY.md
+PASS headline rtl_wrap_utilization.rpt:CLB LUTs = 350 (expect 350)
+PASS headline rtl_wrap_utilization.rpt:DSPs = 16 (expect 16)
+PASS headline hls_wrap_utilization.rpt:CLB LUTs = 26779 (expect 26779)
+PASS headline hls_wrap_utilization.rpt:DSPs = 184 (expect 184)
+PASS headline RTL post-route WNS = +0.405
+PASS headline HLS post-route WNS = -0.521
+PASS no placeholder tokens in README.md
+PASS no placeholder tokens in docs/FINDINGS.md
+PASS no placeholder tokens in docs/REPRODUCIBILITY.md
+PASS no placeholder tokens in reports/phase3_impl_summary.md
+PASS no placeholder tokens in reports/phase4_integration_summary.md
+PASS estimate numbers confined to estimate context in README and FINDINGS
+
+RESULT: PASS (39/39 checks passed)

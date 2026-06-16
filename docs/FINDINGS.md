@@ -115,3 +115,21 @@ NOT met. The hand-RTL wrapper meets 400 MHz at post-route WNS +0.405 ns
 (constraint-limited 477 MHz). Source: reports/phase3_impl_summary.md and the
 reports/*_postroute_timing* files. F2 severity is realized: the naive HLS does
 not meet the 400 MHz floor in physical implementation.
+
+---
+
+## Findings summary
+
+| ID | Title | Severity | Affected | Status |
+|---|---|---|---|---|
+| F1 | Naive HLS not bit-exact to the Q1.15 golden (2 LSB, 95.46 percent exact) | Low/Medium | HLS | confirmed, by design |
+| F2 | Naive HLS misses 400 MHz (post-route WNS -0.521, 331 MHz constraint-limited) | High | HLS | confirmed post-route |
+| F3 | Naive HLS resource cost (post-route 26779 LUT, 184 DSP) | Informational | HLS | confirmed post-route |
+| F4 | Naive HLS drops head 0's final output beat at the reset boundary | Medium | HLS | open, v1.1 kernel fix |
+| F5 | HLS estimate overcounts LUT/FF about 2x; DSP exact | Medium | HLS | reporting discipline |
+
+Fairness note: every finding is about the naive v1.0 HLS kernel and its live
+float trig, not HLS in general. A fixed-point, lookup-based HLS rewrite (v1.1)
+would address F1, F2, F3, and F5; F4 is a kernel-structure fix. The thesis is
+architecture and intent, not source-language ideology. See the README sections
+on where HLS is the right choice and on scope.
