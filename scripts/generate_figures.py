@@ -170,17 +170,18 @@ def main():
           note=f"{hls_ff/rtl_ff:.0f}x")
 
     # 8. achieved timing pass/fail at 400 MHz (Phase 3 OOC, authoritative per kernel)
-    fig, ax = plt.subplots(figsize=(6.2, 4.2))
-    b = ax.bar(["hand RTL", "naive HLS"], [rtl_wns, hls_wns], color=[RTL_C, HLS_C], width=0.55)
+    fig, ax = plt.subplots(figsize=(6.2, 4.4))
+    ax.bar(["hand RTL", "naive HLS"], [rtl_wns, hls_wns], color=[RTL_C, HLS_C], width=0.55)
     ax.axhline(0, color="black", lw=1)
-    for r, v in zip(b, [rtl_wns, hls_wns]):
-        ax.annotate(f"{v:+.3f} ns\n{'MET' if v>=0 else 'FAIL'}",
-                    (r.get_x()+r.get_width()/2, v), ha="center",
-                    va="bottom" if v >= 0 else "top", fontsize=10)
+    ax.set_ylim(-0.75, 0.75)   # symmetric headroom so labels clear title and axis
+    ax.annotate(f"{rtl_wns:+.3f} ns  MET", (0, rtl_wns), ha="center", va="bottom",
+                fontsize=10, color=RTL_C, xytext=(0, 6), textcoords="offset points")
+    ax.annotate(f"{hls_wns:+.3f} ns  FAIL", (1, hls_wns), ha="center", va="top",
+                fontsize=10, color=HLS_C, xytext=(0, -6), textcoords="offset points")
     ax.set_ylabel("post-route setup WNS at 2.500 ns (ns)")
-    ax.set_title("Achieved timing at 400 MHz (post-route OOC, per kernel)")
+    ax.set_title("Achieved timing at 400 MHz (post-route OOC, per kernel)", pad=14)
     ax.grid(True, axis="y", alpha=0.3)
-    fig.tight_layout(rect=[0, 0.04, 1, 1])
+    fig.tight_layout(rect=[0, 0.05, 1, 1])
     src(fig, "reports/rtl_wrap_postroute_timing_summary.rpt, reports/hls_wrap_postroute_timing.rpt (Phase 3); per-kernel OOC, NOT the Phase 4 integrated number")
     fig.savefig(os.path.join(IMG, "fig_timing_pass_fail.png"), dpi=150); plt.close(fig)
 
